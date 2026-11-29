@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celebrating Together - Podcast</title>
+    <style>
+        html { font-size: 100%; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.4;
+            color: #1a1a1a;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            padding: .8rem .8rem .8rem 1.8rem;
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: white;
+            border-radius: 3px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            box-shadow: 0 3px 6px gray;
+        }
+        .container {
+            width: 100%;
+            max-width: 35rem;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+            background: #F7EDF4;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.05);
+            box-sizing: border-box;
+        }
+        h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 1.3rem;
+            font-weight: 700;
+            border-bottom: 3px solid #ff6b6b;
+            padding-bottom: .5rem;
+            transition: color .3s;
+        }
+        h2:hover { color: #FB6D6D; }
+        h3 {
+            font-size: 1rem;
+            color: #3CA29A;
+            font-weight: 600;
+        }
+        p, ul {
+            font-size: 1rem;
+            color: #4a4a4a;
+            margin-bottom: .8rem;
+        }
+        ul {
+            padding-left: 1rem;
+            list-style: none;
+        }
+        ul > li {
+            margin-bottom: .8rem;
+            position: relative;
+            padding-left: .8rem;
+        }
+        li {
+            padding-left: 1rem;
+            text-indent: -1rem;
+        }
+        a {
+            color: #FF14BA;
+            text-decoration: none;
+            transition: color .3s;
+        }
+        a:hover {
+            color: #4ecdc4;
+            text-decoration: underline;
+        }
+        .section {
+            border: thin solid #F6C1E6;
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.1rem;
+            transition: transform .3s, box-shadow .3s;
+            position: relative;
+        }
+        .sectionTop {
+            border: thin solid #F6C1E6;
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.1rem;
+        }
+
+    .audio-player {
+        display: flex;
+        justify-content: center;
+        margin: 1rem 0;
+    }
+
+    .audio-link {
+        display: inline-flex;  box-shadow: 0 0 4px 0px #533ABF;
+        align-items: center;
+        gap: 8px;
+        padding: .5rem 3rem;
+        background: #fff;
+        color: darkblue;
+        text-decoration: none;
+        border-radius: 999px;
+        font-weight:bold;
+        transition: background 0.2s;
+    }
+
+    .audio-link:hover {
+        box-shadow: 0 0 4px 0px #006B00; color:green;
+    }
+
+    .wave {
+        color: #006B00;   /* wave color */
+    }
+
+    .play {
+        font-size: 1rem;
+        transform: translateY(0.5px);
+    }
+        #aboutPodcast{
+            background:#DDF0ED;
+            box-shadow: 0 0 3px 1px #ADDBD4;
+            padding: .5rem;
+            border-radius: 6px;
+            font-size:90%;
+        }
+
+        .host {
+            font-weight:500; color: #0D8F82;
+        }
+
+        .guest {
+            font-weight:500; color: #F52FCF;
+        }
+
+        /* ===== zvocab: tap/hover definitions ===== */
+        .zv-hint { font-size: .85rem; color: #6b6b6b; margin: 0 0 .6rem; }
+        .zvocab-ready {
+            cursor: pointer;
+            color: #0B6E64;
+            text-decoration: underline dotted;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 3px;
+            border-radius: 3px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .zvocab-ready[aria-expanded="true"] { background: #DDF0ED; }
+        .zvocab-ready:focus-visible { outline: 2px solid #0B6E64; outline-offset: 2px; }
+        /* Mobile: bottom sheet */
+        .zvocab-pop {
+            position: fixed; z-index: 1000; left: 0; right: 0; bottom: 0;
+            padding: 1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+            background: #0B6E64; color: #fff;
+            font-size: 1rem; line-height: 1.45;
+            border-radius: .9rem .9rem 0 0;
+            box-shadow: 0 -6px 24px rgb(0 0 0 / .25);
+        }
+        .zvocab-pop > strong { font-size: 1.15em; }
+        .zvocab-pop p { margin: .3rem 0 0; color: #fff; }
+        .zvocab-pop .ex { font-style: italic; opacity: .9; }
+        .zvocab-pop .ex strong { font-style: normal; text-decoration: underline; }
+        /* Wider screens: floating card near the word */
+        @media (min-width: 601px) {
+            .zvocab-pop {
+                right: auto; bottom: auto;
+                max-width: 20rem;
+                padding: .8rem 1rem;
+                font-size: .92rem;
+                border-radius: .5rem;
+                box-shadow: 0 6px 20px rgb(0 0 0 / .25);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">Dr. Ray's English Lessons</div>
+        <br>
+
+        <div class="sectionTop">
+            <h2 id="articleTitle" style="color:#3CA29A;">Celebrating Together - Podcast</h2>
+            <p>Office parties, ugly sweaters, and the joy of giving</p> <p id="aboutPodcast">Two friends chat about an article on how Americans celebrate the Christmas season together: at work, in their neighborhoods, and by helping others.</p>
+
+            <a href="cmasCommun.html" target="_blank">
+                <span style="color:#0D6B92;">Read the Article</span>
+            </a>
+
+            <div id="linksSection" style="text-align:right;width:100%">
+                <a href="podcastVocabStudy.html" target="_blank" style="font-size: 92%; display: block; text-align: right;">
+                    Vocab Study Guide
+                </a>
+                <a href="podcastCloze.html" target="_blank" style="font-size: 92%; display: block; text-align: right;">
+                    Cloze/Select Quiz
+                </a>
+                <a href="podcastVocabQuiz.html" target="_blank" style="font-size: 92%; display: block; text-align: right;">
+                    Vocab Sentences Quiz
+                </a>
+            </div>
+        </div>
+        <br>
+
+<div class="audio-player">
+  <a href="https://youtu.be/piSZ8DZdK2w" class="audio-link" target="_blank" rel="noopener" aria-label="Listen to the podcast">
+    <svg class="wave" viewBox="0 0 24 12" width="24" height="12" fill="currentColor">
+      <rect x="0"  y="4" width="2" height="4" rx="1"/>
+      <rect x="4"  y="2" width="2" height="8" rx="1"/>
+      <rect x="8"  y="0" width="2" height="12" rx="1"/>
+      <rect x="12" y="3" width="2" height="6" rx="1"/>
+      <rect x="16" y="1" width="2" height="10" rx="1"/>
+      <rect x="20" y="5" width="2" height="2" rx="1"/>
+    </svg>
+    <span class="play">▶</span>
+  </a>
+</div>
+
+        <div class="section">
+            <h3>Celebrating Together - Podcast</h3>
+            <p class="zv-hint">Tap or hover over an underlined phrase to see what it means.</p>
+            <div>
+                <ul>
+
+                    <li><span class="host"><span class="host">Host:</span></span> Welcome back, everyone! Today we're talking about an article on how Americans celebrate Christmas together. Office parties, parades, caroling, the whole package. Did you enjoy it?&nbsp;&nbsp;</li>
+
+                    <li><span class="guest"><span class="guest">Guest:</span></span> I loved it. Honestly, it helped me <strong class="zvocab" data-word="get into the holiday spirit">get into the holiday spirit</strong>. Although the office party part brought back some memories.&nbsp;&nbsp;</li>
+
+                    <li><span class="host"><span class="host">Host:</span></span> Uh-oh. That sounds like a story.&nbsp;&nbsp;</li>
+
+                    <li><span class="guest"><span class="guest">Guest:</span></span> Well, at my first job, I didn't know anybody, so I just stood by the snack table all night. It took me forever to <strong class="zvocab" data-word="break the ice">break the ice</strong>.&nbsp;&nbsp;</li>
+
+                    <li><span class="host"><span class="host">Host:</span></span> Ha! That's what Secret Santa is for. You draw a name, and suddenly you have an excuse to <strong class="zvocab" data-word="strike up a conversation">strike up a conversation</strong> with someone from accounting.&nbsp;&nbsp;</li>
+
+                    <li><span class="guest"><span class="guest">Guest:</span></span> True, unless you <strong class="zvocab" data-word="draw a blank">draw a blank</strong> on what to buy them. I once got a woman I'd barely spoken to. I ended up giving her a candle.&nbsp;&nbsp;</li>
+
+                    <li><span class="host"><span class="host">Host:</span></span> The classic safe choice! Okay, ugly Christmas sweaters. Do you own one?&nbsp;&nbsp;</li>
+
+                    <li><span class="guest"><span class="guest">Guest:</span></span> I have one with a reindeer whose nose actually lights up. My kids think it's too much, but if you're going to wear one, you might as well <strong class="zvocab" data-word="go all out">go all out</strong>.&nbsp;&nbsp;</li>
+
+                    <li><span class="host"><span class="host">Host:</span></span> Agreed. A boring ugly sweater is just... a sweater. Now, the parade section made me smile. Santa showing up at the very end, everyone cheering.&nbsp;&nbsp;</li>
+
+                    <li><span class="guest"><span class="guest">Guest:</span></span> That's the best moment. When I was little, my dad used to <strong class="zvocab" data-word="lift me up">lift me up</strong> onto his shoulders so I could see over the crowd.&nbsp;&nbsp;</li>
+
+                    <li><span class="host"><span class="host">Host:</span></span> That's sweet. Our town doesn't have a big parade, but we do have a Christmas market. I always tell myself I'll just <strong class="zvocab" data-word="look around">look around</strong>, and then I <strong class="zvocab" data-word="end up">end up</strong> buying three handmade ornaments and a giant hot chocolate.&nbsp;&nbsp;</li>
+
+                    <li><span class="guest"><span class="guest">Guest:</span></span> Those markets are dangerous for your wallet!&nbsp;&nbsp;</li>
+
+                    <li><span class="host"><span class="host">Host:</span></span> They really are. What about caroling? Have you ever gone door to door?&nbsp;&nbsp;</li>
+
+                    <li><span class="guest"><span class="guest">Guest:</span></span> Once, in college. We were terrible singers, but nobody seemed to mind. One older man even invited us in for cookies. It totally <strong class="zvocab" data-word="made our day">made our day</strong>.&nbsp;&nbsp;</li>
+
+                    <li><span class="host"><span class="host">Host:</span></span> I love that. And it connects nicely to the last part of the article, about helping others.&nbsp;&nbsp;</li>
+
+                    <li><span class="guest"><span class="guest">Guest:</span></span> Yeah, that part really <strong class="zvocab" data-word="hit home">hit home</strong> for me. Our neighborhood runs a toy drive every December, and I help <strong class="zvocab" data-word="sort through">sort through</strong> all the donations.&nbsp;&nbsp;</li>
+
+                    <li><span class="host"><span class="host">Host:</span></span> That must feel good.&nbsp;&nbsp;</li>
+
+                    <li><span class="guest"><span class="guest">Guest:</span></span> It does. Seeing a whole room piled with toys for kids who might not get anything else... it really <strong class="zvocab" data-word="warms my heart">warms my heart</strong>.&nbsp;&nbsp;</li>
+
+                    <li><span class="host"><span class="host">Host:</span></span> I think that's the article's main message. The best part of the season isn't what you get. It's <strong class="zvocab" data-word="giving back">giving back</strong>.&nbsp;&nbsp;</li>
+
+                    <li><span class="guest"><span class="guest">Guest:</span></span> Exactly. And it doesn't have to be something huge. Even dropping off a few cans of soup <strong class="zvocab" data-word="makes a difference">makes a difference</strong>.&nbsp;&nbsp;</li>
+
+                    <li><span class="host"><span class="host">Host:</span></span> Great point. Okay, before we <strong class="zvocab" data-word="wrap up">wrap up</strong>, what's one tradition you're looking forward to this year?&nbsp;&nbsp;</li>
+
+                    <li><span class="guest"><span class="guest">Guest:</span></span> The office party, believe it or not. This year I'm talking to everyone. No more hiding by the snacks!&nbsp;&nbsp;</li>
+
+                    <li><span class="host"><span class="host">Host:</span></span> Ha! Good luck with that. Thanks for listening, everyone, and happy holidays!&nbsp;&nbsp;</li>
+
+                </ul>
+                <br>&nbsp;&nbsp;
+            </div>
+        </div>
+    </div>
+
+<script>
+/* Podcast vocabulary (generated from podcast_vocab in the content JSON) */
+const vocabulary = {
+  "get into the holiday spirit": {
+    "word": "get into the holiday spirit",
+    "definition": "(expression) To start feeling happy and excited about a holiday, especially Christmas.",
+    "example": "Putting up the tree always helps us <strong>get into the holiday spirit<\/strong>."
+  },
+  "break the ice": {
+    "word": "break the ice",
+    "definition": "(idiom) To say or do something that makes people who don't know each other feel more relaxed.",
+    "example": "The teacher played a quick game to <strong>break the ice<\/strong> on the first day of class."
+  },
+  "strike up a conversation": {
+    "word": "strike up a conversation",
+    "definition": "(collocation) To start talking with someone, often someone you don't know well.",
+    "example": "On the long train ride, I decided to <strong>strike up a conversation<\/strong> with the woman next to me."
+  },
+  "draw a blank": {
+    "word": "draw a blank",
+    "definition": "(idiom) To be unable to remember something or think of an answer or idea.",
+    "example": "I always <strong>draw a blank<\/strong> when someone asks me for my favorite movie."
+  },
+  "go all out": {
+    "word": "go all out",
+    "definition": "(idiom) To use all your energy, effort, or money to do something as well as possible.",
+    "example": "Our neighbors always <strong>go all out<\/strong> with their Halloween decorations."
+  },
+  "lift me up": {
+    "word": "lift me up",
+    "definition": "(phrasal verb) To raise me from a lower position to a higher one.",
+    "example": "Can you <strong>lift me up<\/strong> so I can reach the top shelf?"
+  },
+  "look around": {
+    "word": "look around",
+    "definition": "(phrasal verb) To walk around a place and look at the things there, usually without a clear plan to buy anything.",
+    "example": "We don't need anything; let's just <strong>look around<\/strong> the bookstore for a while."
+  },
+  "end up": {
+    "word": "end up",
+    "definition": "(phrasal verb) To finally be in a situation or do something you didn't plan to do.",
+    "example": "We wanted to stay home, but we'll probably <strong>end up<\/strong> going to the party anyway."
+  },
+  "made our day": {
+    "word": "made our day",
+    "definition": "(idiom) Made us very happy; was the best part of our day.",
+    "example": "The surprise visit from our grandparents really <strong>made our day<\/strong>."
+  },
+  "hit home": {
+    "word": "hit home",
+    "definition": "(idiom) To affect someone strongly because it feels personal or true to their own life.",
+    "example": "The movie about losing a parent really <strong>hit home<\/strong> for him."
+  },
+  "sort through": {
+    "word": "sort through",
+    "definition": "(phrasal verb) To look at a group of things one by one in order to organize them or find something.",
+    "example": "I need to <strong>sort through<\/strong> these old photos before we move."
+  },
+  "warms my heart": {
+    "word": "warms my heart",
+    "definition": "(expression) Makes me feel happy, touched, and full of kind feelings.",
+    "example": "It <strong>warms my heart<\/strong> to see my kids sharing their toys."
+  },
+  "giving back": {
+    "word": "giving back",
+    "definition": "(phrasal verb) Helping your community or people in need, often because you feel thankful for what you have.",
+    "example": "After she became successful, she focused on <strong>giving back<\/strong> to her hometown."
+  },
+  "makes a difference": {
+    "word": "makes a difference",
+    "definition": "(collocation) Has a good or important effect on a person or situation.",
+    "example": "A kind word from a teacher really <strong>makes a difference<\/strong> to a nervous student."
+  },
+  "wrap up": {
+    "word": "wrap up",
+    "definition": "(phrasal verb) To finish or end something, such as a meeting, show, or event.",
+    "example": "Let's <strong>wrap up<\/strong> the meeting so everyone can go to lunch."
+  }
+};
+
+/* ===== zvocab component: hover (mouse) or tap (touch) to show definitions ===== */
+(() => {
+  const wide = matchMedia('(min-width: 601px)'), canHover = matchMedia('(hover: hover)');
+  const pop = Object.assign(document.createElement('div'), { className: 'zvocab-pop', id: 'zvocab-pop', hidden: true });
+  pop.setAttribute('role', 'tooltip');
+  document.body.append(pop);
+  let current = null;
+  const key = el => (el.dataset.word || el.textContent).trim().toLowerCase();
+
+  function place(el) {
+    if (!wide.matches) { pop.style.left = pop.style.top = ''; return; }
+    const r = el.getClientRects()[0], p = pop.getBoundingClientRect(), m = 8;
+    const left = Math.max(m, Math.min(r.left + r.width / 2 - p.width / 2, innerWidth - p.width - m));
+    let top = r.top - p.height - m;
+    if (top < m) top = r.bottom + m;
+    pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  }
+  function show(el) {
+    const e = vocabulary[key(el)];
+    current?.setAttribute('aria-expanded', 'false');
+    current = el; el.setAttribute('aria-expanded', 'true');
+    pop.innerHTML = `<strong>${e.word}</strong><p>${e.definition}</p>${e.example ? `<p class="ex">${e.example}</p>` : ''}`;
+    pop.hidden = false; place(el);
+  }
+  function hide() { pop.hidden = true; current?.setAttribute('aria-expanded', 'false'); current = null; }
+
+  document.querySelectorAll('.zvocab').forEach(el => {
+    if (!vocabulary[key(el)]) return console.warn('No vocab entry:', key(el));
+    el.classList.add('zvocab-ready'); el.tabIndex = 0;
+    el.setAttribute('role', 'button'); el.setAttribute('aria-expanded', 'false'); el.setAttribute('aria-controls', 'zvocab-pop');
+    el.addEventListener('mouseenter', () => canHover.matches && show(el));
+    el.addEventListener('mouseleave', () => canHover.matches && hide());
+  });
+
+  document.addEventListener('click', ev => {
+    const el = ev.target.closest('.zvocab-ready');
+    if (!el) return pop.contains(ev.target) || hide();
+    (el === current && !canHover.matches) ? hide() : show(el);
+  });
+  document.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape') return hide();
+    const el = ev.target.closest?.('.zvocab-ready');
+    if (el && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); el === current ? hide() : show(el); }
+  });
+  addEventListener('scroll', () => current && place(current), { passive: true });
+  addEventListener('resize', () => current && place(current));
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,374 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloze Exercise Generator</title>
+    <style>
+       body {
+            width:100%;
+            max-width:50rem;
+            margin:auto;
+            font-family: Arial, sans-serif;
+
+            background-color: #F2F4F2; /* Lightish gray background */
+        }
+
+        .button2 {
+            padding:0; width:fit-content; font-size: 75%;
+        }
+        .toggle-button {
+            position: fixed;
+            top: 6px;
+            right: 16px;
+            z-index: 9999;
+            background-color: #017BC6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .toggle-button:hover {
+            background-color: #0056a3;
+        }
+
+/* --- LAPTOPS & DESKTOPS (PC) --- */
+@media (min-width: 1025px) {
+  .toggle-button {
+    top:0px;
+    right: 30%; /* Moves the button inward on wide screens */
+  }
+}
+
+/* --- TABLETS (Notepad / iPad) --- */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .toggle-button {
+    right: 40px; /* Medium spacing for tablets */
+  }
+}
+
+        #output {
+            margin-bottom: 10px;
+        }
+        select {
+            margin: 0 5px; background-color: white; border: thin solid #B6D1B6;
+            border-radius: 4px; height:1.8rem; font-size:1.1rem;
+        }
+        select > option {
+            font-size: 1.3rem;
+        }
+
+        .answer-shown {
+            background-color: #d4edda !important;
+
+        }
+        h1 {
+            color: #1B263B; /* Dark blue for H1 */
+        }
+        h2 {
+            color: #017BC6; /* Soft blue for H2 */
+        }
+        h3 {
+            color: #0057B1; /* Slightly dark orange for H3 */
+        }
+        .sentence-div {
+            background-color: #EFEDE8; /* Slightly darker gray for sentence divs */
+            padding: 7px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            line-height: 2rem;
+            font-size: 1.3rem;
+        }
+        .cloze-container {
+            border: 1px solid #B6D1B6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: white;
+        }
+        textarea {
+            max-width: 100%; box-sizing: border-box;
+            margin-bottom: 10px; display:block;
+        }
+
+         #topHeading {
+            margin: .7rem 0 1.5rem 0;
+            padding: 0.1rem .7rem .2rem .7rem;
+            background: #EFE9FB;
+            box-shadow: 0px 0px 5px 2px #A598FF;
+            }
+
+hr {
+  border: none;
+  height: 3px;
+  background-color: #CCBB91;
+}
+#nameID {
+margin: .7rem .3rem;
+}
+#name, #id {
+height: 1.8rem;
+font-size: 1.3rem;
+}
+
+    </style>
+</head>
+<body>
+
+<div id="topHeading"><h1>English Learning</h1><h2>Celebrating Together</h2>
+</div>
+
+    <div id="output"><div id="cloze-div-cmasCommun" class="cloze-container"><button id="studyModeBtn" class="toggle-button" onclick="inStudyMode ? returnToQuiz() : studyMode()">Study Mode</button><div class="sentence-div">Although much of Christmas takes place at home, the holiday season is also a time when people come together with friends, <span style="font-size: 70%;">1</span><select data-correct="colleagues" data-group="0" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="colleagues">colleagues</option>
+<option value="coworkers">coworkers</option>
+<option value="charitable">charitable</option></select>, <span style="font-size: 70%;">2</span><select data-correct="coworkers" data-group="0" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="colleagues">colleagues</option>
+<option value="coworkers">coworkers</option>
+<option value="charitable">charitable</option></select>, neighbors, and members of their communities. From office parties and school performances to public celebrations and <span style="font-size: 70%;">3</span><select data-correct="charitable" data-group="0" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="colleagues">colleagues</option>
+<option value="coworkers">coworkers</option>
+<option value="charitable">charitable</option></select> activities, there are many ways Americans share the excitement of the season.
+</div>
+<div class="sentence-div">December is a busy month for social gatherings. Many companies organize annual office Christmas parties, giving employees an opportunity to relax and <span style="font-size: 70%;">4</span><select data-correct="socialize" data-group="1" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="socialize">socialize</option>
+<option value="work environment">work environment</option>
+<option value="ridiculous">ridiculous</option>
+<option value="outrageous">outrageous</option></select> outside their usual <span style="font-size: 70%;">5</span><select data-correct="work environment" data-group="1" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="socialize">socialize</option>
+<option value="work environment">work environment</option>
+<option value="ridiculous">ridiculous</option>
+<option value="outrageous">outrageous</option></select>. These events may take place in restaurants, hotels, or company offices. There is usually food, music, and sometimes dancing. Some workplaces also organize a Secret Santa gift exchange, in which employees draw names and secretly buy a present for a coworker.
+</div>
+<div class="sentence-div">School Christmas parties are another popular tradition. Children may bring snacks, play games, exchange small gifts, and enjoy special classroom activities before the winter break. Some schools also organize holiday concerts, where students perform Christmas songs for parents and family members.
+</div>
+<div class="sentence-div">Friends and neighbors often host their own holiday parties, too. Guests might bring food to share, exchange presents, or simply enjoy an evening together. One humorous tradition is wearing an ugly Christmas sweater. These deliberately <span style="font-size: 70%;">6</span><select data-correct="ridiculous" data-group="1" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="socialize">socialize</option>
+<option value="work environment">work environment</option>
+<option value="ridiculous">ridiculous</option>
+<option value="outrageous">outrageous</option></select> sweaters often feature oversized decorations, flashing lights, or funny Christmas characters. The more <span style="font-size: 70%;">7</span><select data-correct="outrageous" data-group="1" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="socialize">socialize</option>
+<option value="work environment">work environment</option>
+<option value="ridiculous">ridiculous</option>
+<option value="outrageous">outrageous</option></select>, the better!
+</div>
+<div class="sentence-div">Many American towns and cities organize public events throughout December. Christmas <span style="font-size: 70%;">8</span><select data-correct="parades" data-group="2" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="parades">parades</option>
+<option value="impressive">impressive</option>
+<option value="less fortunate">less fortunate</option>
+<option value="donate">donate</option></select> are especially popular, featuring decorated floats, marching bands, performers, and giant balloons. Santa Claus traditionally appears near the end of the parade, often receiving the loudest cheers from children along the route.
+</div>
+<div class="sentence-div">Christmas markets and outdoor festivals provide another opportunity to enjoy the season. Visitors can browse booths selling handmade decorations, gifts, and seasonal treats. Some events also feature ice-skating rinks, carnival rides, live music, and <span style="font-size: 70%;">9</span><select data-correct="impressive" data-group="2" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="parades">parades</option>
+<option value="impressive">impressive</option>
+<option value="less fortunate">less fortunate</option>
+<option value="donate">donate</option></select> light displays.
+</div>
+<div class="sentence-div">Christmas performances are also popular. Local theaters and dance companies often present *A Christmas Carol*, the famous story by Charles Dickens, while ballet companies perform *The Nutcracker*.
+</div>
+<div class="sentence-div">Choirs and orchestras hold special holiday concerts, filling theaters and churches with familiar Christmas music.
+</div>
+<div class="sentence-div">Another traditional activity is Christmas caroling. Groups of people walk through neighborhoods or visit public places, singing familiar Christmas songs. In some communities, carolers still go from door to door, spreading holiday cheer.
+</div>
+<div class="sentence-div">The holiday season is also a time when many Americans think about people who may be <span style="font-size: 70%;">10</span><select data-correct="less fortunate" data-group="2" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="parades">parades</option>
+<option value="impressive">impressive</option>
+<option value="less fortunate">less fortunate</option>
+<option value="donate">donate</option></select>. Churches, schools, businesses, and community organizations often organize toy drives, food collections, and charitable events.
+</div>
+<div class="sentence-div">Some families <span style="font-size: 70%;">11</span><select data-correct="donate" data-group="2" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="parades">parades</option>
+<option value="impressive">impressive</option>
+<option value="less fortunate">less fortunate</option>
+<option value="donate">donate</option></select> toys or clothing, while others volunteer at homeless shelters or help prepare meals for <span style="font-size: 70%;">12</span><select data-correct="people in need" data-group="3" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="people in need">people in need</option>
+<option value="collect">collect</option>
+<option value="spirit of giving">spirit of giving</option>
+<option value="satisfaction">satisfaction</option></select>. Many organizations also <span style="font-size: 70%;">13</span><select data-correct="collect" data-group="3" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="people in need">people in need</option>
+<option value="collect">collect</option>
+<option value="spirit of giving">spirit of giving</option>
+<option value="satisfaction">satisfaction</option></select> gifts for children whose families cannot afford to buy them.
+</div>
+<div class="sentence-div">These activities reflect the <span style="font-size: 70%;">14</span><select data-correct="spirit of giving" data-group="3" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="people in need">people in need</option>
+<option value="collect">collect</option>
+<option value="spirit of giving">spirit of giving</option>
+<option value="satisfaction">satisfaction</option></select>, which is an important part of the holiday season. For many people, the greatest <span style="font-size: 70%;">15</span><select data-correct="satisfaction" data-group="3" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="people in need">people in need</option>
+<option value="collect">collect</option>
+<option value="spirit of giving">spirit of giving</option>
+<option value="satisfaction">satisfaction</option></select> comes not from receiving presents but from making someone else's Christmas a little brighter.
+</div>
+
+</div>
+
+</div>
+
+    <style>
+        .student-info-container{
+        max-width:30rem;
+        margin: 2rem auto;
+        background:#E6F2EE;
+        padding: 2rem;
+        border-radius: 6px;
+        box-shadow: 0 0 2px 5px gray;
+
+        }
+        #pdfButton{
+            padding:.7rem;
+            border-radius:6px;
+            font-weight:bold;
+        }
+        .inputZ{
+            padding: .3rem;
+            border-radius: 6px;
+        }
+    </style>
+
+
+    <div class="student-info-container">
+        <div class="input-group">
+            <input type="text" id="studentName" class="inputZ" value="Name" maxlength="25">
+            <input type="text" id="studentID" value="ID" class="inputZ" maxlength="25">
+        </div>
+        <p class="note">Name and ID required for Print/Save PDF.</p>
+        <button id="pdfButton" class="pdf-button">Print/Save as PDF</button>
+    </div>
+
+
+    <script>
+        const nameInput = document.getElementById('studentName');
+        const idInput = document.getElementById('studentID');
+        const pdfButton = document.getElementById('pdfButton');
+
+        // Placeholder text shown in the empty fields
+        const DEFAULTS = { name: 'Name', id: 'ID' };
+
+        // A field counts only if it was changed from its default and has 2+ characters
+        function isFilled(input, defaultValue) {
+            const value = input.value.trim();
+            return value !== defaultValue && value.length >= 2;
+        }
+
+        // Clear the placeholder text when a field gets focus, restore it if left empty
+        function bindPlaceholder(input, defaultValue) {
+            input.addEventListener('focus', function () {
+                if (this.value === defaultValue) this.value = '';
+            });
+            input.addEventListener('blur', function () {
+                this.value = this.value.trim() || defaultValue;
+            });
+        }
+
+        bindPlaceholder(nameInput, DEFAULTS.name);
+        bindPlaceholder(idInput, DEFAULTS.id);
+
+        pdfButton.addEventListener('click', function () {
+            if (!isFilled(nameInput, DEFAULTS.name) || !isFilled(idInput, DEFAULTS.id)) {
+                alert('Name and ID required for Print/Save PDF');
+                return;
+            }
+            window.print();
+        });
+    </script>
+
+<script>
+let selectCounter = 0;
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+// ---- Study Mode / Return to Quiz ----
+let inStudyMode = false;
+let savedSelections = [];
+
+// Show every correct answer, remembering the student's choices first
+function studyMode() {
+    const selects = document.querySelectorAll('select[data-correct]');
+    savedSelections = Array.from(selects).map(select => select.value);
+    selects.forEach(select => {
+        select.value = select.getAttribute('data-correct');
+        select.classList.add('answer-shown');
+        select.style.backgroundColor = '#d4edda';
+    });
+    inStudyMode = true;
+    document.getElementById('studyModeBtn').textContent = 'Return to Quiz';
+}
+
+// Hide the answers and restore the student's choices exactly as they were
+function returnToQuiz() {
+    const selects = document.querySelectorAll('select[data-correct]');
+    selects.forEach((select, i) => {
+        select.value = savedSelections[i] || '';
+        select.classList.remove('answer-shown');
+        select.style.backgroundColor = '';
+        if (select.value) checkAnswer(select);
+    });
+    savedSelections = [];
+    inStudyMode = false;
+    document.getElementById('studyModeBtn').textContent = 'Study Mode';
+}
+
+function checkAnswer(select) {
+    if (select.classList.contains('answer-shown')) {
+        return;
+    }
+
+    const correctAnswer = select.getAttribute('data-correct');
+    if (select.value === correctAnswer) {
+        select.style.backgroundColor = '#d4edda';
+    } else {
+        select.style.backgroundColor = '#f8d7da';
+    }
+}
+</script>
+
+     <footer style="margin-top:6rem;">...</footer>
+
+<script>
+(function () {
+    function shuffleSelectOptions(select) {
+        const opts = Array.from(select.options);
+        if (opts.length <= 2) return;
+
+        const placeholder = opts.shift(); // pull off the "-- Select --" / "Select..." option
+
+        for (let i = opts.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+
+        opts.unshift(placeholder); // put it back on top
+
+        select.innerHTML = '';
+        opts.forEach(o => select.appendChild(o));
+        select.value = ""; // force the placeholder to actually display
+    }
+
+    document.querySelectorAll('select[data-correct], select[data-answer]')
+        .forEach(shuffleSelectOptions);
+})();
+</script>
+
+</body></html>
