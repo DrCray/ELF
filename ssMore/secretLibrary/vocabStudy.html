@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Secret Library - Vocabulary Cards</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #1a1a2e;
+            color: #f0f0f0;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #e94560;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 5px rgba(233, 69, 96, 0.5);
+        }
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .vocab-card {
+            background: linear-gradient(145deg, #2d2d44, #252536);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #39395a;
+        }
+        .vocab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-color: #e94560;
+        }
+        .card-closed {
+            padding: 15px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e94560;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-open {
+            padding: 0;
+            display: none;
+        }
+        .card-header {
+            background-color: #e94560;
+            color: white;
+            padding: 20px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .card-content {
+            padding: 15px;
+        }
+        .definition {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #ccccdd;
+        }
+        .example {
+            background-color: rgba(233, 69, 96, 0.1);
+            border-left: 4px solid #e94560;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            line-height: 1.6;
+            color: #aaccff;
+        }
+        .example-title {
+            font-weight: bold;
+            color: #e94560;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+        button {
+            background-color: #e94560;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 8px 14px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #ff5773;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #8888aa;
+            font-size: 0.9rem;
+        }
+        .hint {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #8888aa;
+            font-style: italic;
+        }
+body.light-mode {
+    background-color: #f8f9fa;
+    color: #1d1d1f;
+}
+body.light-mode h1 {
+    color: #1e40af;
+    text-shadow: 0 0 8px rgba(30, 64, 175, 0.25);
+}
+body.light-mode .vocab-card {
+    background: linear-gradient(145deg, #ffffff, #f0f5ff);
+    border: 1px solid #dbeafe;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+body.light-mode .vocab-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    border-color: #3b82f6;
+}
+body.light-mode .card-closed {
+    color: #1e40af;
+}
+body.light-mode .card-header {
+    background-color: #1e40af;
+    color: white;
+}
+body.light-mode .definition {
+    color: #1E40AF;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    background-color: rgba(59, 130, 246, 0.10);
+    padding: .2rem .3rem;
+    border-radius: 0 10px 10px 0;
+    border-left: 5px solid #3b82f6;
+}
+body.light-mode .example {
+    border-left: 5px solid #3b82f6;
+    padding: 16px 18px 16px 22px;
+    border-radius: 0 10px 10px 0;
+    color: #1e293b;
+    line-height: 1.65;
+    font-size: 1.08rem;
+    font-weight: 500;
+    margin: 16px 0;
+}
+body.light-mode .example-title {
+    color: #1d4ed8;
+}
+body.light-mode button {
+    background-color: #1d4ed8;
+    color: white;
+}
+body.light-mode button:hover {
+    background-color: #3b82f6;
+}
+body.light-mode .hint,
+body.light-mode footer {
+    color: #4b5563;
+}
+body.dark-mode {
+    background-color: #1a1a2e;
+    color: #f0f0f0;
+}
+body.dark-mode h1 {
+    color: #e94560;
+    text-shadow: 0 0 5px rgba(233, 69, 96, 0.5);
+}
+    </style>
+</head>
+<body>
+    <h1>The Secret Library Vocabulary Cards</h1>
+    <div class="hint">Click on any card to reveal the definition and example. Click again to close it.</div>
+
+    <div class="controls">
+        <button id="openAll">Open All Cards</button>
+        <button id="closeAll">Close All Cards</button>
+        <button id="themeToggle">Switch to Dark Mode</button>
+    </div>
+
+    <div class="cards-container" id="cardsContainer">
+        <!-- Cards will be generated by JavaScript -->
+    </div>
+
+    <footer>
+        Vocabulary extracted from "The Secret Library" text | Created for learning purposes
+    </footer>
+
+    <script>
+        const vocabulary = [
+  {
+    "word": "struggling",
+    "definition": "Having a hard time dealing with a difficult problem or feeling.",
+    "example": "He has been struggling with stress since starting his new job."
+  },
+  {
+    "word": "abilities",
+    "definition": "The skills or talents a person has to do things well.",
+    "example": "The coach believed in the team's abilities, even after they lost."
+  },
+  {
+    "word": "sizeable",
+    "definition": "Fairly large in size or amount.",
+    "example": "They bought a sizeable house with a big garden for their growing family."
+  },
+  {
+    "word": "generations",
+    "definition": "All the members of a family born and living at about the same time; 'for generations' means passed down from parents to children over a very long time.",
+    "example": "This bakery has been run by the same family for five generations."
+  },
+  {
+    "word": "passageway",
+    "definition": "A long, narrow space that connects one place to another.",
+    "example": "A narrow passageway led from the kitchen to the back garden."
+  },
+  {
+    "word": "creaked",
+    "definition": "Made a long, high, squeaking sound, like old wood or rusty metal being moved.",
+    "example": "The old stairs creaked under his feet as he climbed to bed."
+  },
+  {
+    "word": "mysterious",
+    "definition": "Strange, unknown, and difficult to explain or understand.",
+    "example": "A mysterious letter with no name on it arrived at her door."
+  },
+  {
+    "word": "attic",
+    "definition": "A room or space directly under the roof of a house, often used for storage.",
+    "example": "We found boxes of old photos in the attic."
+  },
+  {
+    "word": "network",
+    "definition": "A system of many connected lines, paths, or parts.",
+    "example": "The city has a large network of underground tunnels."
+  },
+  {
+    "word": "pedestal",
+    "definition": "A base or stand that holds up an object, often so it can be displayed.",
+    "example": "The trophy sat on a marble pedestal in the school hallway."
+  },
+  {
+    "word": "dome",
+    "definition": "A rounded cover or roof shaped like half of a ball.",
+    "example": "The cake was kept fresh under a clear plastic dome."
+  },
+  {
+    "word": "genealogy",
+    "definition": "A record of a family's history, showing parents, grandparents, and earlier ancestors.",
+    "example": "She used old church records to research her family's genealogy."
+  },
+  {
+    "word": "centuries",
+    "definition": "Periods of one hundred years.",
+    "example": "The castle has stood on the hill for many centuries."
+  },
+  {
+    "word": "descendant",
+    "definition": "A person who is related to someone who lived in the past, such as a grandchild or great-grandchild.",
+    "example": "He is a descendant of one of the town's first settlers."
+  },
+  {
+    "word": "heroine",
+    "definition": "A woman who is admired for her courage or great achievements.",
+    "example": "The nurse became a local heroine after saving a child from the flood."
+  },
+  {
+    "word": "wounded",
+    "definition": "Injured, especially by a weapon in war or a violent attack.",
+    "example": "The medics carried the wounded soldier to safety."
+  },
+  {
+    "word": "secret mission",
+    "definition": "An important, dangerous task that must be done without others knowing, often for a government or army.",
+    "example": "The pilot was sent on a secret mission behind enemy lines."
+  },
+  {
+    "word": "loads",
+    "definition": "(informal) A large amount or number of something.",
+    "example": "We have loads of time before the movie starts."
+  },
+  {
+    "word": "imprisonment",
+    "definition": "The state of being kept in a prison or held as a captive.",
+    "example": "The rebel leader faced years of imprisonment for his beliefs."
+  },
+  {
+    "word": "washed over",
+    "definition": "(of a feeling) Suddenly and strongly affected someone.",
+    "example": "A wave of relief washed over him when he heard the good news."
+  },
+  {
+    "word": "confidence",
+    "definition": "A feeling of belief in yourself and your abilities.",
+    "example": "Practice gave her the confidence to speak in front of the class."
+  },
+  {
+    "word": "challenges",
+    "definition": "Difficult tasks or problems that test a person's ability or strength.",
+    "example": "Moving to a new country brought many challenges for the family."
+  },
+  {
+    "word": "courage",
+    "definition": "The ability to face danger, fear, or difficulty bravely.",
+    "example": "It took courage for him to admit his mistake to the whole team."
+  }
+];
+
+        function createCards() {
+            const container = document.getElementById('cardsContainer');
+
+            vocabulary.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'vocab-card';
+                card.dataset.word = item.word;
+
+                const closedDiv = document.createElement('div');
+                closedDiv.className = 'card-closed';
+                closedDiv.textContent = item.word;
+
+                const openDiv = document.createElement('div');
+                openDiv.className = 'card-open';
+
+                const header = document.createElement('div');
+                header.className = 'card-header';
+                header.textContent = item.word;
+
+                const content = document.createElement('div');
+                content.className = 'card-content';
+
+                const definition = document.createElement('div');
+                definition.className = 'definition';
+                definition.innerHTML = `<strong>Definition:</strong> ${item.definition}`;
+
+                const example = document.createElement('div');
+                example.className = 'example';
+                example.innerHTML = `<div class="example-title">Example</div>${item.example}`;
+
+                content.appendChild(definition);
+                content.appendChild(example);
+
+                openDiv.appendChild(header);
+                openDiv.appendChild(content);
+
+                card.appendChild(closedDiv);
+                card.appendChild(openDiv);
+
+                card.addEventListener('click', function(e) {
+                    if (e.target.tagName === 'BUTTON') return;
+
+                    const isOpen = this.querySelector('.card-open').style.display === 'block';
+
+                    if (isOpen) {
+                        this.querySelector('.card-open').style.display = 'none';
+                        this.querySelector('.card-closed').style.display = 'flex';
+                    } else {
+                        this.querySelector('.card-open').style.display = 'block';
+                        this.querySelector('.card-closed').style.display = 'none';
+                    }
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        function openAllCards() {
+            document.querySelectorAll('.vocab-card').forEach(card => {
+                card.querySelector('.card-open').style.display = 'block';
+                card.querySelector('.card-closed').style.display = 'none';
+            });
+        }
+
+        function closeAllCards() {
+            document.querySelectorAll('.vocab-card').forEach(card => {
+                card.querySelector('.card-open').style.display = 'none';
+                card.querySelector('.card-closed').style.display = 'flex';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createCards();
+
+            document.getElementById('openAll').addEventListener('click', openAllCards);
+            document.getElementById('closeAll').addEventListener('click', closeAllCards);
+        });
+    </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const body = document.body;
+    const toggleBtn = document.getElementById('themeToggle');
+
+    body.classList.add('light-mode');
+    toggleBtn.textContent = 'Switch to Dark Mode';
+
+    toggleBtn.addEventListener('click', function() {
+        if (body.classList.contains('light-mode')) {
+            body.classList.remove('light-mode');
+            body.classList.add('dark-mode');
+            toggleBtn.textContent = 'Switch to Light Mode';
+        } else {
+            body.classList.remove('dark-mode');
+            body.classList.add('light-mode');
+            toggleBtn.textContent = 'Switch to Dark Mode';
+        }
+    });
+});
+</script>
+</body>
+</html>

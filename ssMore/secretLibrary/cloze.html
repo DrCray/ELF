@@ -1,0 +1,462 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloze Exercise Generator</title>
+    <style>
+       body {
+            width:100%;
+            max-width:50rem;
+            margin:auto;
+            font-family: Arial, sans-serif;
+
+            background-color: #F2F4F2; /* Lightish gray background */
+        }
+
+        .button2 {
+            padding:0; width:fit-content; font-size: 75%;
+        }
+        .toggle-button {
+            position: fixed;
+            top: 6px;
+            right: 16px;
+            z-index: 9999;
+            background-color: #017BC6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .toggle-button:hover {
+            background-color: #0056a3;
+        }
+
+/* --- LAPTOPS & DESKTOPS (PC) --- */
+@media (min-width: 1025px) {
+  .toggle-button {
+    top:0px;
+    right: 30%; /* Moves the button inward on wide screens */
+  }
+}
+
+/* --- TABLETS (Notepad / iPad) --- */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .toggle-button {
+    right: 40px; /* Medium spacing for tablets */
+  }
+}
+
+        #output {
+            margin-bottom: 10px;
+        }
+        select {
+            margin: 0 5px; background-color: white; border: thin solid #B6D1B6;
+            border-radius: 4px; height:1.8rem; font-size:1.1rem;
+        }
+        select > option {
+            font-size: 1.3rem;
+        }
+
+        .answer-shown {
+            background-color: #d4edda !important;
+
+        }
+        h1 {
+            color: #1B263B; /* Dark blue for H1 */
+        }
+        h2 {
+            color: #017BC6; /* Soft blue for H2 */
+        }
+        h3 {
+            color: #0057B1; /* Slightly dark orange for H3 */
+        }
+        .sentence-div {
+            background-color: #EFEDE8; /* Slightly darker gray for sentence divs */
+            padding: 7px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            line-height: 2rem;
+            font-size: 1.3rem;
+        }
+        .cloze-container {
+            border: 1px solid #B6D1B6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: white;
+        }
+        textarea { 
+            max-width: 100%; box-sizing: border-box; 
+            margin-bottom: 10px; display:block;
+        }
+
+         #topHeading {
+            margin: .7rem 0 1.5rem 0;
+            padding: 0.1rem .7rem .2rem .7rem;
+            background: #EFE9FB;
+            box-shadow: 0px 0px 5px 2px #A598FF;
+            }
+
+hr {
+  border: none;
+  height: 3px;
+  background-color: #CCBB91;
+}
+#nameID {
+margin: .7rem .3rem;
+}
+#name, #id {
+height: 1.8rem;
+font-size: 1.3rem;
+}
+
+    </style>
+</head>
+<body>
+
+<div id="topHeading"><h1>English Learning</h1><h2>The Secret Library</h2>
+</div>
+
+    <div id="output"><div id="cloze-div-secretLibrary" class="cloze-container"><button class="toggle-button" onclick="toggleAnswers('cloze-div-secretLibrary')">Show Answers</button><div class="sentence-div">Joan was a shy girl who did not have many friends. Recently, she had also been <span style="font-size: 70%;">1</span><select data-correct="struggling" data-group="0" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="struggling">struggling</option>
+<option value="abilities">abilities</option>
+<option value="courage">courage</option></select> with her self-worth. As she moved into higher grades at school, her subjects became more difficult, and her grades began to fall. She started to doubt her own <span style="font-size: 70%;">2</span><select data-correct="abilities" data-group="0" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="struggling">struggling</option>
+<option value="abilities">abilities</option>
+<option value="courage">courage</option></select>.
+</div>
+<div class="sentence-div">Joan was not rich, but she lived in a <span style="font-size: 70%;">3</span><select data-correct="sizeable" data-group="1" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="sizeable">sizeable</option>
+<option value="generations">generations</option>
+<option value="passageway">passageway</option>
+<option value="creaked">creaked</option></select> mansion that had belonged to her family for <span style="font-size: 70%;">4</span><select data-correct="generations" data-group="1" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="sizeable">sizeable</option>
+<option value="generations">generations</option>
+<option value="passageway">passageway</option>
+<option value="creaked">creaked</option></select>. One day, she discovered a narrow <span style="font-size: 70%;">5</span><select data-correct="passageway" data-group="1" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="sizeable">sizeable</option>
+<option value="generations">generations</option>
+<option value="passageway">passageway</option>
+<option value="creaked">creaked</option></select> hidden behind a secret door in one of the walls. She stepped inside and began to make her way down the dark, dusty passage. At the end of the passage stood a thick wooden door. Joan pressed her shoulder against it and it <span style="font-size: 70%;">6</span><select data-correct="creaked" data-group="1" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="sizeable">sizeable</option>
+<option value="generations">generations</option>
+<option value="passageway">passageway</option>
+<option value="creaked">creaked</option></select> open. The hidden room was a secret library filled with high bookshelves.
+</div>
+<div class="sentence-div">Joan had discovered the library because of a <span style="font-size: 70%;">7</span><select data-correct="mysterious" data-group="2" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="mysterious">mysterious</option>
+<option value="attic">attic</option>
+<option value="network">network</option></select> map she had found in her grandmother's <span style="font-size: 70%;">8</span><select data-correct="attic" data-group="2" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="mysterious">mysterious</option>
+<option value="attic">attic</option>
+<option value="network">network</option></select>. The map was from the war times and showed a <span style="font-size: 70%;">9</span><select data-correct="network" data-group="2" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="mysterious">mysterious</option>
+<option value="attic">attic</option>
+<option value="network">network</option></select> of secret passages and rooms used for hiding when enemy soldiers came.
+</div>
+<div class="sentence-div">At the center of the library stood a wooden <span style="font-size: 70%;">10</span><select data-correct="pedestal" data-group="3" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="pedestal">pedestal</option>
+<option value="dome">dome</option>
+<option value="network">network</option></select> with a glass <span style="font-size: 70%;">11</span><select data-correct="dome" data-group="3" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="pedestal">pedestal</option>
+<option value="dome">dome</option>
+<option value="network">network</option></select> on top. The dome was covering a leather-bound book. Joan picked up the heavy volume, and slipped it into her coat and took it to her bedroom.
+</div>
+<div class="sentence-div">Looking over the book in her room, Joan realized that it was a detailed family history and <span style="font-size: 70%;">12</span><select data-correct="genealogy" data-group="4" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="genealogy">genealogy</option>
+<option value="centuries">centuries</option>
+<option value="sizeable">sizeable</option></select> of her grandmother's family line. It described <span style="font-size: 70%;">13</span><select data-correct="centuries" data-group="4" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="genealogy">genealogy</option>
+<option value="centuries">centuries</option>
+<option value="sizeable">sizeable</option></select> of births, marriages, and family connections.
+</div>
+<div class="sentence-div">As Joan continued reading, she discovered that she was a direct <span style="font-size: 70%;">14</span><select data-correct="descendant" data-group="5" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="descendant">descendant</option>
+<option value="heroine">heroine</option>
+<option value="wounded">wounded</option>
+<option value="secret mission">secret mission</option>
+<option value="loads">loads</option>
+<option value="imprisonment">imprisonment</option></select> of a woman named Hanna Sadler. According to the family accounts, Hanna had been a courageous <span style="font-size: 70%;">15</span><select data-correct="heroine" data-group="5" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="descendant">descendant</option>
+<option value="heroine">heroine</option>
+<option value="wounded">wounded</option>
+<option value="secret mission">secret mission</option>
+<option value="loads">loads</option>
+<option value="imprisonment">imprisonment</option></select> during World War II. Hanna was a trained nurse who worked near the front lines, where she helped save the lives of hundreds of <span style="font-size: 70%;">16</span><select data-correct="wounded" data-group="5" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="descendant">descendant</option>
+<option value="heroine">heroine</option>
+<option value="wounded">wounded</option>
+<option value="secret mission">secret mission</option>
+<option value="loads">loads</option>
+<option value="imprisonment">imprisonment</option></select> soldiers. She also took on a <span style="font-size: 70%;">17</span><select data-correct="secret mission" data-group="5" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="descendant">descendant</option>
+<option value="heroine">heroine</option>
+<option value="wounded">wounded</option>
+<option value="secret mission">secret mission</option>
+<option value="loads">loads</option>
+<option value="imprisonment">imprisonment</option></select> as a spy for her country. She became a nurse in a Nazi hospital where she was able to gather <span style="font-size: 70%;">18</span><select data-correct="loads" data-group="5" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="descendant">descendant</option>
+<option value="heroine">heroine</option>
+<option value="wounded">wounded</option>
+<option value="secret mission">secret mission</option>
+<option value="loads">loads</option>
+<option value="imprisonment">imprisonment</option></select> of useful information. During this role, she also helped hundreds of people escape Nazi <span style="font-size: 70%;">19</span><select data-correct="imprisonment" data-group="5" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="descendant">descendant</option>
+<option value="heroine">heroine</option>
+<option value="wounded">wounded</option>
+<option value="secret mission">secret mission</option>
+<option value="loads">loads</option>
+<option value="imprisonment">imprisonment</option></select>.
+</div>
+<div class="sentence-div">Joan put down the book and walked across the room. She stood in front of the full-length mirror and looked at herself. She pulled back her shoulders, lifted her head high and stood tall. A sudden feeling of pride <span style="font-size: 70%;">20</span><select data-correct="washed over" data-group="6" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="washed over">washed over</option>
+<option value="loads">loads</option>
+<option value="dome">dome</option></select> her. She no longer felt small or powerless.
+</div>
+<div class="sentence-div">Knowing that she was the great-great-granddaughter of such a brave woman as Hanna gave Joan a new sense of <span style="font-size: 70%;">21</span><select data-correct="confidence" data-group="7" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="confidence">confidence</option>
+<option value="challenges">challenges</option>
+<option value="courage">courage</option></select>. From that day forward, Joan decided to face her <span style="font-size: 70%;">22</span><select data-correct="challenges" data-group="7" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="confidence">confidence</option>
+<option value="challenges">challenges</option>
+<option value="courage">courage</option></select> with greater <span style="font-size: 70%;">23</span><select data-correct="courage" data-group="7" onchange="checkAnswer(this)">
+<option value="">Select...</option>
+<option value="confidence">confidence</option>
+<option value="challenges">challenges</option>
+<option value="courage">courage</option></select>. She would work harder, believe in herself, and make her great-great-grandmother Hanna proud.
+</div>
+
+</div>
+
+</div>
+
+    <style>
+        .student-info-container{
+        max-width:30rem;
+        margin: 2rem auto;
+        background:#E6F2EE;
+        padding: 2rem;
+        border-radius: 6px;
+        box-shadow: 0 0 2px 5px gray;
+
+        }
+        #pdfButton{
+            padding:.7rem;
+            border-radius:6px;
+            font-weight:bold;
+        }
+        .inputZ{
+            padding: .3rem;
+            border-radius: 6px;
+        }
+    </style>
+
+
+    <div class="student-info-container">
+        <div class="input-group">
+            <input type="text" id="studentName" class="inputZ" value="Name" maxlength="25">
+            <input type="text" id="studentID" value="ID" class="inputZ" maxlength="25">
+        </div>
+        <p class="note">Name and ID required for PDF print.</p>
+        <button id="pdfButton" class="pdf-button" disabled>Print/Save as PDF</button>
+    </div>
+
+
+    <script>
+        const nameInput = document.getElementById('studentName');
+        const idInput = document.getElementById('studentID');
+        const pdfButton = document.getElementById('pdfButton');
+
+        const DEFAULTS = {
+            name: 'Name',
+            id: 'ID'
+        };
+
+        function sanitizeInput(input) {
+            const temp = document.createElement('div');
+            temp.textContent = input;
+            return temp.innerHTML;
+        }
+
+        function validateInput(input, fieldName) {
+            const sanitized = sanitizeInput(input.trim());
+
+            if (sanitized.length < 2) {
+                alert(`${fieldName} must be at least 2 characters long.`);
+                return false;
+            }
+
+            if (sanitized.length > 25) {
+                alert(`${fieldName} must be no more than 25 characters long.`);
+                return false;
+            }
+
+            return true;
+        }
+
+        function checkEnablePDF() {
+            const nameValue = nameInput.value.trim();
+            const idValue = idInput.value.trim();
+
+            const nameChanged = nameValue !== DEFAULTS.name;
+            const idChanged = idValue !== DEFAULTS.id;
+
+            const nameValid = nameValue.length >= 2 && nameValue.length <= 25;
+            const idValid = idValue.length >= 2 && idValue.length <= 25;
+
+            pdfButton.disabled = !(nameChanged && idChanged && nameValid && idValid);
+        }
+
+        nameInput.addEventListener('blur', function() {
+            const value = this.value.trim();
+            if (value !== DEFAULTS.name && value.length > 0) {
+                if (validateInput(value, 'Name')) {
+                    this.value = sanitizeInput(value);
+                } else {
+                    this.value = DEFAULTS.name;
+                }
+            }
+            checkEnablePDF();
+        });
+
+        idInput.addEventListener('blur', function() {
+            const value = this.value.trim();
+            if (value !== DEFAULTS.id && value.length > 0) {
+                if (validateInput(value, 'ID')) {
+                    this.value = sanitizeInput(value);
+                } else {
+                    this.value = DEFAULTS.id;
+                }
+            }
+            checkEnablePDF();
+        });
+
+        nameInput.addEventListener('input', checkEnablePDF);
+        idInput.addEventListener('input', checkEnablePDF);
+
+        nameInput.addEventListener('focus', function() {
+            if (this.value === DEFAULTS.name) {
+                this.value = '';
+            }
+        });
+
+        idInput.addEventListener('focus', function() {
+            if (this.value === DEFAULTS.id) {
+                this.value = '';
+            }
+        });
+
+        pdfButton.addEventListener('click', function() {
+            window.print();
+        });
+    </script>
+
+<script>
+let selectCounter = 0;
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+const savedClozeSelections = {};
+
+function toggleAnswers(containerId) {
+    const container = document.getElementById(containerId);
+    const button = container.querySelector('.toggle-button');
+    const selects = container.querySelectorAll('select[data-correct]');
+
+    if (button.textContent === 'Show Answers') {
+        savedClozeSelections[containerId] = Array.from(selects).map(select => select.value);
+
+        selects.forEach(select => {
+            const correctAnswer = select.getAttribute('data-correct');
+            select.value = correctAnswer;
+            select.classList.add('answer-shown');
+            select.style.backgroundColor = '#d4edda';
+        });
+        button.textContent = 'Hide Answers';
+    } else {
+        const saved = savedClozeSelections[containerId] || [];
+        selects.forEach((select, i) => {
+            select.value = saved[i] || '';
+            select.classList.remove('answer-shown');
+            select.style.backgroundColor = '';
+            if (select.value) {
+                checkAnswer(select);
+            }
+        });
+        delete savedClozeSelections[containerId];
+        button.textContent = 'Show Answers';
+    }
+}
+
+function checkAnswer(select) {
+    if (select.classList.contains('answer-shown')) {
+        return;
+    }
+
+    const correctAnswer = select.getAttribute('data-correct');
+    if (select.value === correctAnswer) {
+        select.style.backgroundColor = '#d4edda';
+    } else {
+        select.style.backgroundColor = '#f8d7da';
+    }
+}
+</script>
+
+     <footer style="margin-top:6rem;">...</footer>
+
+<script>
+(function () {
+    function shuffleSelectOptions(select) {
+        const opts = Array.from(select.options);
+        if (opts.length <= 2) return;
+
+        const placeholder = opts.shift(); // pull off the "-- Select --" / "Select..." option
+
+        for (let i = opts.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+
+        opts.unshift(placeholder); // put it back on top
+
+        select.innerHTML = '';
+        opts.forEach(o => select.appendChild(o));
+        select.value = ""; // force the placeholder to actually display
+    }
+
+    document.querySelectorAll('select[data-correct], select[data-answer]')
+        .forEach(shuffleSelectOptions);
+})();
+</script>
+
+</body></html>
