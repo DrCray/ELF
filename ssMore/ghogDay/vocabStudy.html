@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groundhog Day - Vocabulary Cards</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #1a1a2e;
+            color: #f0f0f0;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #e94560;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 5px rgba(233, 69, 96, 0.5);
+        }
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        .vocab-card {
+            background: linear-gradient(145deg, #2d2d44, #252536);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #39395a;
+        }
+        .vocab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-color: #e94560;
+        }
+        .card-closed {
+            padding: 15px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #e94560;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-open {
+            padding: 0;
+            display: none;
+        }
+        .card-header {
+            background-color: #e94560;
+            color: white;
+            padding: 20px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .card-content {
+            padding: 15px;
+        }
+        .definition {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #ccccdd;
+        }
+        .example {
+            background-color: rgba(233, 69, 96, 0.1);
+            border-left: 4px solid #e94560;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            line-height: 1.6;
+            color: #aaccff;
+        }
+        .example-title {
+            font-weight: bold;
+            color: #e94560;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .controls {
+            text-align: center;
+            margin: 30px 0;
+        }
+        button {
+            background-color: #e94560;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 8px 14px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #ff5773;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #8888aa;
+            font-size: 0.9rem;
+        }
+        .hint {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #8888aa;
+            font-style: italic;
+        }
+body.light-mode {
+    background-color: #f8f9fa;
+    color: #1d1d1f;
+}
+body.light-mode h1 {
+    color: #1e40af;
+    text-shadow: 0 0 8px rgba(30, 64, 175, 0.25);
+}
+body.light-mode .vocab-card {
+    background: linear-gradient(145deg, #ffffff, #f0f5ff);
+    border: 1px solid #dbeafe;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+body.light-mode .vocab-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    border-color: #3b82f6;
+}
+body.light-mode .card-closed {
+    color: #1e40af;
+}
+body.light-mode .card-header {
+    background-color: #1e40af;
+    color: white;
+}
+body.light-mode .definition {
+    color: #1E40AF;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    background-color: rgba(59, 130, 246, 0.10);
+    padding: .2rem .3rem;
+    border-radius: 0 10px 10px 0;
+    border-left: 5px solid #3b82f6;
+}
+body.light-mode .example {
+    border-left: 5px solid #3b82f6;
+    padding: 16px 18px 16px 22px;
+    border-radius: 0 10px 10px 0;
+    color: #1e293b;
+    line-height: 1.65;
+    font-size: 1.08rem;
+    font-weight: 500;
+    margin: 16px 0;
+}
+body.light-mode .example-title {
+    color: #1d4ed8;
+}
+body.light-mode button {
+    background-color: #1d4ed8;
+    color: white;
+}
+body.light-mode button:hover {
+    background-color: #3b82f6;
+}
+body.light-mode .hint,
+body.light-mode footer {
+    color: #4b5563;
+}
+body.dark-mode {
+    background-color: #1a1a2e;
+    color: #f0f0f0;
+}
+body.dark-mode h1 {
+    color: #e94560;
+    text-shadow: 0 0 5px rgba(233, 69, 96, 0.5);
+}
+    </style>
+</head>
+<body>
+    <h1>Groundhog Day Vocabulary Cards</h1>
+    <div class="hint">Click on any card to reveal the definition and example. Click again to close it.</div>
+
+    <div class="controls">
+        <button id="openAll">Open All Cards</button>
+        <button id="closeAll">Close All Cards</button>
+        <button id="themeToggle">Switch to Dark Mode</button>
+    </div>
+
+    <div class="cards-container" id="cardsContainer">
+        <!-- Cards will be generated by JavaScript -->
+    </div>
+
+    <footer>
+        Vocabulary extracted from "Groundhog Day" text | Created for learning purposes
+    </footer>
+
+    <script>
+        const vocabulary = [
+  {
+    "word": "comedy",
+    "definition": "A funny movie or play that is meant to make people laugh.",
+    "example": "We watched a comedy last night and laughed the whole time."
+  },
+  {
+    "word": "cover",
+    "definition": "To report on an event for TV, radio, or a newspaper.",
+    "example": "The journalist was sent to cover the election results."
+  },
+  {
+    "word": "takes place",
+    "definition": "Happens at a particular time or place.",
+    "example": "The music festival takes place every summer in the city park."
+  },
+  {
+    "word": "frustrated",
+    "definition": "Annoyed and unhappy because things are not going the way you want.",
+    "example": "She felt frustrated when her computer crashed for the third time."
+  },
+  {
+    "word": "arrogant",
+    "definition": "Believing you are better or more important than other people.",
+    "example": "The arrogant manager never listened to his team's ideas."
+  },
+  {
+    "word": "self-centered",
+    "definition": "Thinking mostly about yourself and your own needs.",
+    "example": "He was too self-centered to notice that his friend was upset."
+  },
+  {
+    "word": "crass",
+    "definition": "Rude and insensitive; lacking good manners or taste.",
+    "example": "His crass joke during the wedding speech embarrassed everyone."
+  },
+  {
+    "word": "cynical",
+    "definition": "Believing that people are selfish and not sincere, and that things will not turn out well.",
+    "example": "After years of broken promises, she became cynical about politicians."
+  },
+  {
+    "word": "heads back",
+    "definition": "Starts to return to a place.",
+    "example": "After lunch, she heads back to the office for a meeting."
+  },
+  {
+    "word": "closed",
+    "definition": "Blocked so that people cannot use it or travel on it.",
+    "example": "The bridge was closed for repairs, so we took a longer route."
+  },
+  {
+    "word": "blizzard",
+    "definition": "A very heavy snowstorm with strong winds.",
+    "example": "The blizzard left more than a meter of snow on the roads."
+  },
+  {
+    "word": "overnight",
+    "definition": "For the whole night, until the next morning.",
+    "example": "Our flight was cancelled, so we stayed overnight at a hotel near the airport."
+  },
+  {
+    "word": "relive",
+    "definition": "To live through the same experience again.",
+    "example": "In the dream, he had to relive his first day at school."
+  },
+  {
+    "word": "initially",
+    "definition": "At the beginning; at first.",
+    "example": "Initially, I didn't like my new job, but now I enjoy it."
+  },
+  {
+    "word": "confused",
+    "definition": "Unable to understand what is happening or what to do.",
+    "example": "The new tax form left many people confused."
+  },
+  {
+    "word": "predict",
+    "definition": "To say what will happen in the future before it happens.",
+    "example": "Nobody could predict that the small company would become so successful."
+  },
+  {
+    "word": "advantage",
+    "definition": "Something that helps you; to use something \"to your advantage\" means to use it to benefit yourself.",
+    "example": "She used her language skills to her advantage in the job interview."
+  },
+  {
+    "word": "consequences",
+    "definition": "The results or effects of an action, often bad ones.",
+    "example": "If you skip classes, you will have to face the consequences."
+  },
+  {
+    "word": "loop",
+    "definition": "A situation in which the same events keep repeating again and again.",
+    "example": "He felt trapped in a loop of working, eating, and sleeping."
+  },
+  {
+    "word": "experiment",
+    "definition": "To try new or different things to see what happens.",
+    "example": "The chef likes to experiment with spices from different countries."
+  },
+  {
+    "word": "behaviors",
+    "definition": "The ways that a person acts.",
+    "example": "The teacher praised the children's polite behaviors during the school trip."
+  },
+  {
+    "word": "selfish",
+    "definition": "Caring only about yourself and not about other people.",
+    "example": "It was selfish of him to eat the whole cake without sharing."
+  },
+  {
+    "word": "concerned",
+    "definition": "Caring about other people and how they feel.",
+    "example": "She is always concerned about the needs of her elderly neighbors."
+  },
+  {
+    "word": "skills",
+    "definition": "Abilities to do something well, usually learned through practice.",
+    "example": "Good communication skills are important in almost every job."
+  },
+  {
+    "word": "sculpting",
+    "definition": "Making shapes or figures by carving or shaping a material such as ice, stone, or wood.",
+    "example": "He spent the weekend sculpting a bird out of a block of wood."
+  },
+  {
+    "word": "compassionate",
+    "definition": "Showing care and sympathy for people who are suffering.",
+    "example": "The compassionate nurse sat with the frightened patient all night."
+  },
+  {
+    "word": "homeless",
+    "definition": "Having no home and usually living on the streets.",
+    "example": "The volunteers serve hot meals to homeless people every Sunday."
+  },
+  {
+    "word": "choking",
+    "definition": "Unable to breathe because something is stuck in the throat.",
+    "example": "The child was choking on a piece of candy until her father helped her."
+  },
+  {
+    "word": "colleague",
+    "definition": "A person you work with.",
+    "example": "I often have lunch with my colleagues from the sales department."
+  },
+  {
+    "word": "change of heart",
+    "definition": "A complete change in your feelings, opinions, or way of thinking.",
+    "example": "He planned to quit, but had a change of heart after talking with his boss."
+  },
+  {
+    "word": "attitude",
+    "definition": "The way you think and feel about something, which shows in how you act.",
+    "example": "With a positive attitude, she turned a bad situation into a learning experience."
+  },
+  {
+    "word": "new beginning",
+    "definition": "A fresh start; a chance to begin again in a better way.",
+    "example": "Moving to a new city felt like a new beginning for the whole family."
+  },
+  {
+    "word": "make a life",
+    "definition": "To build a home and a future somewhere or with someone.",
+    "example": "After college, they moved to Canada to make a life together."
+  },
+  {
+    "word": "used to",
+    "definition": "Describes something that was true in the past but is not true now.",
+    "example": "I used to hate vegetables, but now I eat them every day."
+  }
+];
+
+        function createCards() {
+            const container = document.getElementById('cardsContainer');
+
+            vocabulary.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'vocab-card';
+                card.dataset.word = item.word;
+
+                const closedDiv = document.createElement('div');
+                closedDiv.className = 'card-closed';
+                closedDiv.textContent = item.word;
+
+                const openDiv = document.createElement('div');
+                openDiv.className = 'card-open';
+
+                const header = document.createElement('div');
+                header.className = 'card-header';
+                header.textContent = item.word;
+
+                const content = document.createElement('div');
+                content.className = 'card-content';
+
+                const definition = document.createElement('div');
+                definition.className = 'definition';
+                definition.innerHTML = `<strong>Definition:</strong> ${item.definition}`;
+
+                const example = document.createElement('div');
+                example.className = 'example';
+                example.innerHTML = `<div class="example-title">Example</div>${item.example}`;
+
+                content.appendChild(definition);
+                content.appendChild(example);
+
+                openDiv.appendChild(header);
+                openDiv.appendChild(content);
+
+                card.appendChild(closedDiv);
+                card.appendChild(openDiv);
+
+                card.addEventListener('click', function(e) {
+                    if (e.target.tagName === 'BUTTON') return;
+
+                    const isOpen = this.querySelector('.card-open').style.display === 'block';
+
+                    if (isOpen) {
+                        this.querySelector('.card-open').style.display = 'none';
+                        this.querySelector('.card-closed').style.display = 'flex';
+                    } else {
+                        this.querySelector('.card-open').style.display = 'block';
+                        this.querySelector('.card-closed').style.display = 'none';
+                    }
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        function openAllCards() {
+            document.querySelectorAll('.vocab-card').forEach(card => {
+                card.querySelector('.card-open').style.display = 'block';
+                card.querySelector('.card-closed').style.display = 'none';
+            });
+        }
+
+        function closeAllCards() {
+            document.querySelectorAll('.vocab-card').forEach(card => {
+                card.querySelector('.card-open').style.display = 'none';
+                card.querySelector('.card-closed').style.display = 'flex';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createCards();
+
+            document.getElementById('openAll').addEventListener('click', openAllCards);
+            document.getElementById('closeAll').addEventListener('click', closeAllCards);
+        });
+    </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const body = document.body;
+    const toggleBtn = document.getElementById('themeToggle');
+
+    body.classList.add('light-mode');
+    toggleBtn.textContent = 'Switch to Dark Mode';
+
+    toggleBtn.addEventListener('click', function() {
+        if (body.classList.contains('light-mode')) {
+            body.classList.remove('light-mode');
+            body.classList.add('dark-mode');
+            toggleBtn.textContent = 'Switch to Light Mode';
+        } else {
+            body.classList.remove('dark-mode');
+            body.classList.add('light-mode');
+            toggleBtn.textContent = 'Switch to Dark Mode';
+        }
+    });
+});
+</script>
+</body>
+</html>

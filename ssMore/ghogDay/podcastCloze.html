@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groundhog Day Vocabulary Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 40rem;
+            margin: 10px auto;
+            padding: 10px;
+            background-color: #4A0004;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        .header {
+            background-color: #00274D;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .student-info {
+            background-color: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .student-info input {
+            width: 100%;
+            max-width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .section {
+            background-color: white;
+            padding: 10px;
+            margin-bottom: 10px; margin-top:1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            font-size:1.1rem
+        }
+        .dialogLine {
+            margin: .9rem 0;
+            font-size: .9rem;
+            line-height: 1.5;
+            border: thin solid #D2C8C8;
+            box-shadow: 0 0 4px #D2C8C8;
+            border-radius: 7px;
+            padding: .5rem
+        }
+        select {
+            font-size: .8rem;
+            border: 2px solid lightblue;
+            border-radius: 4px;
+            background-color: white;
+            cursor: pointer;
+            min-width: 4rem;
+        }
+        select.correct {
+            background-color: #CFFFE2;
+            color: #0404D0;
+            border-color: #27ae60;
+        }
+        select.incorrect {
+            background-color: #FEE2E5;
+            color: #940D0D;
+            border-color: #C70000;
+        }
+        .print-section {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 8px;
+        }
+        button {
+            padding: .33rem;
+            font-size: 1rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        button:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+        .error-message {
+            color: #e74c3c;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        @media print {
+            .print-section {
+                display: none;
+            }
+            body {
+                background-color: white;
+            }
+        }
+        footer { margin-top: 15rem; }
+    .toggle-button {
+      padding: 5px 10px;
+      font-size: .8rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      background-color: #007bff;
+      color: white;
+      transition: background-color 0.3s;
+    }
+    .toggle-button:hover {
+      background-color: #0056b3;
+    }
+    .output {
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background-color: #f9f9f9;
+      font-size: 16px;
+      word-wrap: break-word;
+      text-align:left;
+    }
+    .output.column {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .output.column span {
+      padding: 5px;
+      border-bottom: 1px solid #eee;
+    }
+ #theWordList {
+    display: none;
+  }
+  .show-hide-button {
+    margin: 0 0 1rem 0;
+    padding: 5px 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    background-color: #28a745;
+    color: white;
+    transition: background-color 0.3s;
+  }
+  .show-hide-button:hover {
+    background-color: #218838;
+  }
+  #subtitle {
+    font-size: 120%;
+  }
+
+#toggleAnswersBtn {
+  position: fixed;
+  top: 6px;
+  right: 16px;
+  z-index: 9999;
+}
+
+@media (min-width: 1025px) {
+  #toggleAnswersBtn {
+    top:0px;
+    right: 30%;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  #toggleAnswersBtn {
+    right: 40px;
+  }
+}
+
+</style>
+
+</head>
+<body>
+    <div class="header">
+        <h1>Groundhog Day Podcast</h1>
+        <p id="subtitle">Cloze/Select Quiz</p>
+        <p>Complete the sentences using vocabulary from the podcast</p>
+    </div>
+
+
+    <button class="show-hide-button" onclick="toggleWordList()">Show Word List</button>
+    <div id="theWordList">
+    <button class="toggle-button" onclick="toggleView()">View as Column</button>
+    <div class="output" id="output">
+</div>
+</div>
+<button id="toggleAnswersBtn" onclick="inStudyMode ? returnToQuiz() : studyMode()">Study Mode</button>
+
+    <div class="section">
+        <h3>Podcast Script with Blanks</h3>
+<h2>Groundhog Day - Podcast</h2><div class="dialogLine"><strong>Host:</strong> Welcome back to Story Time Weekly! Today we're talking about an article on a classic movie, Groundhog Day. Have you seen it?
+</div><div class="dialogLine"><strong>Guest:</strong> Oh, more times than I can count. Which is kind of funny, considering what the movie is about.
+</div><div class="dialogLine"><strong>Host:</strong> Right. Every time I watch it, I get a little <select data-answer="déjà vu"><option value="">-- Select --</option>
+<option value="déjà vu">déjà vu</option>
+<option value="bad mood">bad mood</option>
+<option value="wakes up on the wrong side of the bed">wakes up on the wrong side of the bed</option>
+<option value="get away with">get away with</option>
+<option value="stuck in a rut">stuck in a rut</option></select>.
+</div><div class="dialogLine"><strong>Guest:</strong> For anyone who doesn't know, Phil is a TV weatherman who gets sent to a tiny town for a festival, and he really doesn't want to be there.
+</div><div class="dialogLine"><strong>Host:</strong> He's in a <select data-answer="bad mood"><option value="">-- Select --</option>
+<option value="bad mood">bad mood</option>
+<option value="wakes up on the wrong side of the bed">wakes up on the wrong side of the bed</option>
+<option value="get away with">get away with</option>
+<option value="stuck in a rut">stuck in a rut</option>
+<option value="give up">give up</option></select> from the very first scene. He's the kind of guy who <select data-answer="wakes up on the wrong side of the bed"><option value="">-- Select --</option>
+<option value="wakes up on the wrong side of the bed">wakes up on the wrong side of the bed</option>
+<option value="get away with">get away with</option>
+<option value="stuck in a rut">stuck in a rut</option>
+<option value="give up">give up</option>
+<option value="make the most of">make the most of</option></select> every single morning.
+</div><div class="dialogLine"><strong>Guest:</strong> And then the joke is that it really is the same morning. Forever.
+</div><div class="dialogLine"><strong>Host:</strong> So, what would you do if that happened to you?
+</div><div class="dialogLine"><strong>Guest:</strong> Honestly? I'd eat chocolate cake for breakfast every day. Calories don't count if tomorrow never comes, right?
+</div><div class="dialogLine"><strong>Host:</strong> That's basically what Phil does at first. He realizes he can <select data-answer="get away with"><option value="">-- Select --</option>
+<option value="get away with">get away with</option>
+<option value="stuck in a rut">stuck in a rut</option>
+<option value="give up">give up</option>
+<option value="make the most of">make the most of</option>
+<option value="picks up">picks up</option></select> almost anything.
+</div><div class="dialogLine"><strong>Guest:</strong> Like robbing a bank! But that gets old pretty fast.
+</div><div class="dialogLine"><strong>Host:</strong> I think that's the most interesting part. Once the fun wears off, he's completely <select data-answer="stuck in a rut"><option value="">-- Select --</option>
+<option value="stuck in a rut">stuck in a rut</option>
+<option value="give up">give up</option>
+<option value="make the most of">make the most of</option>
+<option value="picks up">picks up</option>
+<option value="turns over a new leaf">turns over a new leaf</option></select>, and for a while he just wants to <select data-answer="give up"><option value="">-- Select --</option>
+<option value="give up">give up</option>
+<option value="make the most of">make the most of</option>
+<option value="picks up">picks up</option>
+<option value="turns over a new leaf">turns over a new leaf</option>
+<option value="figures out">figures out</option></select>.
+</div><div class="dialogLine"><strong>Guest:</strong> But he doesn't stay there. Instead, he decides to <select data-answer="make the most of"><option value="">-- Select --</option>
+<option value="make the most of">make the most of</option>
+<option value="picks up">picks up</option>
+<option value="turns over a new leaf">turns over a new leaf</option>
+<option value="figures out">figures out</option>
+<option value="come to terms with">come to terms with</option></select> all that extra time.
+</div><div class="dialogLine"><strong>Host:</strong> Right. He <select data-answer="picks up"><option value="">-- Select --</option>
+<option value="picks up">picks up</option>
+<option value="turns over a new leaf">turns over a new leaf</option>
+<option value="figures out">figures out</option>
+<option value="come to terms with">come to terms with</option>
+<option value="win over">win over</option></select> the piano, he learns French, he carves ice...
+</div><div class="dialogLine"><strong>Guest:</strong> I'd love a few bonus years to learn new things. Although I'd need a LOT of years for the piano.
+</div><div class="dialogLine"><strong>Host:</strong> Same here. But the real change isn't the hobbies. It's how he treats people. He slowly <select data-answer="turns over a new leaf"><option value="">-- Select --</option>
+<option value="turns over a new leaf">turns over a new leaf</option>
+<option value="figures out">figures out</option>
+<option value="come to terms with">come to terms with</option>
+<option value="win over">win over</option>
+<option value="food for thought">food for thought</option></select> and starts helping strangers instead of ignoring them.
+</div><div class="dialogLine"><strong>Guest:</strong> And he <select data-answer="figures out"><option value="">-- Select --</option>
+<option value="figures out">figures out</option>
+<option value="come to terms with">come to terms with</option>
+<option value="win over">win over</option>
+<option value="food for thought">food for thought</option>
+<option value="stood the test of time">stood the test of time</option></select> that he can't fix everything. Some things he can't change, no matter how many times he tries, and he has to <select data-answer="come to terms with"><option value="">-- Select --</option>
+<option value="come to terms with">come to terms with</option>
+<option value="win over">win over</option>
+<option value="food for thought">food for thought</option>
+<option value="stood the test of time">stood the test of time</option>
+<option value="second chance">second chance</option></select> that.
+</div><div class="dialogLine"><strong>Host:</strong> And of course, there's Rita. At first, he tries to <select data-answer="win over"><option value="">-- Select --</option>
+<option value="win over">win over</option>
+<option value="food for thought">food for thought</option>
+<option value="stood the test of time">stood the test of time</option>
+<option value="second chance">second chance</option>
+<option value="déjà vu">déjà vu</option></select> Rita with clever tricks.
+</div><div class="dialogLine"><strong>Guest:</strong> Which never works! She only falls for him once he's actually a good person.
+</div><div class="dialogLine"><strong>Host:</strong> I love that message. You can't fake being kind. The article calls it a comedy, and it is funny, but there's a lot of <select data-answer="food for thought"><option value="">-- Select --</option>
+<option value="food for thought">food for thought</option>
+<option value="stood the test of time">stood the test of time</option>
+<option value="second chance">second chance</option>
+<option value="déjà vu">déjà vu</option>
+<option value="bad mood">bad mood</option></select> in it too.
+</div><div class="dialogLine"><strong>Guest:</strong> Maybe that's why it has <select data-answer="stood the test of time"><option value="">-- Select --</option>
+<option value="stood the test of time">stood the test of time</option>
+<option value="second chance">second chance</option>
+<option value="déjà vu">déjà vu</option>
+<option value="bad mood">bad mood</option>
+<option value="wakes up on the wrong side of the bed">wakes up on the wrong side of the bed</option></select>. People still watch it every February.
+</div><div class="dialogLine"><strong>Host:</strong> And it gives everyone a bit of hope. If grumpy old Phil gets a <select data-answer="second chance"><option value="">-- Select --</option>
+<option value="second chance">second chance</option>
+<option value="déjà vu">déjà vu</option>
+<option value="bad mood">bad mood</option>
+<option value="wakes up on the wrong side of the bed">wakes up on the wrong side of the bed</option>
+<option value="get away with">get away with</option></select>, maybe the rest of us do too.
+</div><div class="dialogLine"><strong>Guest:</strong> Well, I promise I'll be in a better mood tomorrow.
+</div><div class="dialogLine"><strong>Host:</strong> As long as tomorrow actually comes! Thanks for listening, everyone. See you next time... hopefully not this time again.
+</div>
+
+</div>
+
+    <style>
+        .student-info-container{
+        max-width:30rem;
+        margin: 2rem auto;
+        background:#E6F2EE;
+        padding: 2rem;
+        border-radius: 6px;
+        box-shadow: 0 0 2px 5px gray;
+
+        }
+        #pdfButton{
+            padding:.7rem;
+            border-radius:6px;
+            font-weight:bold;
+        }
+        .inputZ{
+            padding: .3rem;
+            border-radius: 6px;
+        }
+    </style>
+
+
+    <div class="student-info-container">
+        <div class="input-group">
+            <input type="text" id="studentName" class="inputZ" value="Name" maxlength="25">
+            <input type="text" id="studentID" value="ID" class="inputZ" maxlength="25">
+        </div>
+        <p class="note">Name and ID required for Print/Save PDF.</p>
+        <button id="pdfButton" class="pdf-button">Print/Save as PDF</button>
+    </div>
+
+
+    <script>
+        const nameInput = document.getElementById('studentName');
+        const idInput = document.getElementById('studentID');
+        const pdfButton = document.getElementById('pdfButton');
+
+        // Placeholder text shown in the empty fields
+        const DEFAULTS = { name: 'Name', id: 'ID' };
+
+        // A field counts only if it was changed from its default and has 2+ characters
+        function isFilled(input, defaultValue) {
+            const value = input.value.trim();
+            return value !== defaultValue && value.length >= 2;
+        }
+
+        // Clear the placeholder text when a field gets focus, restore it if left empty
+        function bindPlaceholder(input, defaultValue) {
+            input.addEventListener('focus', function () {
+                if (this.value === defaultValue) this.value = '';
+            });
+            input.addEventListener('blur', function () {
+                this.value = this.value.trim() || defaultValue;
+            });
+        }
+
+        bindPlaceholder(nameInput, DEFAULTS.name);
+        bindPlaceholder(idInput, DEFAULTS.id);
+
+        pdfButton.addEventListener('click', function () {
+            if (!isFilled(nameInput, DEFAULTS.name) || !isFilled(idInput, DEFAULTS.id)) {
+                alert('Name and ID required for Print/Save PDF');
+                return;
+            }
+            window.print();
+        });
+    </script>
+
+    <script>
+        document.querySelectorAll('select').forEach(select => {
+            select.addEventListener('change', function() {
+                const correctAnswer = this.getAttribute('data-answer');
+                const selectedValue = this.value;
+
+                if (selectedValue === correctAnswer) {
+                    this.classList.remove('incorrect');
+                    this.classList.add('correct');
+                } else if (selectedValue !== '') {
+                    this.classList.remove('correct');
+                    this.classList.add('incorrect');
+                } else {
+                    this.classList.remove('correct', 'incorrect');
+                }
+            });
+        });
+
+window.addEventListener('beforeunload', function() {
+    document.querySelectorAll('select').forEach(select => {
+        select.selectedIndex = 0;
+    });
+});
+
+// ---- Study Mode / Return to Quiz ----
+let inStudyMode = false;
+let savedSelections = [];
+
+// Show every correct answer, remembering the student's choices first
+function studyMode() {
+    const selects = document.querySelectorAll('select[data-answer]');
+    savedSelections = Array.from(selects).map(select => ({
+        value: select.value,
+        correct: select.classList.contains('correct'),
+        incorrect: select.classList.contains('incorrect')
+    }));
+    selects.forEach(select => {
+        select.value = select.getAttribute('data-answer');
+        select.classList.add('correct');
+        select.classList.remove('incorrect');
+    });
+    inStudyMode = true;
+    document.getElementById('toggleAnswersBtn').textContent = 'Return to Quiz';
+}
+
+// Hide the answers and restore the student's choices exactly as they were
+function returnToQuiz() {
+    const selects = document.querySelectorAll('select[data-answer]');
+    selects.forEach((select, i) => {
+        const saved = savedSelections[i];
+        if (!saved) return;
+        select.value = saved.value;
+        select.classList.toggle('correct', saved.correct);
+        select.classList.toggle('incorrect', saved.incorrect);
+    });
+    savedSelections = [];
+    inStudyMode = false;
+    document.getElementById('toggleAnswersBtn').textContent = 'Study Mode';
+}
+</script>
+
+<script>
+    function updateOutput() {
+      const selects = document.querySelectorAll('select[data-answer]');
+      const output = document.getElementById('output');
+      const isColumnView = output.classList.contains('column');
+      const answers = Array.from(selects).map(select => select.getAttribute('data-answer'));
+
+      if (isColumnView) {
+        output.innerHTML = answers.map(answer => `<span>${answer}
+</span>`).join('');
+      } else {
+        output.innerHTML = answers.join(' &nbsp; &nbsp; &nbsp; ');
+      }
+    }
+
+    function toggleView() {
+      const output = document.getElementById('output');
+      const button = document.querySelector('.toggle-button');
+      output.classList.toggle('column');
+      button.textContent = output.classList.contains('column')
+        ? 'Close Column View'
+        : 'View as Column';
+      updateOutput();
+    }
+
+    updateOutput();
+</script>
+
+  <script>
+  function toggleWordList() {
+    const wordList = document.getElementById('theWordList');
+    const showHideButton = document.querySelector('.show-hide-button');
+    if (wordList.style.display === 'none' || wordList.style.display === '') {
+      wordList.style.display = 'block';
+      showHideButton.textContent = 'Hide Word List';
+    } else {
+      wordList.style.display = 'none';
+      showHideButton.textContent = 'Show Word List';
+    }
+  }
+</script>
+
+<script>
+(function () {
+    function shuffleSelectOptions(select) {
+        const opts = Array.from(select.options);
+        if (opts.length <= 2) return;
+
+        const placeholder = opts.shift(); // pull off the "-- Select --" / "Select..." option
+
+        for (let i = opts.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+
+        opts.unshift(placeholder); // put it back on top
+
+        select.innerHTML = '';
+        opts.forEach(o => select.appendChild(o));
+        select.value = ""; // force the placeholder to actually display
+    }
+
+    document.querySelectorAll('select[data-correct], select[data-answer]')
+        .forEach(shuffleSelectOptions);
+})();
+</script>
+    <footer>...
+</footer>
+
+</body>
+
+</html>
