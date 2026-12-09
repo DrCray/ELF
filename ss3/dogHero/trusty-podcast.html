@@ -8,198 +8,462 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --brand: #26215C;
-    --brand-soft: #4a4390;
-    --paper: #f8f4ec;
-    --card: #fffdf8;
-    --ink: #2b2733;
-    --muted: #6d6778;
-    --line: #e6dfd2;
-    --alex: #26215C;
-    --alex-bg: #eeecf8;
-    --amanda: #b4532a;
-    --amanda-bg: #fbeee6;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #17151f;
-      --card: #211e2c;
-      --ink: #ece8f4;
-      --muted: #a39db3;
-      --line: #36314a;
-      --alex: #b3abf5;
-      --alex-bg: #2a2545;
-      --amanda: #f0a27c;
-      --amanda-bg: #3a2620;
-      --brand-soft: #b3abf5;
-    }
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "DM Sans", system-ui, sans-serif;
-    background: var(--paper);
-    color: var(--ink);
+/* Basic page setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: "DM Sans", Arial, sans-serif;
+    background: #f8f4ec;
+    color: #2b2733;
     line-height: 1.65;
-    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
-  }
-
-  .wrap { max-width: 760px; margin: 0 auto; padding: .8rem;}
-
-  header { text-align: center; margin-bottom: 1.75rem; }
-  .eyebrow {
-    font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--brand-soft); font-weight: 700;
-  }
-  h1 {
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(1.9rem, 1.4rem + 2.6vw, 3rem);
-    line-height: 1.15; margin: 0.4rem 0 0.6rem; color: var(--ink);
-  }
-  .hosts { color: var(--muted); font-size: 0.95rem; }
-  .hosts b.a { color: var(--alex); }
-  .hosts b.m { color: var(--amanda); }
-
-  /* Fake audio player (anchor) */
-  .player {
-    display: flex; align-items: center; gap: 1rem;
-    text-decoration: none; color: #fff;
-    background: linear-gradient(135deg, #26215C, #3d3585);
-    border-radius: 18px; padding: 1rem 1.25rem;
-    box-shadow: 0 8px 24px rgba(38,33,92,0.25);
-    transition: transform .2s ease, box-shadow .2s ease;
-  }
-  .player {
-    position: relative;
-    z-index: 1000;
-    overflow: visible;
-    isolation: isolate;
+    font-size: 16px;
+    padding-bottom: 9rem;
 }
 
-  .player:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(38,33,92,0.35); }
-    .player svg { flex: 1 1 auto; display: block; width: 100%; height: auto; }
-    .player svg {
-    position: relative;
-    z-index: 1;
+.wrap {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 13px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #4a4390;
+    font-weight: bold;
+}
+
+h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 36px;
+    line-height: 1.15;
+    margin: 7px 0 10px;
+    color: #2b2733;
+}
+
+.hosts {
+    color: #6d6778;
+    font-size: 15px;
+}
+
+.hosts b.a {
+    color: #26215c;
+}
+
+.hosts b.m {
+    color: #b4532a;
+}
+
+/* Podcast player */
+.player {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #30296f;
+    background: linear-gradient(135deg, #26215c, #3d3585);
+    border-radius: 18px;
+    text-decoration: none;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(38, 33, 92, 0.25);
+    transition: box-shadow 0.2s ease;
+}
+
+.player:hover {
+    box-shadow: 0 12px 30px rgba(38, 33, 92, 0.35);
+}
+
+.player svg {
+    display: block;
+    width: 100%;
+    height: auto;
     overflow: visible;
 }
-  .player text { fill: currentColor; font-family: "DM Sans", system-ui, sans-serif; }
-  .play {
-    flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%;
-    background: #fff; display: grid; place-items: center;
-    transition: transform .2s ease;
-  }
-  .player:hover .play { transform: scale(1.08); }
-  .play::before {
-    content: ""; margin-left: 4px;
-    border-style: solid; border-width: 10px 0 10px 16px;
-    border-color: transparent transparent transparent #26215C;
-  }
-  .track { flex: 1; min-width: 0; }
-  .track-title { font-weight: 700; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bar { position: relative; height: 6px; background: rgba(255,255,255,0.25); border-radius: 3px; margin: 0.55rem 0 0.35rem; overflow: hidden; }
-  .bar span { position: absolute; inset: 0 auto 0 0; width: 0; background: #f0a27c; border-radius: 3px; transition: width 1.2s ease; }
-  .player:hover .bar span { width: 18%; }
-  .times { display: flex; justify-content: space-between; font-size: 0.78rem; opacity: 0.8; }
 
-  /* Menu links */
-  nav {
-    display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;
-    margin: 1.25rem 0 2.25rem;
-  }
-  nav a {
-    flex: 1 1 140px; text-align: center; text-decoration: none;
-    padding: 0.65rem 1rem; border-radius: 999px;
-    border: 1.5px solid var(--brand-soft); color: var(--brand-soft);
-    font-weight: 500; font-size: 0.95rem;
-    transition: background .2s ease, color .2s ease;
-  }
-  nav a:hover { background: var(--brand-soft); color: var(--card); }
+.player text {
+    fill: #ffffff;
+    font-family: "DM Sans", Arial, sans-serif;
+}
 
-  /* Script */
-  .script {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 18px; padding: clamp(1rem, 3vw, 2rem);
-    display: flex; flex-direction: column; gap: 0.9rem;
-  }
-  .script h2 {
+/* Navigation links */
+nav {
+    display: block;
+    text-align: center;
+    margin: 20px 0 36px;
+}
+
+nav a {
+    display: inline-block;
+    width: 23%;
+    min-width: 130px;
+    margin: 4px 2px;
+    padding: 10px 12px;
+    border: 1px solid #4a4390;
+    border-radius: 30px;
+    color: #4a4390;
+    text-align: center;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    background: #4a4390;
+    color: #fffdf8;
+}
+
+/* Episode script container */
+.script {
+    background: #fffdf8;
+    border: 1px solid #e6dfd2;
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.script h2 {
     font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem);
-    margin-bottom: 0.25rem;
-  }
-  .line {
-    display: flex; flex-direction: column; gap: 0.2rem;
-    padding: 0.8rem; border-radius: 12px; border-left: 4px solid;
+    font-size: 25px;
+    margin-bottom: 14px;
+}
 
-  }
-  .line.alex { background: var(--alex-bg); border-color: var(--alex); }
-  .line.amanda { background: var(--amanda-bg); border-color: var(--amanda); }
-  .speaker { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
-  .alex .speaker { color: var(--alex); }
-  .amanda .speaker { color: var(--amanda); }
+/* Individual dialogue lines */
+.line {
+    display: block;
+    padding: 12px;
+    margin-bottom: 14px;
+    border: 0;
+    border-left: 4px solid #26215c;
+    border-radius: 12px;
+}
 
+.line:last-child {
+    margin-bottom: 0;
+}
 
+.line.alex {
+    background: #eeecf8;
+    border-left-color: #26215c;
+}
 
+.line.amanda {
+    background: #fbeee6;
+    border-left-color: #b4532a;
+}
 
-  /* Glossary terms + sticky definition box */
-  .script strong {
-    cursor: pointer; border-bottom: 2px dotted currentColor;
-    transition: background .15s ease;
-    border-radius: 3px; padding: 0 2px;
-  }
-  .script strong:hover, .script strong.active { background: rgba(240,162,124,0.3); }
-  body { padding-bottom: 9rem; }
-  .gloss {
-    position: fixed; left: 50%; bottom: 0; z-index: 50;
-    width: min(760px, 92%); transform: translate(-50%, 110%);
-    background: var(--card); color: var(--ink);
-    border: 1px solid var(--line); border-top: 4px solid var(--brand-soft);
+.speaker {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.alex .speaker {
+    color: #26215c;
+}
+
+.amanda .speaker {
+    color: #b4532a;
+}
+
+.line p {
+    margin: 0;
+}
+
+/* Clickable glossary expressions */
+.script strong {
+    cursor: pointer;
+    border-bottom: 2px dotted currentColor;
+    border-radius: 3px;
+    padding: 0 2px;
+}
+
+.script strong:hover,
+.script strong.active {
+    background: rgba(240, 162, 124, 0.3);
+}
+
+/* Fixed glossary definition panel */
+.gloss {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    z-index: 50;
+    width: 92%;
+    max-width: 760px;
+    padding: 13px 44px 10px 16px;
+    background: #fffdf8;
+    color: #2b2733;
+    border: 1px solid #e6dfd2;
+    border-top: 4px solid #4a4390;
     border-radius: 16px 16px 0 0;
-    padding: .8rem 2.75rem .5rem 1rem;
-    box-shadow: 0 -8px 24px rgba(0,0,0,0.12);
-    transition: transform .25s ease;
-    line-height: 1.2;
-  }
-  .gloss.show { transform: translate(-50%, 0); }
-  .gloss-term { font-family: "Playfair Display", Georgia, serif; font-size: 1.2rem; font-weight: 700; }
-  .gloss-type { font-size: 0.75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--amanda); margin-left: .4rem; }
-  .gloss-def { margin: .25rem 0 .35rem; }
-  .gloss-ex { color: var(--muted); font-style: italic; }
-  .gloss-close {
-    position: absolute; top: .6rem; right: .75rem;
-    width: 2rem; height: 2rem; border: 0; border-radius: 50%;
-    background: transparent; color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer;
-  }
-  .gloss-close:hover { background: var(--line); }
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+    line-height: 1.3;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-50%, 20px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.gloss.show {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.gloss-term {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.gloss-type {
+    margin-left: 6px;
+    color: #b4532a;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.gloss-def {
+    margin: 5px 0;
+}
+
+.gloss-ex {
+    color: #6d6778;
+    font-style: italic;
+}
+
+.gloss-close {
+    position: absolute;
+    top: 9px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #6d6778;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.gloss-close:hover {
+    background: #e6dfd2;
+}
+
+/* Dark color scheme */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #17151f;
+        color: #ece8f4;
+    }
+
+    h1 {
+        color: #ece8f4;
+    }
+
+    .eyebrow,
+    nav a {
+        color: #b3abf5;
+    }
+
+    nav a {
+        border-color: #b3abf5;
+    }
+
+    nav a:hover {
+        background: #b3abf5;
+        color: #211e2c;
+    }
+
+    .hosts {
+        color: #a39db3;
+    }
+
+    .hosts b.a,
+    .alex .speaker {
+        color: #b3abf5;
+    }
+
+    .hosts b.m,
+    .amanda .speaker {
+        color: #f0a27c;
+    }
+
+    .script {
+        background: #211e2c;
+        border-color: #36314a;
+    }
+
+    .line.alex {
+        background: #2a2545;
+        border-left-color: #b3abf5;
+    }
+
+    .line.amanda {
+        background: #3a2620;
+        border-left-color: #f0a27c;
+    }
+
+    .gloss {
+        background: #211e2c;
+        color: #ece8f4;
+        border-color: #36314a;
+        border-top-color: #b3abf5;
+    }
+
+    .gloss-type {
+        color: #f0a27c;
+    }
+
+    .gloss-ex,
+    .gloss-close {
+        color: #a39db3;
+    }
+
+    .gloss-close:hover {
+        background: #36314a;
+    }
+}
+
+/* Small screens */
+@media screen and (max-width: 520px) {
+    .wrap {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .script {
+        padding: 14px;
+    }
+
+    .line {
+        padding: 11px;
+    }
+
+    nav a {
+        width: 46%;
+        min-width: 0;
+        margin: 4px 1%;
+    }
+
+    .player {
+        padding: 9px;
+    }
+}
+</style>
 
 
+<style>
+/* Simple podcast player */
+.audio-player {
+    text-align: center;
+    margin: 1.25rem 0;
+}
 
+.audio-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    background: #26215C;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(38,33,92,0.2);
+    transition: background 0.2s, box-shadow 0.2s;
+}
 
+/* Waveform */
+.audio-link .wave {
+    display: block;
+    width: 26px;
+    height: 14px;
+    color: #f0a27c;
+    margin-right: 13px;
+}
+
+/* Play symbol */
+.audio-link .play {
+    color: #f0a27c;
+    font-size: 17px;
+    margin-right: 12px;
+}
+
+/* Episode title */
+.audio-link .audio-title {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.2px;
+}
+
+/* Hover */
+.audio-link:hover {
+    background: #3d3585;
+    box-shadow: 0 5px 12px rgba(38,33,92,0.3);
+}
+
+.audio-link:hover .play {
+    color: #fff;
+}
 </style>
 </head>
 <body>
   <main class="wrap">
     <header>
-      <div class="eyebrow">ddddPodcast Episode</div>
+      <div class="eyebrow">Podcast Episode</div>
       <h1>The Dog Who Led the Way</h1>
       <p class="hosts">with <b class="a">Alex</b> &amp; <b class="m">Amanda</b></p>
     </header>
 
-    <a class="player" href="placeholder" target="_blank" rel="noopener" aria-label="Play episode: The Dog Who Led the Way">
-      <svg viewBox="0 0 600 80" aria-hidden="true" focusable="false">
-        <g class="btn">
-          <circle cx="38" cy="40" r="34" fill="#fff"/>
-          <path d="M29 24 L55 40 L29 56 Z" fill="#26215C"/>
-        </g>
-        <text x="92" y="22" font-size="14" opacity=".75" letter-spacing="1.5">PODCAST EPISODE</text>
-        <text x="92" y="46" font-size="22" font-weight="700">The Dog Who Led the Way</text>
-        <rect x="92" y="56" width="500" height="6" rx="3" fill="#fff" fill-opacity=".25"/>
-        <rect class="progress" x="92" y="56" width="90" height="6" rx="3" fill="#f0a27c"/>
-        <circle class="knob" cx="92" cy="59" r="6" fill="#fff"/>
-        <text x="92" y="78" font-size="13" opacity=".8">0:00</text>
-        <text x="592" y="78" font-size="13" opacity=".8" text-anchor="end">3:10</text>
-      </svg>
+
+
+<div class="audio-player">
+    <a href="YOUR_YOUTUBE_URL"
+       class="audio-link"
+       target="_blank"
+       rel="noopener"
+       aria-label="Listen to The Dog Who Led the Way">
+
+        <svg class="wave" viewBox="0 0 24 12"
+             width="24" height="12" fill="currentColor">
+            <rect x="0"  y="4" width="2" height="4" rx="1"/>
+            <rect x="4"  y="2" width="2" height="8" rx="1"/>
+            <rect x="8"  y="0" width="2" height="12" rx="1"/>
+            <rect x="12" y="3" width="2" height="6" rx="1"/>
+            <rect x="16" y="1" width="2" height="10" rx="1"/>
+            <rect x="20" y="5" width="2" height="2" rx="1"/>
+        </svg>
+
+        <span class="play">▶</span>
+
+        <span class="audio-title">
+            The Dog Who Led the Way
+        </span>
+
     </a>
+</div>
 
     <nav>
       <a href="placeholder" target="_blank" rel="noopener">placeholder</a>
