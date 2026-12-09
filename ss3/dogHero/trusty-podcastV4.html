@@ -36,16 +36,16 @@
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
-    font-family: "DM Sans", system-ui, sans-serif;
+    font-family: "DM Sans", Arial, sans-serif;
     background: var(--paper);
     color: var(--ink);
+    font-size: 1rem;
     line-height: 1.65;
-    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
+    padding-bottom: 9rem;
   }
-
-
- .wrap { max-width: 760px; margin: 0 auto; padding: clamp(1.25rem, 3vw, 3rem) 12px 4rem; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 1.25rem 0.75rem 4rem; }
 
   header { text-align: center; margin-bottom: 1.75rem; }
   .eyebrow {
@@ -54,131 +54,122 @@
   }
   h1 {
     font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(1.9rem, 1.4rem + 2.6vw, 3rem);
-    line-height: 1.15; margin: 0.4rem 0 0.6rem; color: var(--ink);
+    font-size: 2rem; line-height: 1.15; margin: 0.4rem 0 0.6rem;
   }
   .hosts { color: var(--muted); font-size: 0.95rem; }
   .hosts b.a { color: var(--alex); }
   .hosts b.m { color: var(--amanda); }
 
-  /* Fake audio player (anchor + SVG) */
-  .player { display: block; text-decoration: none; border-radius: 18px; }
-  .player svg {
-    display: block; width: calc(100% - 12px); margin-inline: auto; height: auto; overflow: visible;
-    filter: drop-shadow(0 6px 14px rgba(38,33,92,0.28)); transition: filter .2s ease;
+  /* Fake audio player: the link draws the box, the SVG draws the contents */
+  .player {
+    display: block; text-decoration: none; color: #fff;
+    background-color: #26215C;
+    background-image: linear-gradient(135deg, #26215C, #3d3585);
+    border-radius: 18px;
+    padding: 0.75rem 1rem;
+    box-shadow: 0 6px 14px rgba(38,33,92,0.28);
+    transition: box-shadow 0.2s ease;
   }
-  .player:hover svg, .player:focus-visible svg { filter: drop-shadow(0 10px 20px rgba(38,33,92,0.4)); }
-  .player .btn { transform-box: fill-box; transform-origin: center; transition: transform .2s ease; }
-  .player:hover .btn, .player:focus-visible .btn { transform: scale(1.08); }
-  .player .progress { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform 1.2s ease; }
-  .player:hover .progress, .player:focus-visible .progress { transform: scaleX(1); }
-  .player .knob { transition: transform 1.2s ease; }
-  .player:hover .knob, .player:focus-visible .knob { transform: translateX(86px); }
-  .player text { font-family: "DM Sans", system-ui, sans-serif; fill: #fff; }
-  .player .t-title { font-weight: 700; font-size: 19px; }
-  .player .t-sub { font-size: 13px; opacity: .75; letter-spacing: .08em; text-transform: uppercase; }
-  .player .t-time { font-size: 13px; opacity: .8; }
+  .player:hover, .player:focus { box-shadow: 0 10px 22px rgba(38,33,92,0.42); }
+  .player svg { display: block; width: 100%; height: auto; }
+  .player text { font-family: "DM Sans", Arial, sans-serif; fill: #fff; }
 
   /* Menu links */
   nav {
-    display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;
-    margin: 1.25rem 0 2.25rem;
+    display: flex; flex-wrap: wrap; justify-content: center;
+    margin: 1rem -0.3rem 2rem;
   }
   nav a {
-    flex: 1 1 140px; text-align: center; text-decoration: none;
+    flex: 1 1 140px; margin: 0.3rem;
+    text-align: center; text-decoration: none;
     padding: 0.65rem 1rem; border-radius: 999px;
-    border: 1.5px solid var(--brand-soft); color: var(--brand-soft);
+    border: 2px solid var(--brand-soft); color: var(--brand-soft);
     font-weight: 500; font-size: 0.95rem;
-    transition: background .2s ease, color .2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
-  nav a:hover { background: var(--brand-soft); color: var(--card); }
+  nav a:hover { background-color: var(--brand-soft); color: var(--card); }
 
   /* Script */
   .script {
     background: var(--card); border: 1px solid var(--line);
-    border-radius: 18px; padding: clamp(.5rem, 2vw, 1rem);
-    display: flex; flex-direction: column; gap: 0.9rem;
+    border-radius: 18px; padding: 0.5rem;
   }
   .script h2 {
     font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem);
-    margin-bottom: 0.25rem;
+    font-size: 1.3rem; padding: 0.25rem 0.25rem 0;
   }
   .line {
-    display: flex; flex-direction: column; gap: 0.2rem;
-    padding: 0.75rem .75rem; border-radius: 12px; border-left: 4px solid;
+    margin-top: 0.9rem;
+    padding: 0.75rem 0.75rem 0.75rem 1rem;
+    border-radius: 12px;
   }
-  .line.alex { background: var(--alex-bg); border-color: var(--alex);  }
-  .line.amanda { background: var(--amanda-bg); border-color: var(--amanda);  }
-  .speaker { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .line.alex   { background: var(--alex-bg);   box-shadow: inset 4px 0 0 var(--alex); }
+  .line.amanda { background: var(--amanda-bg); box-shadow: inset 4px 0 0 var(--amanda); }
+  .speaker {
+    display: block; margin-bottom: 0.2rem;
+    font-weight: 700; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+  }
   .alex .speaker { color: var(--alex); }
   .amanda .speaker { color: var(--amanda); }
- /* @media (max-width: 520px) { .line { max-width: 100%; } } */
 
   /* Glossary terms + sticky definition box */
   .script strong {
     cursor: pointer; border-bottom: 2px dotted currentColor;
-    transition: background .15s ease;
     border-radius: 3px; padding: 0 2px;
   }
   .script strong:hover, .script strong.active { background: rgba(240,162,124,0.3); }
-  body { padding-bottom: 9rem; }
   .gloss {
     position: fixed; left: 50%; bottom: 0; z-index: 50;
-    width: min(760px, 96%); transform: translate(-50%, 110%);
+    width: 96%; max-width: 760px;
+    -webkit-transform: translate(-50%, 110%); transform: translate(-50%, 110%);
     background: var(--card); color: var(--ink);
     border: 1px solid var(--line); border-top: 4px solid var(--brand-soft);
     border-radius: 16px 16px 0 0;
-    padding: .8rem 1rem .5rem;
+    padding: 0.8rem 2.75rem 0.5rem 1rem;
     box-shadow: 0 -8px 24px rgba(0,0,0,0.12);
-    transition: transform .25s ease;
+    transition: transform 0.25s ease;
   }
-  .gloss.show { transform: translate(-50%, 0); }
+  .gloss.show { -webkit-transform: translate(-50%, 0); transform: translate(-50%, 0); }
   .gloss-term { font-family: "Playfair Display", Georgia, serif; font-size: 1.2rem; font-weight: 700; }
-  .gloss-type { font-size: 0.75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--amanda); margin-left: .4rem; }
-  .gloss-def { margin: .25rem 0 .35rem; }
+  .gloss-type { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amanda); margin-left: 0.4rem; }
+  .gloss-def { margin: 0.25rem 0 0.35rem; }
   .gloss-ex { color: var(--muted); font-style: italic; }
   .gloss-close {
-    position: absolute; top: .6rem; right: .75rem;
+    position: absolute; top: 0.6rem; right: 0.75rem;
     width: 2rem; height: 2rem; border: 0; border-radius: 50%;
     background: transparent; color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer;
   }
   .gloss-close:hover { background: var(--line); }
+
+  /* Desktop */
+  @media (min-width: 768px) {
+    body { font-size: 1.1rem; }
+    .wrap { padding: 3rem 1rem 4rem; }
+    h1 { font-size: 3rem; }
+    .script { padding: 1rem; }
+    .script h2 { font-size: 1.6rem; }
+  }
 </style>
 </head>
 <body>
   <main class="wrap">
     <header>
-      <div class="eyebrow">yyyzPodcast Episode</div>
+      <div class="eyebrow">zzzPodcast Episode</div>
       <h1>The Dog Who Led the Way</h1>
       <p class="hosts">with <b class="a">Alex</b> &amp; <b class="m">Amanda</b></p>
     </header>
 
     <a class="player" href="placeholder" target="_blank" rel="noopener" aria-label="Play episode: The Dog Who Led the Way">
-      <svg viewBox="0 0 640 110" role="img" aria-hidden="true">
-        <defs>
-          <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#26215C"/>
-            <stop offset="1" stop-color="#3d3585"/>
-          </linearGradient>
-        </defs>
-        <rect class="bg" x="0" y="0" width="640" height="110" rx="18" fill="url(#pg)"/>
-        <g class="btn">
-          <circle cx="56" cy="55" r="28" fill="#fff"/>
-          <path d="M48 41 L70 55 L48 69 Z" fill="#26215C"/>
-        </g>
-        <text class="t-sub" x="104" y="36">Podcast Episode</text>
-        <text class="t-title" x="104" y="60">The Dog Who Led the Way</text>
-        <rect x="104" y="74" width="476" height="6" rx="3" fill="#fff" fill-opacity=".25"/>
-        <rect class="progress" x="104" y="74" width="86" height="6" rx="3" fill="#f0a27c"/>
-        <circle class="knob" cx="104" cy="77" r="6" fill="#fff"/>
-        <text class="t-time" x="104" y="98">0:00</text>
-        <text class="t-time" x="580" y="98" text-anchor="end">3:10</text>
-        <g fill="#fff" opacity=".55">
-          <rect x="598" y="46" width="4" height="18" rx="2"/>
-          <rect x="606" y="40" width="4" height="30" rx="2"/>
-          <rect x="614" y="49" width="4" height="12" rx="2"/>
-        </g>
+      <svg viewBox="0 0 600 80" aria-hidden="true" focusable="false">
+        <circle cx="38" cy="40" r="34" fill="#fff"/>
+        <path d="M29 24 L55 40 L29 56 Z" fill="#26215C"/>
+        <text x="92" y="22" font-size="14" opacity=".75" letter-spacing="1.5">PODCAST EPISODE</text>
+        <text x="92" y="46" font-size="22" font-weight="700">The Dog Who Led the Way</text>
+        <rect x="92" y="56" width="500" height="6" rx="3" fill="#fff" fill-opacity=".25"/>
+        <rect x="92" y="56" width="90" height="6" rx="3" fill="#f0a27c"/>
+        <circle cx="182" cy="59" r="6" fill="#fff"/>
+        <text x="92" y="78" font-size="13" opacity=".8">0:00</text>
+        <text x="592" y="78" font-size="13" opacity=".8" text-anchor="end">3:10</text>
       </svg>
     </a>
 
