@@ -61,34 +61,97 @@
   .hosts b.m { color: var(--amanda); }
 
   /* Fake audio player (anchor) */
-  .player {
-    display: flex; align-items: center; gap: 1rem;
-    text-decoration: none; color: #fff;
+/* Simple CSS audio player */
+.player {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    text-decoration: none;
+    color: #fff;
     background: linear-gradient(135deg, #26215C, #3d3585);
-    border-radius: 18px; padding: 1rem 1.25rem;
+    border-radius: 18px;
+    padding: 1rem 1.25rem;
     box-shadow: 0 8px 24px rgba(38,33,92,0.25);
     transition: transform .2s ease, box-shadow .2s ease;
-  }
-  .player:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(38,33,92,0.35); }
-    .player svg { flex: 1 1 auto; display: block; width: 100%; height: auto; }
-  .player text { fill: currentColor; font-family: "DM Sans", system-ui, sans-serif; }
-  .play {
-    flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%;
-    background: #fff; display: grid; place-items: center;
+}
+
+.player:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(38,33,92,0.35);
+}
+
+/* Play button */
+.play {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
     transition: transform .2s ease;
-  }
-  .player:hover .play { transform: scale(1.08); }
-  .play::before {
-    content: ""; margin-left: 4px;
-    border-style: solid; border-width: 10px 0 10px 16px;
+}
+
+.play::before {
+    content: "";
+    margin-left: 4px;
+    border-style: solid;
+    border-width: 10px 0 10px 16px;
     border-color: transparent transparent transparent #26215C;
-  }
-  .track { flex: 1; min-width: 0; }
-  .track-title { font-weight: 700; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bar { position: relative; height: 6px; background: rgba(255,255,255,0.25); border-radius: 3px; margin: 0.55rem 0 0.35rem; overflow: hidden; }
-  .bar span { position: absolute; inset: 0 auto 0 0; width: 0; background: #f0a27c; border-radius: 3px; transition: width 1.2s ease; }
-  .player:hover .bar span { width: 18%; }
-  .times { display: flex; justify-content: space-between; font-size: 0.78rem; opacity: 0.8; }
+}
+
+.player:hover .play {
+    transform: scale(1.08);
+}
+
+/* Track information */
+.track {
+    flex: 1;
+    min-width: 0;
+    display: block;
+}
+
+.track-title {
+    display: block;
+    font-weight: 700;
+    font-size: 0.98rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Progress bar */
+.bar {
+    position: relative;
+    display: block;
+    height: 6px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 3px;
+    margin: 0.55rem 0 0.35rem;
+    overflow: hidden;
+}
+
+.bar span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: #f0a27c;
+    border-radius: 3px;
+    transition: width 1.2s ease;
+}
+
+.player:hover .bar span {
+    width: 18%;
+}
+
+/* Timestamps */
+.times {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    opacity: 0.8;
+}
 
   /* Menu links */
   nav {
@@ -173,21 +236,29 @@
       <p class="hosts">with <b class="a">Alex</b> &amp; <b class="m">Amanda</b></p>
     </header>
 
-    <a class="player" href="placeholder" target="_blank" rel="noopener" aria-label="Play episode: The Dog Who Led the Way">
-      <svg viewBox="0 0 600 80" aria-hidden="true" focusable="false">
-        <g class="btn">
-          <circle cx="38" cy="40" r="34" fill="#fff"/>
-          <path d="M29 24 L55 40 L29 56 Z" fill="#26215C"/>
-        </g>
-        <text x="92" y="22" font-size="14" opacity=".75" letter-spacing="1.5">PODCAST EPISODE</text>
-        <text x="92" y="46" font-size="22" font-weight="700">The Dog Who Led the Way</text>
-        <rect x="92" y="56" width="500" height="6" rx="3" fill="#fff" fill-opacity=".25"/>
-        <rect class="progress" x="92" y="56" width="90" height="6" rx="3" fill="#f0a27c"/>
-        <circle class="knob" cx="92" cy="59" r="6" fill="#fff"/>
-        <text x="92" y="78" font-size="13" opacity=".8">0:00</text>
-        <text x="592" y="78" font-size="13" opacity=".8" text-anchor="end">3:10</text>
-      </svg>
-    </a>
+<a class="player" href="placeholder" target="_blank"
+   rel="noopener"
+   aria-label="Play episode: The Dog Who Led the Way">
+
+    <span class="play" aria-hidden="true"></span>
+
+    <span class="track">
+
+        <span class="track-title">
+            The Dog Who Led the Way
+        </span>
+
+        <span class="bar">
+            <span></span>
+        </span>
+
+        <span class="times">
+            <span>0:00</span>
+            <span>3:10</span>
+        </span>
+
+    </span>
+</a>
 
     <nav>
       <a href="placeholder" target="_blank" rel="noopener">placeholder</a>
