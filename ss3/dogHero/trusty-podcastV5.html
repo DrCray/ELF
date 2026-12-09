@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Dog Who Led the Way – Podcast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #26215C;
+    --brand-soft: #4a4390;
+    --paper: #f8f4ec;
+    --card: #fffdf8;
+    --ink: #2b2733;
+    --muted: #6d6778;
+    --line: #e6dfd2;
+    --alex: #26215C;
+    --alex-bg: #eeecf8;
+    --amanda: #b4532a;
+    --amanda-bg: #fbeee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #17151f;
+      --card: #211e2c;
+      --ink: #ece8f4;
+      --muted: #a39db3;
+      --line: #36314a;
+      --alex: #b3abf5;
+      --alex-bg: #2a2545;
+      --amanda: #f0a27c;
+      --amanda-bg: #3a2620;
+      --brand-soft: #b3abf5;
+    }
+  }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 12px 160px; }
+
+  /* Header */
+  header { text-align: center; margin-bottom: 28px; }
+  .eyebrow {
+    font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--brand-soft); font-weight: 700;
+  }
+  h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 32px; line-height: 1.15; margin: 6px 0 10px;
+  }
+  .hosts { color: var(--muted); font-size: 15px; margin: 0; }
+  .hosts b.a { color: var(--alex); }
+  .hosts b.m { color: var(--amanda); }
+
+  /* Fake audio player: plain HTML box, small fixed-size SVG icon */
+  .player {
+    display: flex; align-items: center;
+    text-decoration: none; color: #fff;
+    background-color: #26215C;
+    background-image: linear-gradient(135deg, #26215C, #3d3585);
+    border-radius: 18px;
+    padding: 14px 16px;
+    box-shadow: 0 6px 14px rgba(38,33,92,0.28);
+    transition: box-shadow 0.2s;
+  }
+  .player:hover, .player:focus { box-shadow: 0 10px 22px rgba(38,33,92,0.45); }
+  .player svg { flex: none; display: block; margin-right: 14px; }
+  .track { flex: 1; min-width: 0; }
+  .track-sub { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.75; }
+  .track-title { display: block; font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar { display: block; height: 6px; margin: 6px 0 4px; background: rgba(255,255,255,0.25); border-radius: 3px; }
+  .bar span { display: block; width: 18%; height: 6px; background: #f0a27c; border-radius: 3px; }
+  .times { display: block; font-size: 12px; opacity: 0.8; overflow: hidden; }
+  .times span { float: left; }
+  .times span + span { float: right; }
+
+  /* Menu links */
+  nav { text-align: center; margin: 16px 0 32px; }
+  nav a {
+    display: inline-block; margin: 4px;
+    padding: 8px 20px; border-radius: 999px;
+    border: 2px solid var(--brand-soft); color: var(--brand-soft);
+    text-decoration: none; font-weight: 500; font-size: 15px;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  nav a:hover { background-color: var(--brand-soft); color: var(--card); }
+
+  /* Script */
+  .script {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; padding: 8px;
+  }
+  .script h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 21px; margin: 4px 4px 0;
+  }
+  .line {
+    margin-top: 14px; padding: 12px;
+    border-left: 4px solid; border-radius: 12px;
+  }
+  .line.alex   { background: var(--alex-bg);   border-color: var(--alex); }
+  .line.amanda { background: var(--amanda-bg); border-color: var(--amanda); }
+  .line p { margin: 0; }
+  .speaker {
+    display: block; margin-bottom: 3px;
+    font-weight: 700; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase;
+  }
+  .alex .speaker { color: var(--alex); }
+  .amanda .speaker { color: var(--amanda); }
+
+  /* Glossary terms + sticky definition box */
+  .script strong {
+    cursor: pointer; border-bottom: 2px dotted currentColor;
+    padding: 0 2px;
+  }
+  .script strong:hover, .script strong.active { background: rgba(240,162,124,0.3); }
+  .gloss {
+    display: none;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    max-width: 760px; margin: 0 auto;
+    background: var(--card); color: var(--ink);
+    border: 1px solid var(--line); border-top: 4px solid var(--brand-soft);
+    border-radius: 16px 16px 0 0;
+    padding: 12px 44px 8px 16px;
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.12);
+  }
+  .gloss.show { display: block; }
+  .gloss p { margin: 0; }
+  .gloss-term { font-family: "Playfair Display", Georgia, serif; font-size: 19px; font-weight: 700; }
+  .gloss-type { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--amanda); margin-left: 6px; }
+  .gloss-def { margin: 4px 0 6px !important; }
+  .gloss-ex { color: var(--muted); font-style: italic; }
+  .gloss-close {
+    position: absolute; top: 10px; right: 12px;
+    width: 32px; height: 32px; border: 0; border-radius: 50%;
+    background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer;
+  }
+  .gloss-close:hover { background: var(--line); }
+
+  /* Desktop */
+  @media (min-width: 768px) {
+    body { font-size: 17px; }
+    .wrap { padding: 48px 16px 160px; }
+    h1 { font-size: 48px; }
+    .script { padding: 16px; }
+    .script h2 { font-size: 26px; }
+    .player { padding: 16px 22px; }
+    .track-title { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">Podcast Episode</div>
+      <h1>The Dog Who Led the Way</h1>
+      <p class="hosts">with <b class="a">Alex</b> &amp; <b class="m">Amanda</b></p>
+    </header>
+
+    <a class="player" href="placeholder" target="_blank" rel="noopener" aria-label="Play episode: The Dog Who Led the Way">
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <circle cx="24" cy="24" r="24" fill="#fff"/>
+        <path d="M19 14 L35 24 L19 34 Z" fill="#26215C"/>
+      </svg>
+      <span class="track">
+        <span class="track-sub">Podcast Episode</span>
+        <span class="track-title">The Dog Who Led the Way</span>
+        <span class="bar"><span></span></span>
+        <span class="times"><span>0:00</span><span>3:10</span></span>
+      </span>
+    </a>
+
+    <nav>
+      <a href="placeholder" target="_blank" rel="noopener">placeholder</a>
+      <a href="placeholder" target="_blank" rel="noopener">placeholder</a>
+      <a href="placeholder" target="_blank" rel="noopener">placeholder</a>
+      <a href="placeholder" target="_blank" rel="noopener">placeholder</a>
+    </nav>
+
+    <section class="script">
+      <h2>Episode Script</h2>
+      <div class="line alex">
+        <span class="speaker">Alex</span>
+        <p>Hey everyone, welcome back. I'm Alex.</p>
+      </div>
+      <div class="line amanda">
+        <span class="speaker">Amanda</span>
+        <p>And I'm Amanda. So, Alex, we both read that story about Trusty the guide dog, and I have to say, it really <strong>touched me</strong>.</p>
+      </div>
+      <div class="line alex">
+        <span class="speaker">Alex</span>
+        <p>Me too. But first, quick recap: Trusty <strong>belongs to</strong> a blind man named Harold Manning. They've been together for over five years, and she walks him to work and back every day.</p>
+      </div>
+      <div class="line amanda">
+        <span class="speaker">Amanda</span>
+        <p>And at the office, she just sits beside his desk all day, waiting in case he needs her. That alone <strong>blows my mind</strong>. My dog can't sit still for five seconds.</p>
+      </div>
+      <div class="line alex">
+        <span class="speaker">Alex</span>
+        <p>Mine either. But then the story <strong>takes a dramatic turn</strong>. There's a huge explosion in a chemical lab two floors below Harold's office.</p>
+      </div>
+      <div class="line amanda">
+        <span class="speaker">Amanda</span>
+        <p>The floor actually bounced! <strong>Can you imagine?</strong> People were screaming and running <strong>in a panic</strong>.</p>
+      </div>
+      <div class="line alex">
+        <span class="speaker">Alex</span>
+        <p>Everybody except Trusty. She <strong>didn't move a muscle</strong>. Apparently, guide dogs are trained to stay calm in emergencies.</p>
+      </div>
+      <div class="line amanda">
+        <span class="speaker">Amanda</span>
+        <p>Which is more than I can say for myself. I once <strong>set off</strong> the smoke alarm making toast and completely <strong>lost my head</strong>.</p>
+      </div>
+      <div class="line alex">
+        <span class="speaker">Alex</span>
+        <p>Toast? Seriously?</p>
+      </div>
+      <div class="line amanda">
+        <span class="speaker">Amanda</span>
+        <p><strong>Don't judge me</strong>. Anyway, what impressed me was Harold. He couldn't see what was happening, but he <strong>kept his cool</strong> and told Trusty to lead him to safety.</p>
+      </div>
+      <div class="line alex">
+        <span class="speaker">Alex</span>
+        <p>And then they reach the stairwell, and it's full of smoke. People are frozen. Nobody knows what to do. And Harold, the one person who can't see, <strong>takes charge</strong>.</p>
+      </div>
+      <div class="line amanda">
+        <span class="speaker">Amanda</span>
+        <p>Right! He tells everyone to follow Trusty and promises them she'll know the way.</p>
+      </div>
+      <div class="line alex">
+        <span class="speaker">Alex</span>
+        <p><strong>That's what I call</strong> trust. I mean, it's literally in her name.</p>
+      </div>
+      <div class="line amanda">
+        <span class="speaker">Amanda</span>
+        <p>It is! So Trusty goes through the door first, Harold holds her leash, the next person <strong>takes hold of</strong> Harold's belt, and everyone else holds hands. A human chain, all the way down the stairs and out of the building.</p>
+      </div>
+      <div class="line alex">
+        <span class="speaker">Alex</span>
+        <p>Honestly, I got goosebumps reading that part. It's a great reminder that a hero can be anyone.</p>
+      </div>
+      <div class="line amanda">
+        <span class="speaker">Amanda</span>
+        <p>Or in this case, anyone with four legs and a tail.</p>
+      </div>
+      <div class="line alex">
+        <span class="speaker">Alex</span>
+        <p>Exactly. And afterwards, the mayor <strong>held a special ceremony</strong>. The Fire Department gave Trusty a medal for bravery, and the mayor gave her a key to the city.</p>
+      </div>
+      <div class="line amanda">
+        <span class="speaker">Amanda</span>
+        <p>A nice <strong>symbolic gesture</strong> of her heroism.</p>
+      </div>
+      <div class="line alex">
+        <span class="speaker">Alex</span>
+        <p>Which makes it perfect for a dog called Trusty. I wonder if she knows how famous she is.</p>
+      </div>
+      <div class="line amanda">
+        <span class="speaker">Amanda</span>
+        <p>Probably not. She'll just <strong>go back to</strong> sitting by Harold's desk like nothing happened.</p>
+      </div>
+      <div class="line alex">
+        <span class="speaker">Alex</span>
+        <p>True, and that's what I love about her. No <strong>ego</strong> at all.</p>
+      </div>
+      <div class="line amanda">
+        <span class="speaker">Amanda</span>
+        <p>Next time I see a guide dog, I'm going to have a whole new level of respect.</p>
+      </div>
+      <div class="line alex">
+        <span class="speaker">Alex</span>
+        <p>Me too. So ... That's all for today, folks. Thanks for listening!</p>
+      </div>
+      <div class="line amanda">
+        <span class="speaker">Amanda</span>
+        <p>Take care, everyone!</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="gloss" id="gloss" role="status" aria-live="polite">
+    <button class="gloss-close" id="glossClose" aria-label="Close">&times;</button>
+    <div><span class="gloss-term" id="gTerm"></span><span class="gloss-type" id="gType"></span></div>
+    <p class="gloss-def" id="gDef"></p>
+    <p class="gloss-ex" id="gEx"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      "touched me": {
+        type: "expression",
+        def: "Made me feel emotional, usually with sympathy or warmth.",
+        ex: "Her thank-you letter really touched me."
+      },
+      "belongs to": {
+        type: "phrasal verb",
+        def: "Is owned by someone, or is part of a group.",
+        ex: "That blue umbrella belongs to my sister."
+      },
+      "blows my mind": {
+        type: "idiom",
+        def: "Amazes or shocks me very much.",
+        ex: "It blows my mind that some people run 100 kilometers in a single race."
+      },
+      "takes a dramatic turn": {
+        type: "collocation",
+        def: "Suddenly changes in a surprising or exciting way.",
+        ex: "The meeting took a dramatic turn when the boss announced she was leaving."
+      },
+      "can you imagine?": {
+        type: "expression",
+        def: "Used to show that something is surprising, shocking, or hard to believe.",
+        ex: "He forgot his own wedding anniversary. Can you imagine?"
+      },
+      "in a panic": {
+        type: "collocation",
+        def: "Feeling sudden, strong fear that stops you from thinking clearly.",
+        ex: "She called me in a panic because she'd lost her passport."
+      },
+      "didn't move a muscle": {
+        type: "idiom",
+        def: "Stayed completely still.",
+        ex: "The cat watched the bird and didn't move a muscle."
+      },
+      "set off": {
+        type: "phrasal verb",
+        def: "Caused something, such as an alarm, to start working.",
+        ex: "Someone burned popcorn and set off the fire alarm in our dorm."
+      },
+      "lost my head": {
+        type: "idiom",
+        def: "Became very upset or panicked and stopped acting sensibly.",
+        ex: "When I saw the spider on my pillow, I completely lost my head."
+      },
+      "don't judge me": {
+        type: "expression",
+        def: "A light-hearted way of asking someone not to think badly of you.",
+        ex: "I ate the whole pizza by myself. Don't judge me!"
+      },
+      "kept his cool": {
+        type: "idiom",
+        def: "Stayed calm in a difficult or stressful situation.",
+        ex: "The pilot kept his cool when one of the engines failed."
+      },
+      "takes charge": {
+        type: "collocation",
+        def: "Takes control of a situation and starts directing others.",
+        ex: "When the teacher got sick, one of the students took charge of the class."
+      },
+      "that's what i call": {
+        type: "expression",
+        def: "Used to say that something is a great or perfect example of something.",
+        ex: "Free coffee for a year? That's what I call a good prize!"
+      },
+      "takes hold of": {
+        type: "phrasal verb",
+        def: "Grips or holds something firmly with the hand.",
+        ex: "The little boy took a hold of his father's hand before crossing the street."
+      },
+      "held a special ceremony": {
+        type: "collocation",
+        def: "Organized a formal event to honor someone or celebrate something.",
+        ex: "The school held a special ceremony for the retiring principal."
+      },
+      "symbolic gesture": {
+        type: "collocation",
+        def: "An action done to show a feeling or idea, rather than for practical purposes.",
+        ex: "Planting a tree on Earth Day is a small but symbolic gesture."
+      },
+      "go back to": {
+        type: "phrasal verb",
+        def: "Return to a place, activity, or situation.",
+        ex: "After the holidays, it's hard to go back to work."
+      },
+      "ego": {
+        type: "vocabulary",
+        def: "A person's sense of their own importance; too much of it makes someone seem proud.",
+        ex: "Winning the award didn't give him a big ego; he stayed humble."
+      }
+    };
+
+    (function () {
+      const box = document.getElementById("gloss");
+      const gTerm = document.getElementById("gTerm");
+      const gType = document.getElementById("gType");
+      const gDef = document.getElementById("gDef");
+      const gEx = document.getElementById("gEx");
+      let current = null;
+
+      function show(el) {
+        const key = el.textContent.trim().toLowerCase();
+        const entry = GLOSSARY[key];
+        if (!entry) return;
+        if (current) current.classList.remove("active");
+        current = el;
+        el.classList.add("active");
+        gTerm.textContent = el.textContent.trim();
+        gType.textContent = entry.type;
+        gDef.textContent = entry.def;
+        gEx.textContent = entry.ex;
+        box.classList.add("show");
+      }
+      function hide() {
+        box.classList.remove("show");
+        if (current) current.classList.remove("active");
+        current = null;
+      }
+
+      document.querySelectorAll(".script strong").forEach(el => {
+        el.tabIndex = 0;
+        el.addEventListener("mouseenter", () => show(el));
+        el.addEventListener("click", () => show(el));
+        el.addEventListener("focus", () => show(el));
+      });
+      document.getElementById("glossClose").addEventListener("click", hide);
+      document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+    })();
+  </script>
+</body>
+</html>
