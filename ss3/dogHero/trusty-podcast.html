@@ -69,6 +69,8 @@
     transition: transform .2s ease, box-shadow .2s ease;
   }
   .player:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(38,33,92,0.35); }
+    .player svg { flex: 1 1 auto; display: block; width: 100%; height: auto; }
+  .player text { fill: currentColor; font-family: "DM Sans", system-ui, sans-serif; }
   .play {
     flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%;
     background: #fff; display: grid; place-items: center;
@@ -115,31 +117,75 @@
   .line {
     display: flex; flex-direction: column; gap: 0.2rem;
     padding: 0.75rem 1rem; border-radius: 12px; border-left: 4px solid;
-    max-width: 92%;
+
   }
-  .line.alex { background: var(--alex-bg); border-color: var(--alex); align-self: flex-start; }
-  .line.amanda { background: var(--amanda-bg); border-color: var(--amanda); align-self: flex-end; }
+  .line.alex { background: var(--alex-bg); border-color: var(--alex); }
+  .line.amanda { background: var(--amanda-bg); border-color: var(--amanda); }
   .speaker { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
   .alex .speaker { color: var(--alex); }
   .amanda .speaker { color: var(--amanda); }
   @media (max-width: 520px) { .line { max-width: 100%; } }
+
+
+
+  /* Glossary terms + sticky definition box */
+  .script strong {
+    cursor: pointer; border-bottom: 2px dotted currentColor;
+    transition: background .15s ease;
+    border-radius: 3px; padding: 0 2px;
+  }
+  .script strong:hover, .script strong.active { background: rgba(240,162,124,0.3); }
+  body { padding-bottom: 9rem; }
+  .gloss {
+    position: fixed; left: 50%; bottom: 0; z-index: 50;
+    width: min(760px, 92%); transform: translate(-50%, 110%);
+    background: var(--card); color: var(--ink);
+    border: 1px solid var(--line); border-top: 4px solid var(--brand-soft);
+    border-radius: 16px 16px 0 0;
+    padding: .8rem 2.75rem .5rem 1rem;
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.12);
+    transition: transform .25s ease;
+    line-height: 1.2;
+  }
+  .gloss.show { transform: translate(-50%, 0); }
+  .gloss-term { font-family: "Playfair Display", Georgia, serif; font-size: 1.2rem; font-weight: 700; }
+  .gloss-type { font-size: 0.75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--amanda); margin-left: .4rem; }
+  .gloss-def { margin: .25rem 0 .35rem; }
+  .gloss-ex { color: var(--muted); font-style: italic; }
+  .gloss-close {
+    position: absolute; top: .6rem; right: .75rem;
+    width: 2rem; height: 2rem; border: 0; border-radius: 50%;
+    background: transparent; color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer;
+  }
+  .gloss-close:hover { background: var(--line); }
+
+
+
+
 </style>
 </head>
 <body>
   <main class="wrap">
     <header>
-      <div class="eyebrow">Podcast Episode</div>
+      <div class="eyebrow">zzzPodcast Episode</div>
       <h1>The Dog Who Led the Way</h1>
       <p class="hosts">with <b class="a">Alex</b> &amp; <b class="m">Amanda</b></p>
     </header>
 
     <a class="player" href="placeholder" target="_blank" rel="noopener" aria-label="Play episode: The Dog Who Led the Way">
-      <span class="play" aria-hidden="true"></span>
-      <span class="track">
-        <span class="track-title">The Dog Who Led the Way</span>
-        <span class="bar"><span></span></span>
-        <span class="times"><span>0:00</span><span>3:10</span></span>
-      </span>
+      <svg viewBox="0 0 600 80" aria-hidden="true" focusable="false">
+        <g class="btn">
+          <circle cx="38" cy="40" r="34" fill="#fff"/>
+          <path d="M29 24 L55 40 L29 56 Z" fill="#26215C"/>
+        </g>
+        <text x="92" y="22" font-size="14" opacity=".75" letter-spacing="1.5">PODCAST EPISODE</text>
+        <text x="92" y="46" font-size="22" font-weight="700">The Dog Who Led the Way</text>
+        <rect x="92" y="56" width="500" height="6" rx="3" fill="#fff" fill-opacity=".25"/>
+        <rect class="progress" x="92" y="56" width="90" height="6" rx="3" fill="#f0a27c"/>
+        <circle class="knob" cx="92" cy="59" r="6" fill="#fff"/>
+        <text x="92" y="78" font-size="13" opacity=".8">0:00</text>
+        <text x="592" y="78" font-size="13" opacity=".8" text-anchor="end">3:10</text>
+      </svg>
     </a>
 
     <nav>
@@ -157,31 +203,31 @@
       </div>
       <div class="line amanda">
         <span class="speaker">Amanda</span>
-        <p>And I'm Amanda. So, Alex, we both read that story about Trusty the guide dog, and honestly, it really got to me.</p>
+        <p>And I'm Amanda. So, Alex, we both read that story about Trusty the guide dog, and I have to say, it really <strong>touched me</strong>.</p>
       </div>
       <div class="line alex">
         <span class="speaker">Alex</span>
-        <p>Same here. Quick recap: Trusty belongs to a blind man named Harold Manning. They've been together for over five years, and she walks him to work and back every day.</p>
+        <p>Me too. But first, quick recap: Trusty <strong>belongs to</strong> a blind man named Harold Manning. They've been together for over five years, and she walks him to work and back every day.</p>
       </div>
       <div class="line amanda">
         <span class="speaker">Amanda</span>
-        <p>And at the office, she just sits beside his desk all day, waiting in case he needs her. That alone blows my mind. My dog can't sit still for five seconds.</p>
+        <p>And at the office, she just sits beside his desk all day, waiting in case he needs her. That alone <strong>blows my mind</strong>. My dog can't sit still for five seconds.</p>
       </div>
       <div class="line alex">
         <span class="speaker">Alex</span>
-        <p>Mine either. But then the story takes a dramatic turn. There's a huge explosion in a chemical lab two floors below Harold's office.</p>
+        <p>Mine either. But then the story <strong>takes a dramatic turn</strong>. There's a huge explosion in a chemical lab two floors below Harold's office.</p>
       </div>
       <div class="line amanda">
         <span class="speaker">Amanda</span>
-        <p>The floor actually bounced! Can you imagine? People were screaming and running in a panic.</p>
+        <p>The floor actually bounced! <strong>Can you imagine?</strong> People were screaming and running <strong>in a panic</strong>.</p>
       </div>
       <div class="line alex">
         <span class="speaker">Alex</span>
-        <p>Everybody except Trusty. She didn't move a muscle. Apparently, guide dogs are trained to stay calm in emergencies.</p>
+        <p>Everybody except Trusty. She <strong>didn't move a muscle</strong>. Apparently, guide dogs are trained to stay calm in emergencies.</p>
       </div>
       <div class="line amanda">
         <span class="speaker">Amanda</span>
-        <p>Which is more than I can say for myself. I once set off the smoke alarm making toast and completely lost my head.</p>
+        <p>Which is more than I can say for myself. I once <strong>set off</strong> the smoke alarm making toast and completely <strong>lost my head</strong>.</p>
       </div>
       <div class="line alex">
         <span class="speaker">Alex</span>
@@ -189,11 +235,11 @@
       </div>
       <div class="line amanda">
         <span class="speaker">Amanda</span>
-        <p>Don't judge me. Anyway, what impressed me was Harold. He couldn't see what was happening, but he kept his cool and told Trusty to lead him to safety.</p>
+        <p><strong>Don't judge me</strong>. Anyway, what impressed me was Harold. He couldn't see what was happening, but he <strong>kept his cool</strong> and told Trusty to lead him to safety.</p>
       </div>
       <div class="line alex">
         <span class="speaker">Alex</span>
-        <p>And then they reach the stairwell, and it's full of smoke. People are frozen. Nobody knows what to do. And Harold, the one guy who can't see, takes charge.</p>
+        <p>And then they reach the stairwell, and it's full of smoke. People are frozen. Nobody knows what to do. And Harold, the one person who can't see, <strong>takes charge</strong>.</p>
       </div>
       <div class="line amanda">
         <span class="speaker">Amanda</span>
@@ -201,11 +247,11 @@
       </div>
       <div class="line alex">
         <span class="speaker">Alex</span>
-        <p>That's what I call trust. I mean, it's literally in her name.</p>
+        <p><strong>That's what I call</strong> trust. I mean, it's literally in her name.</p>
       </div>
       <div class="line amanda">
         <span class="speaker">Amanda</span>
-        <p>Ha, it is! So Trusty goes through the door first, Harold holds her leash, the next person holds onto Harold's belt, and everyone else holds hands. A human chain, all the way down the stairs and out of the building.</p>
+        <p>It is! So Trusty goes through the door first, Harold holds her leash, the next person <strong>takes hold of</strong> Harold's belt, and everyone else holds hands. A human chain, all the way down the stairs and out of the building.</p>
       </div>
       <div class="line alex">
         <span class="speaker">Alex</span>
@@ -217,11 +263,11 @@
       </div>
       <div class="line alex">
         <span class="speaker">Alex</span>
-        <p>Exactly. And afterwards, the mayor held a special ceremony. The Fire Department gave Trusty a medal for bravery, and the mayor gave her a key to the city.</p>
+        <p>Exactly. And afterwards, the mayor <strong>held a special ceremony</strong>. The Fire Department gave Trusty a medal for bravery, and the mayor gave her a key to the city.</p>
       </div>
       <div class="line amanda">
         <span class="speaker">Amanda</span>
-        <p>I loved the note at the end about that. In ancient times, cities had walls, and only trusted friends got a key to the gate. Now it's a symbolic honor for celebrities and heroes.</p>
+        <p>A nice <strong>symbolic gesture</strong> of her heroism.</p>
       </div>
       <div class="line alex">
         <span class="speaker">Alex</span>
@@ -229,11 +275,11 @@
       </div>
       <div class="line amanda">
         <span class="speaker">Amanda</span>
-        <p>Probably not. She'll just go back to sitting by Harold's desk like nothing happened.</p>
+        <p>Probably not. She'll just <strong>go back to</strong> sitting by Harold's desk like nothing happened.</p>
       </div>
       <div class="line alex">
         <span class="speaker">Alex</span>
-        <p>True, and that's what I love about her. No ego at all.</p>
+        <p>True, and that's what I love about her. No <strong>ego</strong> at all.</p>
       </div>
       <div class="line amanda">
         <span class="speaker">Amanda</span>
@@ -241,7 +287,7 @@
       </div>
       <div class="line alex">
         <span class="speaker">Alex</span>
-        <p>Me too. That's all for today, folks. Thanks for listening!</p>
+        <p>Me too. So ... That's all for today, folks. Thanks for listening!</p>
       </div>
       <div class="line amanda">
         <span class="speaker">Amanda</span>
@@ -249,5 +295,144 @@
       </div>
     </section>
   </main>
+
+  <div class="gloss" id="gloss" role="status" aria-live="polite">
+    <button class="gloss-close" id="glossClose" aria-label="Close">&times;</button>
+    <div><span class="gloss-term" id="gTerm"></span><span class="gloss-type" id="gType"></span></div>
+    <p class="gloss-def" id="gDef"></p>
+    <p class="gloss-ex" id="gEx"></p>
+  </div>
+
+  <script>
+    const GLOSSARY = {
+      "touched me": {
+        type: "expression",
+        def: "Made me feel emotional, usually with sympathy or warmth.",
+        ex: "Her thank-you letter really touched me."
+      },
+      "belongs to": {
+        type: "phrasal verb",
+        def: "Is owned by someone, or is part of a group.",
+        ex: "That blue umbrella belongs to my sister."
+      },
+      "blows my mind": {
+        type: "idiom",
+        def: "Amazes or shocks me very much.",
+        ex: "It blows my mind that some people run 100 kilometers in a single race."
+      },
+      "takes a dramatic turn": {
+        type: "collocation",
+        def: "Suddenly changes in a surprising or exciting way.",
+        ex: "The meeting took a dramatic turn when the boss announced she was leaving."
+      },
+      "can you imagine?": {
+        type: "expression",
+        def: "Used to show that something is surprising, shocking, or hard to believe.",
+        ex: "He forgot his own wedding anniversary. Can you imagine?"
+      },
+      "in a panic": {
+        type: "collocation",
+        def: "Feeling sudden, strong fear that stops you from thinking clearly.",
+        ex: "She called me in a panic because she'd lost her passport."
+      },
+      "didn't move a muscle": {
+        type: "idiom",
+        def: "Stayed completely still.",
+        ex: "The cat watched the bird and didn't move a muscle."
+      },
+      "set off": {
+        type: "phrasal verb",
+        def: "Caused something, such as an alarm, to start working.",
+        ex: "Someone burned popcorn and set off the fire alarm in our dorm."
+      },
+      "lost my head": {
+        type: "idiom",
+        def: "Became very upset or panicked and stopped acting sensibly.",
+        ex: "When I saw the spider on my pillow, I completely lost my head."
+      },
+      "don't judge me": {
+        type: "expression",
+        def: "A light-hearted way of asking someone not to think badly of you.",
+        ex: "I ate the whole pizza by myself. Don't judge me!"
+      },
+      "kept his cool": {
+        type: "idiom",
+        def: "Stayed calm in a difficult or stressful situation.",
+        ex: "The pilot kept his cool when one of the engines failed."
+      },
+      "takes charge": {
+        type: "collocation",
+        def: "Takes control of a situation and starts directing others.",
+        ex: "When the teacher got sick, one of the students took charge of the class."
+      },
+      "that's what i call": {
+        type: "expression",
+        def: "Used to say that something is a great or perfect example of something.",
+        ex: "Free coffee for a year? That's what I call a good prize!"
+      },
+      "takes hold of": {
+        type: "phrasal verb",
+        def: "Grips or holds something firmly with the hand.",
+        ex: "The little boy took a hold of his father's hand before crossing the street."
+      },
+      "held a special ceremony": {
+        type: "collocation",
+        def: "Organized a formal event to honor someone or celebrate something.",
+        ex: "The school held a special ceremony for the retiring principal."
+      },
+      "symbolic gesture": {
+        type: "collocation",
+        def: "An action done to show a feeling or idea, rather than for practical purposes.",
+        ex: "Planting a tree on Earth Day is a small but symbolic gesture."
+      },
+      "go back to": {
+        type: "phrasal verb",
+        def: "Return to a place, activity, or situation.",
+        ex: "After the holidays, it's hard to go back to work."
+      },
+      "ego": {
+        type: "vocabulary",
+        def: "A person's sense of their own importance; too much of it makes someone seem proud.",
+        ex: "Winning the award didn't give him a big ego; he stayed humble."
+      }
+    };
+
+    (function () {
+      const box = document.getElementById("gloss");
+      const gTerm = document.getElementById("gTerm");
+      const gType = document.getElementById("gType");
+      const gDef = document.getElementById("gDef");
+      const gEx = document.getElementById("gEx");
+      let current = null;
+
+      function show(el) {
+        const key = el.textContent.trim().toLowerCase();
+        const entry = GLOSSARY[key];
+        if (!entry) return;
+        if (current) current.classList.remove("active");
+        current = el;
+        el.classList.add("active");
+        gTerm.textContent = el.textContent.trim();
+        gType.textContent = entry.type;
+        gDef.textContent = entry.def;
+        gEx.textContent = entry.ex;
+        box.classList.add("show");
+      }
+      function hide() {
+        box.classList.remove("show");
+        if (current) current.classList.remove("active");
+        current = null;
+      }
+
+      document.querySelectorAll(".script strong").forEach(el => {
+        el.tabIndex = 0;
+        el.addEventListener("mouseenter", () => show(el));
+        el.addEventListener("click", () => show(el));
+        el.addEventListener("focus", () => show(el));
+      });
+      document.getElementById("glossClose").addEventListener("click", hide);
+      document.addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+    })();
+  </script>
 </body>
 </html>
