@@ -799,4 +799,172 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var MIN_PCT = 70;
+  var MAX_PCT = 190;
+  var STEP_PCT = 5;
+  var SHOW_AFTER_PX = 80;
+  var VISIBLE_FOR_PX = 250;
+  var HIDE_AFTER_PX = SHOW_AFTER_PX + VISIBLE_FOR_PX;
+  var currentPct = 100;
+  var scrollTicking = false;
+
+  var styleEl = document.createElement("style");
+  styleEl.textContent = [
+    "#drc-resize-wrap {",
+    "  position: fixed;",
+    "  left: 0;",
+    "  top: 10vh;",
+    "  z-index: 9999;",
+    "  display: none;",
+    "  align-items: center;",
+    "  gap: 6px;",
+    "  font-family: system-ui, -apple-system, sans-serif;",
+    "  font-size: 14px;",
+    "  line-height: 1;",
+    "}",
+    "#drc-resize-wrap.is-visible {",
+    "  display: inline-flex;",
+    "}",
+    "#drc-resize-toggle, #drc-resize-controls button {",
+    "  appearance: none;",
+    "  border: 1px solid rgba(0, 0, 0, 0.25);",
+    "  background: rgba(255, 255, 255, 0.92);",
+    "  color: #111;",
+    "  padding: 8px 10px;",
+    "  min-height: 36px;",
+    "  border-radius: 6px;",
+    "  cursor: pointer;",
+    "  font-size: 14px;",
+    "  font-weight: 600;",
+    "  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);",
+    "}",
+    "#drc-resize-toggle {",
+    "  border-top-left-radius: 0;",
+    "  border-bottom-left-radius: 0;",
+    "}",
+    "#drc-resize-controls {",
+    "  display: none;",
+    "  align-items: center;",
+    "  gap: 4px;",
+    "  background: rgba(255, 255, 255, 0.94);",
+    "  padding: 4px;",
+    "  border-radius: 8px;",
+    "  border: 1px solid rgba(0, 0, 0, 0.18);",
+    "  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);",
+    "}",
+    "#drc-resize-wrap.is-open #drc-resize-controls {",
+    "  display: inline-flex;",
+    "}",
+    "#drc-resize-pct {",
+    "  min-width: 44px;",
+    "  text-align: center;",
+    "  padding: 0 4px;",
+    "  font-variant-numeric: tabular-nums;",
+    "  background: transparent !important;",
+    "  border: none !important;",
+    "  box-shadow: none !important;",
+    "}"
+  ].join("\n");
+  document.head.appendChild(styleEl);
+
+  var wrap = document.createElement("div");
+  wrap.id = "drc-resize-wrap";
+  wrap.setAttribute("aria-label", "Text size controls");
+
+  var toggleBtn = document.createElement("button");
+  toggleBtn.id = "drc-resize-toggle";
+  toggleBtn.type = "button";
+  toggleBtn.textContent = "Resize";
+
+  var controls = document.createElement("div");
+  controls.id = "drc-resize-controls";
+
+  var plusBtn = document.createElement("button");
+  plusBtn.type = "button";
+  plusBtn.textContent = "+";
+  plusBtn.setAttribute("aria-label", "Increase text size");
+
+  var pctBtn = document.createElement("button");
+  pctBtn.id = "drc-resize-pct";
+  pctBtn.type = "button";
+  pctBtn.textContent = "100%";
+  pctBtn.setAttribute("aria-label", "Reset text size to 100 percent");
+
+  var minusBtn = document.createElement("button");
+  minusBtn.type = "button";
+  minusBtn.textContent = "-";
+  minusBtn.setAttribute("aria-label", "Decrease text size");
+
+  function getScrollTop() {
+    return (
+      window.scrollY ||
+      window.pageYOffset ||
+      (document.documentElement && document.documentElement.scrollTop) ||
+      (document.body && document.body.scrollTop) ||
+      0
+    );
+  }
+
+  function setOpenState(open) {
+    wrap.classList.toggle("is-open", open);
+    toggleBtn.textContent = open ? "Done" : "Resize";
+  }
+
+  function applyScale(pct) {
+    currentPct = Math.max(MIN_PCT, Math.min(MAX_PCT, pct));
+    document.documentElement.style.fontSize = currentPct === 100 ? "" : currentPct + "%";
+    pctBtn.textContent = currentPct + "%";
+    plusBtn.disabled = currentPct >= MAX_PCT;
+    minusBtn.disabled = currentPct <= MIN_PCT;
+  }
+
+  function syncScrollVisibility() {
+    var scrollTop = getScrollTop();
+    var shouldShow = scrollTop > SHOW_AFTER_PX && scrollTop <= HIDE_AFTER_PX;
+    wrap.classList.toggle("is-visible", shouldShow);
+    if (!shouldShow && wrap.classList.contains("is-open")) {
+      setOpenState(false);
+    }
+    scrollTicking = false;
+  }
+
+  function scheduleScrollSync() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(syncScrollVisibility);
+    }
+  }
+
+  toggleBtn.addEventListener("click", function () {
+    setOpenState(!wrap.classList.contains("is-open"));
+  });
+
+  plusBtn.addEventListener("click", function () {
+    applyScale(currentPct + STEP_PCT);
+  });
+
+  minusBtn.addEventListener("click", function () {
+    applyScale(currentPct - STEP_PCT);
+  });
+
+  pctBtn.addEventListener("click", function () {
+    applyScale(100);
+  });
+
+  window.addEventListener("scroll", scheduleScrollSync, { passive: true });
+  document.addEventListener("scroll", scheduleScrollSync, { passive: true, capture: true });
+
+  controls.appendChild(plusBtn);
+  controls.appendChild(pctBtn);
+  controls.appendChild(minusBtn);
+  wrap.appendChild(toggleBtn);
+  wrap.appendChild(controls);
+  document.body.appendChild(wrap);
+
+  applyScale(100);
+  syncScrollVisibility();
+});
+</script>
 </body></html>
