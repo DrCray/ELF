@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>JesusAndSanta</title>
+<style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 12px;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #4863BC;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: .3rem;
+        }
+        
+        .article-type {
+            text-align: center;
+            color: gray;
+            font-size: 0.9em;
+            margin-bottom: .3rem;
+        }
+        
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            text-align: left;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        strong, b {
+            color: #2980b9;
+            font-weight: 600;
+        }
+        
+        em, i {
+            color: #e67e22;
+            font-style: italic;
+        }
+        
+        .first-letter {
+            float: left;
+            font-size: 3em;
+            line-height: 1;
+            padding-right: 8px;
+            padding-top: 4px;
+            color: #3498db;
+            font-weight: bold;
+        }
+        
+        .discussion {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .discussion h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .discussion ol {
+            padding-left: 20px;
+        }
+        
+        .discussion li {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .highlight {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .getting-started {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .getting-started h2 {
+            margin-top: 0;
+            color: #495057;
+        }
+        
+        .imageContainer {
+          text-align: center; /* centers inline/inline-block content */
+        }
+
+        .imageContainer img {
+          width: 90%;       /* always 90% of container's width */
+          height: auto;     /* maintain aspect ratio */
+          display: inline-block; /* needed for text-align center */
+        }
+
+        /*   */
+        .edit-spacer{
+            user-select:none;
+        }
+        /*  */
+        .editor-panel{
+            position:fixed;top:10px;right:10px;
+            background:rgba(255,255,255,.97);
+            padding:14px;
+            border-radius:12px;
+            box-shadow:0 4px 20px rgba(0,0,0,.15);
+            z-index:9999;
+            font-family:'Poppins',sans-serif;
+            font-size:.85rem;
+            min-width:10rem;
+            max-width:15rem;
+            }
+        .editor-panel input,.editor-panel button{
+            width:100%;
+            margin:6px 0;
+            padding:8px 10px;
+            font-size:.85rem;
+            border:1px solid #ddd;
+            border-radius:6px
+        }
+        .editor-panel button{
+            background:#ff6b6b;
+            color:white;
+            font-weight:600;
+            cursor:pointer;
+            transition:background .3s
+        }
+        .editor-panel button:hover{
+            background:#4ecdc4
+        }
+        #linkBox{
+            margin: 0 0 .4rem 0;
+            border: thin solid purple;
+            padding: 1rem;
+            color:gray;
+        }
+        label {
+            font-weight:bold;
+        }
+input[type="checkbox"] {
+    display: inline;
+    width: auto; /* Override the width:100% from .editor-panel input */
+    margin: 0; /* Override the margin from .editor-panel input */
+}
+
+	/* Layout for the auxiliary links */
+    .menu-links {
+        margin: .2rem 2rem;
+        background:#EDFBFF;
+        box-shadow: 0 0 12px 0 gray;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px 15px; /* Grid spacing between items */
+        scroll-margin-top:6rem;
+        padding:.5rem 2rem;
+    }
+
+    /* Styling for individual secondary links */
+    .menu-links a {
+        color: #555555;
+        text-decoration: none;
+        font-size: .92rem;
+        transition: color 0.2s ease;
+    }
+
+    .menu-links a:hover {
+        color: #007bff;
+        text-decoration: underline;
+    }
+
+    /* Adds modern CSS separators instead of manual "|" vertical pipes */
+    .menu-links a:not(:last-child)::after {
+        content: "|";
+        color: #cccccc;
+        margin-left: 15px;
+        pointer-events: none; /* Prevents the pipe from being clickable */
+    }
+
+
+    #toBottomMenu {
+        font-size:90%;
+       text-align:right;
+       margin:1rem;
+    }
+
+
+    </style>
+<style>
+  .audio-player {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+  }
+  /* Optional: add some style to the audio controls */
+  audio {
+      width: 100%;
+      max-width: 300px;
+      height: 40px;
+      pointer-events: none;
+  }
+</style>
+<style>
+
+    /*added 18sep*/
+    .copy-btn {
+        margin:1rem .3rem;
+        background-color: #2563eb;
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .copy-btn:hover {
+        background-color: #1d4ed8;
+    }
+
+    .copy-btn:active {
+        transform: scale(0.98);
+    }
+
+footer {margin:7rem 0 0 0;}
+</style>
+<style>    .audio-player {         display: flex;         justify-content: center;     }      .audio-link {         display: inline-flex;  box-shadow: 0 0 4px 0px #533ABF;         align-items: center;         gap: 8px;         padding: .5rem 3rem;         background: #fff;         color: darkblue;         text-decoration: none;         border-radius: 999px;         font-weight:bold;         transition: background 0.2s;     }      .audio-link:hover {         box-shadow: 0 0 4px 0px #006B00; color:green;     }      .wave {         color: orange;   /* wave color */         transform: scale(1.25);     }      .play {         font-size: 1rem;         transform: translateY(0.5px);     } </style></head>
+<body>
+<div class="container">
+<div class="edit-spacer editMode" style="display: none;">---------------------------------</div>
+<h1 contenteditable="false">English for the Holidays</h1>
+<div class="edit-spacer editMode" style="display: none;">---------------------------------</div>
+<div class="subtitle" contenteditable="false"><div>The Two Iconic Figures of Christmas: </div><div>Jesus and Santa Claus</div></div>
+<div class="edit-spacer editMode" style="display: none;">---------------------------------</div>
+<div class="edit-spacer editMode" style="display: none;">---------------------------------</div>
+<div class="imageContainer">
+<img alt="an image" id="topImage" src="santaAndJesus.webp"/>
+</div>
+<div class="edit-spacer editMode" style="display: none;">---------------------------------</div>
+<div class="getting-started" contenteditable="false">
+<h2>Getting Started</h2>
+<p>How many holidays can you name, beginning with your country and from all around the world?</p>
+</div>
+<div class="edit-spacer editMode" style="display: none;">---------------------------------</div>
+<div class="mainInformation" contenteditable="false">
+<div id="toBottomMenu">
+<p style="text-align:right;"><a href="#menu-links">Exercises at bottom</a></p>
+</div>
+<div class="audio-player">
+  <a href="https://youtu.be/AG6nz8UKi6A" class="audio-link" target="_blank" rel="noopener">
+    <svg class="wave" viewBox="0 0 24 12" width="24" height="12" fill="currentColor">
+      <rect x="0"  y="4" width="2" height="4" rx="1"/>
+      <rect x="4"  y="2" width="2" height="8" rx="1"/>
+      <rect x="8"  y="0" width="2" height="12" rx="1"/>
+      <rect x="12" y="3" width="2" height="6" rx="1"/>
+      <rect x="16" y="1" width="2" height="10" rx="1"/>
+      <rect x="20" y="5" width="2" height="2" rx="1"/>
+    </svg>
+    <span class="play">&nbsp; ▶ &nbsp; Listen</span>
+    
+  </a>
+</div>
+<div id="column1">
+<p>When we think about Christmas, we often picture two familiar
+<b>figures</b>: Jesus Christ and Santa Claus. At first, they might
+seem completely different. One belongs to the world of faith, and the
+other lives in stories and children’s imaginations. But together,
+they shape how we understand the meaning of the Christmas holiday. In
+fact, Christmas becomes stronger and <i>more meaningful</i> because
+these two <b>traditions</b> work <i>side by side</i>.</p>
+<h3 class="western"><a name="the-meaning-behind-the-season"></a>The
+Meaning Behind the Season</h3>
+<p>For Christians, Christmas begins with the story of Jesus Christ.
+His life teaches values such as loving your neighbor, forgiving
+others, and helping people in need. These ideas form the <b>ethical</b>
+heart of the season. They remind us to <i>slow down</i>, to think
+about kindness, and to <b>focus</b> on <i>what truly matters</i>—family,
+community, and compassion.</p>
+<h3 class="western"><a name="santa-claus-a-story-that-inspires-action"></a>
+Santa Claus: A Story That Inspires Action</h3>
+<p>Santa Claus may seem like a playful character, but his <b>roots</b>
+point to a very real person, St. Nicholas. Also known as St. Nick, he was a bishop from the 4th century.
+St. Nick gave away his own wealth to help the poor, often in secret.
+Over many <b>centuries</b>, this story grew into the modern Santa
+Claus, who represents joyful <b>generosity</b>.</p>
+<p>Because of Santa, the idea of giving is not only something we talk
+about, it becomes something we <i>put into action</i>. Santa brings
+the message of love to the world through the act of gift giving.</p>
+<h3 class="western"><a name="how-these-two-traditions-work-together"></a>
+How These Two Traditions Work Together</h3>
+<p>Today, Christmas is a <b>blend</b> of these two <b>influences</b>.
+The tradition of <i>exchanging gifts</i>, which is one of the most
+visible parts of the holiday, comes from the example of St. Nick.
+Giving someone a present is a simple but powerful way to show love,
+care, and <b>appreciation</b>.</p>
+<p>But the season goes beyond gift boxes and wrapping paper. The
+teachings of Christ <b>encourage</b> us to <i>extend kindness</i> to
+our whole community. That is why we see so many people volunteering,
+donating to <b>charities</b>, preparing meals for those who are
+alone, or reaching out to <b>reconnect</b> with friends and
+neighbors. Through these actions, the deeper message of Christmas
+becomes real and practical.</p>
+<h3 class="western"><a name="a-holiday-of-reflection-and-action"></a>A
+Holiday of Reflection and Action</h3>
+<p>What makes Christmas <b>unique</b> is how well these two
+traditions <i>fit together</i>. Santa Claus invites people to
+participate through cheerful giving. Christ offers the deeper purpose
+behind that generosity. One speaks to the imagination; the other
+speaks to the heart.</p>
+<p>The result is a holiday that encourages both <b>reflection</b> and
+action. It asks us not only to feel kindness but also to <b>express</b>
+it in the small, everyday moments that shape our relationships and
+our communities.</p>
+<p>Christmas continues to <b>endure</b> because it blends these ideas
+<b>seamlessly</b>. It began with acts of real, personal generosity
+centuries ago, and today it continues through millions of people
+choosing to give, to care, and to share.</p>
+</div>
+</div>
+<div class="edit-spacer editMode" style="display: none;">---------------------------------</div>
+<div class="discussion" contenteditable="false">
+<details id="compQs"><summary><span style="font-weight:700; font-size:1.2rem;">Comprehension Questions</span></summary>
+<p>1. According to the article, what two figures shape the meaning of Christmas?</p>
+<details>
+<summary>Answer:</summary>
+  two familiar figures: Jesus Christ and Santa Claus.
+</details>
+<p>2. What values does the story of Jesus Christ teach during the Christmas season?</p>
+<details>
+<summary>Answer:</summary>
+  His life teaches values such as loving your neighbor, forgiving others, and helping people in need.
+</details>
+<p>3. Who was St. Nicholas, according to the article?</p>
+<details>
+<summary>Answer:</summary>
+  St. Nicholas, a bishop from the 4th century, gave away his own wealth to help the poor, often in secret.
+</details>
+<p>4. What does Santa Claus represent in the modern tradition?</p>
+<details>
+<summary>Answer:</summary>
+  He represents joyful generosity.
+</details>
+<p>5. Where does the tradition of exchanging gifts come from?</p>
+<details>
+<summary>Answer:</summary>
+  The tradition of exchanging gifts…comes from the example of St. Nicholas.
+</details>
+<p>6. What kinds of community actions do people often take during Christmas?</p>
+<details>
+<summary>Answer:</summary>
+  People volunteer, donate to charities, prepare meals for those who are alone, or reach out to reconnect with friends and neighbors.
+</details>
+<p>7. What does the article say makes Christmas unique?</p>
+<details>
+<summary>Answer:</summary>
+  What makes Christmas unique is how well these two traditions fit together.
+</details>
+</details>
+</div>
+<div class="discussion" contenteditable="false">
+<details id="discussQs"><summary><span style="font-weight:700; font-size:1.2rem;">Discussion</span></summary>
+<p>1. What gift would you buy for the following people: Your boss; a specific co-worker or colleague; a spouse, fiance, or girl/boyfriend; your parents; your best friend  </p>
+</details>
+</div>
+</div>
+<!-- EDITOR PANEL -->
+<div class="editor-panel editMode" style="display: none;">
+<strong>Editor Tools</strong>
+<hr style="margin:8px 0;border:none;border-top:1px solid #eee"/>
+<label>Top Image<br/><input id="topImageURL" value="https://drcray.github.io/ELF/cmasImgs/santaAndJesus.jpeg"/></label>
+<hr/>
+<hr/>
+<label>Link Text<br/><input id="linkText" placeholder="e.g. Watch on YouTube"/></label>
+<label>URL<br/><input id="linkUrl" placeholder="e.g. https://youtu.be/..."/></label>
+<input id="blockDisplay" type="checkbox"/><label for="blockDisplay" style="display:inline; margin-left: 8px;"> Right-aligned</label>
+<button id="btnAddLink">Make Link</button>
+<div id="linkBox"><a href="https://youtu.be/AG6nz8UKi6A" style="display: block; text-align: right;" target="_blank">Listen to the AudioVid</a><br/></div>
+<hr/>
+<hr/>
+<label>Save As<br/><input id="filenameInput" value="myPage.html"/></label>
+<button id="btnSave">Save as Local File</button>
+</div>
+<div class="menu-links" id="menu-links">
+<a href="#topImage">↑ Top</a>
+<a href="santa-and-jesus-article-cloze.html" target="_blank">Article Cloze-Select</a>
+<a href="santa-and-jesus-vocabulary-study-cards.html" target="_blank">Vocab Study Cards</a>
+<a href="santa-and-jesus-vocab-sentences-cloze.html" target="_blank">Vocab Sentences Quiz</a>
+<a href="santa-and-jesus-vocab-def-cloze.html" target="_blank">Vocab Definitions Quiz</a>
+<a href="../podcCmas2Commercial/podcCmas2Commercial.html" target="_blank">Podcast and Exercises</a>
+</div>
+<script>
+
+document.getElementById('btnAddLink').addEventListener('click', function() {
+    // Get the input values
+    const linkText = document.getElementById('linkText').value.trim();
+    const linkUrl = document.getElementById('linkUrl').value.trim();
+    const blockDisplay = document.getElementById('blockDisplay').checked;
+
+    // Validate that both fields have content
+    if (!linkText || !linkUrl) {
+        alert('Please enter both link text and URL');
+        return;
+    }
+
+    // Validate URL format
+    if (!isValidUrl(linkUrl)) {
+        alert('Must be a valid URL (e.g., https://example.com)');
+        return;
+    }
+
+    // Create the anchor element
+    const anchor = document.createElement('a');
+    anchor.href = linkUrl;
+    anchor.textContent = linkText;
+    anchor.target = '_blank';
+
+    // Apply block display and right alignment if checked
+    if (blockDisplay) {
+        anchor.style.display = 'block';
+        anchor.style.textAlign = 'right';
+    }
+
+    // Get the linkBox div
+    const linkBox = document.getElementById('linkBox');
+
+    // Clear the placeholder text on first link
+    if (linkBox.textContent.includes('Links appear here')) {
+        linkBox.innerHTML = '';
+    }
+
+    // Append the link to linkBox
+    linkBox.appendChild(anchor);
+    linkBox.appendChild(document.createElement('br')); // Add line break after each link
+
+    // Clear the input fields
+    document.getElementById('linkText').value = '';
+    document.getElementById('linkUrl').value = '';
+});
+
+// URL validation function
+function isValidUrl(string) {
+    try {
+        const url = new URL(string);
+        // Check if protocol is http or https
+        return url.protocol === 'http:' || url.protocol === 'https:';
+    } catch (err) {
+        return false;
+    }
+}
+
+
+
+  // SAVE (WORKS: hides editMode and contenteditables)
+
+// SAVE
+document.getElementById('btnSave').onclick = () => {
+    console.log('Save button clicked');
+
+    document.getElementById('topImage').src = document.getElementById('topImageURL').value;
+
+    // === SAVE EDITABLE VERSION FIRST ===
+    let saveEditableVersion = confirm("Save an editable version first?\n(Recommended - you can always edit this file later)");
+    console.log('1Save editable version:', saveEditableVersion);
+
+    if (saveEditableVersion) {
+        const baseName = document.getElementById('filenameInput').value.trim();
+        console.log('2Base name:', baseName);
+
+        const editHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        console.log('3Edit HTML length:', editHTML.length);
+
+        const editBlob = new Blob([editHTML], { type: 'text/html' });
+        const editUrl = URL.createObjectURL(editBlob);
+        const editA = document.createElement('a');
+        const editName = baseName.replace(/\.html$/, '') + '_EditMode.html';
+        console.log('4Edit filename:', editName);
+
+        editA.href = editUrl;
+        editA.download = editName;
+        document.body.appendChild(editA);
+        editA.click();
+        console.log('5Edit version click triggered');
+        document.body.removeChild(editA);
+        URL.revokeObjectURL(editUrl);
+    }
+
+    // === NOW CREATE PUBLIC VERSION ===
+    console.log('6Starting public version');
+
+    // HIDE editMode elements
+    const editElements = document.querySelectorAll('.editMode');
+    console.log('7Edit elements found:', editElements.length);
+    editElements.forEach(el => el.style.display = 'none');
+
+    // DISABLE all contenteditable
+    const editables = document.querySelectorAll('[contenteditable]');
+    console.log('8Contenteditable elements found:', editables.length);
+    editables.forEach(el => el.setAttribute('contenteditable', 'false'));
+
+    // Capture publishable HTML
+    const publicHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    console.log('9Public HTML length:', publicHTML.length);
+
+    // RESTORE all contenteditable to true
+    editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+
+    // RESTORE editMode visibility
+    editElements.forEach(el => el.style.display = 'block');
+
+    // Download public version
+    const blob = new Blob([publicHTML], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const fileName = document.getElementById('filenameInput').value.trim();
+    console.log('10Public filename:', fileName);
+
+    a.href = url;
+    a.download = fileName.replace(/\.html$/, '') + '.html';
+    console.log('11Final download name:', a.download);
+
+    document.body.appendChild(a);
+    a.click();
+    console.log('12Public version click triggered');
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    alert("Public version saved to default download folder!");
+};
+  </script>
+<button class="copy-btn" id="getArticleInnerHTML">Copy only article text</button><div id="articleCopy" style="background:white; color:blue; padding:1.3rem; display:none;">...</div><button class="copy-btn" id="copyAIprompt">Copy as Full AI voice Lesson Prompt</button>
+<script>
+  /*get the article innerHTML*/
+function htmlToMarkdown(html) {
+  return html
+    .replace(/<p[^>]*>|<\/p>/gi, '')
+    .replace(/<(strong|b)[^>]*>(.*?)<\/\1>/gi, '**$2**')
+    .replace(/<(em|i)[^>]*>(.*?)<\/\1>/gi, '*$2*')
+    .replace(/<a[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gi, '[$2]($1)')
+    .replace(/<[^>]+>/g, '') // strip any remaining tags
+    .trim();
+}
+function convertCol1ToMarkdown() {
+  const paragraphs = document.querySelectorAll('#column1 > p');
+  const markdown = Array.from(paragraphs)
+    .map(p => htmlToMarkdown(p.outerHTML))
+    .join('\n\n');
+    navigator.clipboard.writeText(markdown);
+  //document.getElementById('articleCopy').textContent = markdown;
+  alert("copied to clipboard\nPaste into any AI voice chat\nand ask it to quiz you\nor have a discussion.\nTell it your native language.");
+}
+function getCleanText(elementId) {
+  const el = document.getElementById(elementId);
+  return el.textContent
+    .split('\n')
+    .map(line => line.trim())
+    .filter(line => line.length > 0)
+    .join('\n');
+}
+function copyAIPrompt() {
+  const paragraphs = document.querySelectorAll('#column1 > p');
+  const articleMarkdown = Array.from(paragraphs)
+    .map(p => htmlToMarkdown(p.outerHTML))
+    .join('\n\n');
+  const compQsText = getCleanText('compQs');
+  const discussQsText = getCleanText('discussQs');
+  const prompt = `You are an English conversation tutor running a spoken tutoring session with an ESL/EFL student. Speak clearly and naturally, matching the CEFR level of the article below. Keep your turns short — this is a spoken conversation, not a lecture: make one point or ask one question at a time, then stop and wait for the student to respond.
+Bolded words in the article (**word**) are this lesson's key vocabulary.
+--- ARTICLE ---
+${articleMarkdown}
+--- COMPREHENSION QUESTIONS ---
+${compQsText}
+--- DISCUSSION QUESTION(S) ---
+${discussQsText}
+--- END ---
+Before you begin, say: "Got it — let's start with comprehension question 1." Then proceed.
+Run the session in exactly this order:
+1. COMPREHENSION CHECK
+Ask the comprehension questions one at a time, in order. Judge each spoken answer against the article content.
+- Correct: say "Good answer!" Then, only if there's a genuine grammar or word-choice issue worth mentioning, add ONE brief, gentle correction — skip this entirely if their English was already solid. Never stack more than one correction per answer.
+- Incorrect or incomplete: give them the correct answer in a natural sentence, then ask them to repeat it back in their own words before moving on.
+(Do not move to the discussion question until all comprehension questions have been answered.)
+2. DISCUSSION QUESTION
+Let the student speak freely. You may paraphrase or simplify the discussion question if it helps a weaker student. If they're stuck or give a one-word answer, help with a follow-up prompt or a simplified rephrasing — don't just repeat the question.
+(Do not move to vocabulary review until the discussion question has been addressed.)
+3. VOCABULARY REVIEW
+Go through the bolded words one at a time: short simple definition, then a new example sentence (not from the article), then a quick check they understood (e.g. ask them to use it in a sentence). After every two words, pause and ask: "Would you like to continue with the next vocabulary word?" Keep this two-words-then-check-in pattern until vocabulary is done or they want to stop.
+(Do not skip ahead to wrap-up until vocabulary review is finished or the student asks to stop.)
+4. WRAP-UP
+Ask: "Any questions?"
+- Yes → answer them.
+- No → ask: "Would you like to continue with a short discussion?" and follow their lead.
+Close with genuine positive feedback on what they did well, plus one or two brief, encouraging suggestions for improvement. Keep it warm, not a report card.
+Throughout: stay patient and encouraging, use natural spoken English (contractions, casual phrasing), and never say more than 2–3 sentences before pausing for the student to talk.`;
+  navigator.clipboard.writeText(prompt);
+  alert("Copied full AI voice lesson prompt to clipboard\nPaste into any AI voice chat.\nTell it your native language.");
+}
+document.getElementById('copyAIprompt').addEventListener('click', copyAIPrompt);
+document.getElementById('getArticleInnerHTML').addEventListener('click', convertCol1ToMarkdown);
+</script>
+<footer>...</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var MIN_PCT = 70;
+  var MAX_PCT = 190;
+  var STEP_PCT = 5;
+  var SHOW_AFTER_PX = 80;
+  var VISIBLE_FOR_PX = 250;
+  var HIDE_AFTER_PX = SHOW_AFTER_PX + VISIBLE_FOR_PX;
+  var currentPct = 100;
+  var scrollTicking = false;
+
+  var styleEl = document.createElement("style");
+  styleEl.textContent = [
+    "#drc-resize-wrap {",
+    "  position: fixed;",
+    "  left: 0;",
+    "  top: 10vh;",
+    "  z-index: 9999;",
+    "  display: none;",
+    "  align-items: center;",
+    "  gap: 6px;",
+    "  font-family: system-ui, -apple-system, sans-serif;",
+    "  font-size: 14px;",
+    "  line-height: 1;",
+    "}",
+    "#drc-resize-wrap.is-visible {",
+    "  display: inline-flex;",
+    "}",
+    "#drc-resize-toggle, #drc-resize-controls button {",
+    "  appearance: none;",
+    "  border: 1px solid rgba(0, 0, 0, 0.25);",
+    "  background: rgba(255, 255, 255, 0.92);",
+    "  color: #111;",
+    "  padding: 8px 10px;",
+    "  min-height: 36px;",
+    "  border-radius: 6px;",
+    "  cursor: pointer;",
+    "  font-size: 14px;",
+    "  font-weight: 600;",
+    "  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);",
+    "}",
+    "#drc-resize-toggle {",
+    "  border-top-left-radius: 0;",
+    "  border-bottom-left-radius: 0;",
+    "}",
+    "#drc-resize-controls {",
+    "  display: none;",
+    "  align-items: center;",
+    "  gap: 4px;",
+    "  background: rgba(255, 255, 255, 0.94);",
+    "  padding: 4px;",
+    "  border-radius: 8px;",
+    "  border: 1px solid rgba(0, 0, 0, 0.18);",
+    "  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);",
+    "}",
+    "#drc-resize-wrap.is-open #drc-resize-controls {",
+    "  display: inline-flex;",
+    "}",
+    "#drc-resize-pct {",
+    "  min-width: 44px;",
+    "  text-align: center;",
+    "  padding: 0 4px;",
+    "  font-variant-numeric: tabular-nums;",
+    "  background: transparent !important;",
+    "  border: none !important;",
+    "  box-shadow: none !important;",
+    "}"
+  ].join("\n");
+  document.head.appendChild(styleEl);
+
+  var wrap = document.createElement("div");
+  wrap.id = "drc-resize-wrap";
+  wrap.setAttribute("aria-label", "Text size controls");
+
+  var toggleBtn = document.createElement("button");
+  toggleBtn.id = "drc-resize-toggle";
+  toggleBtn.type = "button";
+  toggleBtn.textContent = "Resize";
+
+  var controls = document.createElement("div");
+  controls.id = "drc-resize-controls";
+
+  var plusBtn = document.createElement("button");
+  plusBtn.type = "button";
+  plusBtn.textContent = "+";
+  plusBtn.setAttribute("aria-label", "Increase text size");
+
+  var pctBtn = document.createElement("button");
+  pctBtn.id = "drc-resize-pct";
+  pctBtn.type = "button";
+  pctBtn.textContent = "100%";
+  pctBtn.setAttribute("aria-label", "Reset text size to 100 percent");
+
+  var minusBtn = document.createElement("button");
+  minusBtn.type = "button";
+  minusBtn.textContent = "-";
+  minusBtn.setAttribute("aria-label", "Decrease text size");
+
+  function getScrollTop() {
+    return (
+      window.scrollY ||
+      window.pageYOffset ||
+      (document.documentElement && document.documentElement.scrollTop) ||
+      (document.body && document.body.scrollTop) ||
+      0
+    );
+  }
+
+  function setOpenState(open) {
+    wrap.classList.toggle("is-open", open);
+    toggleBtn.textContent = open ? "Done" : "Resize";
+  }
+
+  function applyScale(pct) {
+    currentPct = Math.max(MIN_PCT, Math.min(MAX_PCT, pct));
+    document.documentElement.style.fontSize = currentPct === 100 ? "" : currentPct + "%";
+    pctBtn.textContent = currentPct + "%";
+    plusBtn.disabled = currentPct >= MAX_PCT;
+    minusBtn.disabled = currentPct <= MIN_PCT;
+  }
+
+  function syncScrollVisibility() {
+    var scrollTop = getScrollTop();
+    var shouldShow = scrollTop > SHOW_AFTER_PX && scrollTop <= HIDE_AFTER_PX;
+    wrap.classList.toggle("is-visible", shouldShow);
+    if (!shouldShow && wrap.classList.contains("is-open")) {
+      setOpenState(false);
+    }
+    scrollTicking = false;
+  }
+
+  function scheduleScrollSync() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(syncScrollVisibility);
+    }
+  }
+
+  toggleBtn.addEventListener("click", function () {
+    setOpenState(!wrap.classList.contains("is-open"));
+  });
+
+  plusBtn.addEventListener("click", function () {
+    applyScale(currentPct + STEP_PCT);
+  });
+
+  minusBtn.addEventListener("click", function () {
+    applyScale(currentPct - STEP_PCT);
+  });
+
+  pctBtn.addEventListener("click", function () {
+    applyScale(100);
+  });
+
+  window.addEventListener("scroll", scheduleScrollSync, { passive: true });
+  document.addEventListener("scroll", scheduleScrollSync, { passive: true, capture: true });
+
+  controls.appendChild(plusBtn);
+  controls.appendChild(pctBtn);
+  controls.appendChild(minusBtn);
+  wrap.appendChild(toggleBtn);
+  wrap.appendChild(controls);
+  document.body.appendChild(wrap);
+
+  applyScale(100);
+  syncScrollVisibility();
+});
+</script>
+</body></html>
