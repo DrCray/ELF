@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trusty the Guide Dog · Trusty the Guide Dog · Sentence Halves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#26215C;--paper:#faf6ee;--card:#fffdf8;--ink:#2a2733;--line:#e4dccb;--ok:#e6f5e3;--okb:#9fcf9a;--bad:#fbe1e8;--badb:#e3a0b4;--sel:#ffe9a8;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:clamp(16px,2.2vw,18px);line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:820px;margin:0 auto;padding:16px 14px 110px}
+header{border-bottom:3px solid var(--brand);padding-bottom:10px;margin-bottom:16px}
+.kicker{margin:0;text-transform:uppercase;letter-spacing:.08em;font-size:.78em;color:#6b6489;font-weight:700}
+h1{font-family:'Playfair Display',Georgia,serif;color:var(--brand);font-size:clamp(1.5em,4.5vw,2.1em);margin:4px 0 6px;line-height:1.2}
+.instr{margin:0;font-size:.95em}
+.student{display:flex;flex-wrap:wrap;align-items:flex-end;margin:0 -6px 18px}
+.student label{display:flex;flex-direction:column;font-size:.85em;font-weight:700;color:var(--brand);margin:0 6px 8px;flex:1 1 160px}
+.student input{font:inherit;font-weight:400;font-size:1.05em;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18px;background:var(--brand);color:#fff;cursor:pointer;margin:0 6px 8px}
+.btn[disabled]{background:#b9b5c9;cursor:not-allowed}
+.float{position:fixed;right:14px;bottom:14px;z-index:10;box-shadow:0 4px 14px rgba(38,33,92,.3);margin:0}
+.float.on{background:#b8476a}
+.banner{display:none;background:var(--brand);color:#fff;text-align:center;padding:6px;border-radius:8px;margin-bottom:12px;font-weight:700}
+body.study .banner{display:block}
+.score{font-weight:700;color:var(--brand);margin:0 0 12px}
+.print-id{display:none}
+/* exercise */
+.set{font-family:'Playfair Display',Georgia,serif;color:var(--brand);font-size:1.2em;margin:18px 0 8px}
+.item{background:var(--card);border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.first{display:block;width:100%;font:inherit;text-align:left;background:none;border:0;padding:12px 40px 12px 12px;color:var(--ink);cursor:pointer;position:relative}
+.first:after{content:"▾";position:absolute;right:14px;top:50%;margin-top:-.7em;color:var(--brand);font-weight:700}
+.item.open .first:after{content:"▴"}
+.first b{color:var(--brand);margin-right:4px}
+.gap{color:#9a93b5;letter-spacing:.1em}
+.choices{display:none;border-top:1.5px dashed var(--line);padding:6px}
+.item.open .choices{display:block}
+.choice{display:block;width:100%;font:inherit;text-align:left;margin:4px 0;padding:9px 12px;border:1.5px solid #cfc6e6;border-radius:9px;background:#fff;color:var(--ink);cursor:pointer}
+.choice.wrong{background:var(--bad);border-color:var(--badb);cursor:default}
+.item.done{background:var(--ok);border-color:var(--okb)}
+.item.done .first{cursor:default}
+.item.done .first:after{content:"✓";color:#4f9a48}
+.second{font-weight:700;color:#2f6b2a}
+
+@media print{
+ .student,.float,.banner{display:none!important}
+ .print-id{display:block;font-weight:700;margin-bottom:10px;border:1px solid #999;padding:6px 10px;border-radius:6px}
+ .wrap{padding:0}
+ .item{break-inside:avoid;page-break-inside:avoid}
+ .chip.sel{box-shadow:none;background:#fff;border-color:#cfc6e6}
+.choices{display:none!important}
+ .first:after{content:""!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <p class="kicker">Podcast Practice · Trusty the Guide Dog</p>
+ <h1>Sentence Halves</h1>
+ <p class="instr">Tap the first half of a sentence to see four endings. Choose the right ending. Wrong choices turn pink; the right one joins the sentence together.</p>
+</header>
+<div class="student">
+ <label>Name<input id="nm" autocomplete="name"></label>
+ <label>Student ID<input id="sid"></label>
+ <button class="btn" id="pbtn" disabled>Print / Save to PDF</button>
+</div>
+<div class="print-id" id="pid"></div>
+<div class="banner">Answer view. Tap “Back to My Work” to keep going.</div>
+<p class="score" id="score"></p>
+<main id="app"></main>
+</div>
+<button class="btn float" id="study">Show Answers</button>
+<script>
+function shuffle(a){var b=a.slice(),i,j,t;for(i=b.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=b[i];b[i]=b[j];b[j]=t;}return b;}
+var study=false,app=document.getElementById('app'),sb=document.getElementById('study');
+var SETS=[
+ [["Trusty belongs to a blind man","named Harold Manning."],
+  ["They've been together","for over five years."],
+  ["At the office, she just sits beside his desk,","waiting in case he needs her."],
+  ["My dog can't sit still","for five seconds."]],
+ [["There's a huge explosion in a chemical lab","two floors below Harold's office."],
+  ["People were screaming","and running in a panic."],
+  ["Guide dogs are trained","to stay calm in emergencies."],
+  ["I once set off the smoke alarm","making toast."]],
+ [["He couldn't see what was happening,","but he kept his cool."],
+  ["He tells everyone to follow Trusty","and promises them she'll know the way."],
+  ["The Fire Department gave Trusty","a medal for bravery."],
+  ["The mayor gave her","a key to the city."]]
+];
+var items=[];SETS.forEach(function(s,si){var seconds=s.map(function(x){return x[1];});
+ s.forEach(function(x){items.push({set:si,a:x[0],b:x[1],opts:shuffle(seconds),done:false,wrong:{}});});});
+var open=-1;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function render(){
+ app.innerHTML='';var n=0,cur=-1;
+ items.forEach(function(it,i){
+  if(it.done)n++;
+  if(it.set!==cur){cur=it.set;var h=document.createElement('h2');h.className='set';h.textContent='Set '+(cur+1);app.appendChild(h);}
+  var done=study||it.done,d=document.createElement('div');
+  d.className='item'+(done?' done':'')+(!done&&open===i?' open':'');
+  var f=document.createElement('button');f.type='button';f.className='first';
+  f.innerHTML='<b>'+(i+1)+'.</b>'+esc(it.a)+' '+(done?'<span class="second">'+esc(it.b)+'</span>':'<span class="gap">________</span>');
+  f.onclick=function(){if(study||it.done)return;open=open===i?-1:i;render();};
+  d.appendChild(f);
+  if(!done){var c=document.createElement('div');c.className='choices';
+   it.opts.forEach(function(o){var b=document.createElement('button');b.type='button';
+    b.className='choice'+(it.wrong[o]?' wrong':'');b.textContent=o;
+    b.onclick=function(){if(o===it.b){it.done=true;open=-1;}else{it.wrong[o]=true;}render();};
+    c.appendChild(b);});
+   d.appendChild(c);}
+  app.appendChild(d);
+ });
+ document.getElementById('score').textContent='Matched: '+n+' / '+items.length;
+}
+function onStudy(){open=-1;}
+function beforePrint(){open=-1;render();}
+
+function toggleStudy(){study=!study;onStudy();document.body.className=study?'study':'';sb.textContent=study?'Back to My Work':'Show Answers';sb.className='btn float'+(study?' on':'');render();}
+sb.onclick=toggleStudy;
+var nm=document.getElementById('nm'),sid=document.getElementById('sid'),pb=document.getElementById('pbtn');
+function gate(){pb.disabled=!(nm.value.trim()&&sid.value.trim());}
+nm.oninput=sid.oninput=gate;
+pb.onclick=function(){if(study)toggleStudy();beforePrint();
+ document.getElementById('pid').textContent='Name: '+nm.value.trim()+'   |   ID: '+sid.value.trim()+'   |   '+new Date().toLocaleDateString();
+ window.print();};
+render();
+</script>
+</body>
+</html>
