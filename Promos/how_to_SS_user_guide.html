@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Use Simply Speaking | User &amp; Teacher’s Guide</title>
+    <style>
+        /* ==========================================================================
+           Design Tokens & Editorial Typography (Pure Vanilla CSS)
+           ========================================================================== */
+        :root {
+            --bg-paper: #FAF8F5;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #F2EFE9;
+            --bg-navy: #14213D;
+            --bg-navy-soft: #1E2E52;
+            --text-ink: #1E293B;
+            --text-muted: #526071;
+            --text-light: #F8FAFC;
+            --accent-terracotta: #C25934;
+            --accent-terracotta-soft: #FDF2EE;
+            --accent-amber: #D97706;
+            --accent-amber-soft: #FEF3C7;
+            --accent-teal: #0F766E;
+            --accent-teal-soft: #CCFBF1;
+            --border-hairline: #E2DDD5;
+            --border-strong: #CBD5E1;
+            --shadow-sm: 0 2px 8px rgba(20, 33, 61, 0.04);
+            --shadow-md: 0 8px 24px rgba(20, 33, 61, 0.08);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --font-serif: Georgia, 'Times New Roman', Times, serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--text-ink);
+            font-family: var(--font-sans);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ==========================================================================
+           Top Header & Utility Bar
+           ========================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250, 248, 245, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .header-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--bg-navy);
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-navy);
+            color: #fff;
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-text {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: -0.01em;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn-outline {
+            background: var(--bg-surface);
+            color: var(--text-ink);
+            border: 1px solid var(--border-strong);
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.18s ease;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--bg-navy);
+            background: var(--bg-subtle);
+        }
+
+        /* ==========================================================================
+           Container & Hero Section
+           ========================================================================== */
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        .hero {
+            padding: 3rem 0 2.25rem;
+            text-align: center;
+        }
+
+        .eyebrow-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 1.15rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-terracotta);
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 4.5vw, 3.1rem);
+            line-height: 1.15;
+            color: var(--bg-navy);
+            margin-bottom: 0.85rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            max-width: 660px;
+            margin: 0 auto 2rem;
+            font-size: 1.08rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           The Golden Rule Banner ("Eyes Up, Books Closed")
+           ========================================================================== */
+        .golden-rule-card {
+            background: var(--bg-navy);
+            color: var(--text-light);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem 2rem;
+            text-align: left;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .golden-rule-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--accent-terracotta);
+        }
+
+        .golden-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .golden-tag {
+            background: var(--accent-terracotta);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+        }
+
+        .golden-rule-card h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+            color: #fff;
+            margin-bottom: 0.75rem;
+        }
+
+        .golden-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .golden-grid {
+                grid-template-columns: 1fr;
+            }
+            .golden-rule-card {
+                padding: 1.4rem 1.35rem;
+            }
+        }
+
+        .golden-copy p {
+            color: #CBD5E1;
+            font-size: 0.96rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .golden-copy p strong {
+            color: #fff;
+        }
+
+        .rule-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .rule-pill {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+        }
+
+        .pill-allow {
+            background: rgba(15, 118, 110, 0.35);
+            color: #5EEAD4;
+            border: 1px solid rgba(94, 234, 212, 0.3);
+        }
+
+        .pill-forbid {
+            background: rgba(194, 89, 52, 0.3);
+            color: #FDBA74;
+            border: 1px solid rgba(253, 186, 116, 0.3);
+        }
+
+        .demo-box {
+            background: var(--bg-navy-soft);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: var(--radius-md);
+            padding: 1.15rem 1.25rem;
+        }
+
+        .demo-box-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #FBBF24;
+            margin-bottom: 0.45rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .demo-box p {
+            font-size: 0.88rem;
+            color: #E2E8F0;
+            line-height: 1.55;
+        }
+
+        /* ==========================================================================
+           Mode Switcher Navigation Tabs
+           ========================================================================== */
+        .tabs-wrapper {
+            margin: 2rem 0 1.75rem;
+            border-bottom: 2px solid var(--border-hairline);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .tab-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 0.75rem 1rem;
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            margin-bottom: -2px;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.18s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--bg-navy);
+            background: var(--bg-subtle);
+        }
+
+        .tab-btn.active {
+            color: var(--accent-terracotta);
+            border-bottom-color: var(--accent-terracotta);
+            background: var(--bg-surface);
+        }
+
+        .tab-btn-all {
+            font-size: 0.82rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--text-ink);
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 0.35rem;
+            transition: all 0.18s ease;
+        }
+
+        .tab-btn-all.active {
+            background: var(--bg-navy);
+            color: #fff;
+            border-color: var(--bg-navy);
+        }
+
+        /* ==========================================================================
+           Tab Panels & Common Section Headers
+           ========================================================================== */
+        .tab-panel {
+            display: none;
+            padding-bottom: 3rem;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-intro {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-intro h2 {
+            font-family: var(--font-serif);
+            font-size: 1.65rem;
+            color: var(--bg-navy);
+        }
+
+        .section-intro p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 650px;
+        }
+
+        /* ==========================================================================
+           Progress Tracker Bar (Tab 1)
+           ========================================================================== */
+        .progress-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .progress-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .progress-bar-track {
+            flex: 1;
+            height: 8px;
+            background: var(--bg-subtle);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent-teal);
+            transition: width 0.3s ease;
+        }
+
+        .progress-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--bg-navy);
+            white-space: nowrap;
+        }
+
+        .btn-reset {
+            background: transparent;
+            border: 1px solid var(--border-strong);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-reset:hover {
+            color: var(--text-ink);
+            border-color: var(--text-ink);
+        }
+
+        /* ==========================================================================
+           Classroom Workflow Phases & Step Cards
+           ========================================================================== */
+        .phase-block {
+            margin-bottom: 2.25rem;
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .phase-pill {
+            background: var(--bg-navy);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.25rem 0.7rem;
+            border-radius: 6px;
+        }
+
+        .phase-title {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            color: var(--bg-navy);
+        }
+
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .step-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1.4rem;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .step-card.completed {
+            border-color: var(--accent-teal);
+            background: #FAFDFC;
+        }
+
+        .step-card.highlight-card {
+            border-left: 4px solid var(--accent-terracotta);
+        }
+
+        .step-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .step-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .step-checkbox {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent-teal);
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .step-num {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-terracotta);
+            background: var(--accent-terracotta-soft);
+            padding: 0.15rem 0.5rem;
+            border-radius: 5px;
+        }
+
+        .step-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--bg-navy);
+        }
+
+        .step-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+        }
+
+        .step-tag.essential {
+            background: var(--accent-terracotta-soft);
+            color: var(--accent-terracotta);
+        }
+
+        .step-tag.optional {
+            background: var(--accent-amber-soft);
+            color: #92400E;
+        }
+
+        .step-body {
+            padding-left: 1.9rem;
+            font-size: 0.94rem;
+            color: var(--text-ink);
+        }
+
+        @media (max-width: 600px) {
+            .step-body {
+                padding-left: 0;
+                margin-top: 0.5rem;
+            }
+        }
+
+        .step-body p {
+            margin-bottom: 0.65rem;
+        }
+
+        .step-body ul {
+            margin: 0.5rem 0 0.75rem 1.25rem;
+        }
+
+        .step-body li {
+            margin-bottom: 0.35rem;
+        }
+
+        /* ==========================================================================
+           Interactive Pedagogical Callouts (Word Groups, Bluebeard, Sentence Models)
+           ========================================================================== */
+        .callout-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1.1rem;
+            margin-top: 0.75rem;
+        }
+
+        .callout-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .callout-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--bg-navy);
+        }
+
+        .toggle-pill-group {
+            display: inline-flex;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            padding: 2px;
+        }
+
+        .mini-toggle {
+            border: none;
+            background: transparent;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .mini-toggle.active {
+            background: var(--bg-navy);
+            color: #fff;
+        }
+
+        /* Word Group Visual */
+        .word-stream {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            align-items: center;
+            font-family: var(--font-serif);
+            font-size: 1rem;
+        }
+
+        .word-chip {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+            color: var(--text-ink);
+        }
+
+        .word-chip.chunked {
+            background: var(--accent-teal-soft);
+            border-color: var(--accent-teal);
+            color: #115E59;
+            font-weight: 600;
+            padding: 0.3rem 0.75rem;
+        }
+
+        /* Bluebeard Before/After Comparison */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+        }
+
+        @media (max-width: 680px) {
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .compare-col {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+        }
+
+        .compare-col.simple {
+            border-color: var(--accent-teal);
+            background: #F4FBF9;
+        }
+
+        .compare-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.35rem;
+            color: var(--text-muted);
+        }
+
+        .compare-col.simple .compare-tag {
+            color: var(--accent-teal);
+        }
+
+        .compare-quote {
+            font-family: var(--font-serif);
+            font-size: 0.94rem;
+            color: var(--bg-navy);
+        }
+
+        /* Sentence Modeling & Syntax Parsing */
+        .model-pair {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 8px;
+            padding: 0.75rem 0.95rem;
+            margin-bottom: 0.55rem;
+            font-size: 0.9rem;
+        }
+
+        .model-pair:last-child {
+            margin-bottom: 0;
+        }
+
+        .badge-model {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--bg-navy);
+            background: var(--bg-subtle);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            margin-right: 0.4rem;
+        }
+
+        .badge-ex {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            background: var(--accent-teal-soft);
+            padding: 0.1rem 0.4rem;
+            border-radius: 4px;
+            margin-right: 0.4rem;
+        }
+
+        .syntax-bracket {
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            line-height: 1.8;
+        }
+
+        .syn-subj { background: #E0E7FF; color: #1E3A8A; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+        .syn-obj  { background: #FEF3C7; color: #92400E; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+        .syn-prep { background: #CCFBF1; color: #115E59; padding: 2px 6px; border-radius: 4px; }
+
+        /* ==========================================================================
+           Tab 2: Self-Study & English Clubs Cards
+           ========================================================================== */
+        .two-col-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .two-col-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .guide-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-lg);
+            padding: 1.65rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .guide-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            color: var(--bg-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .guide-card .lead {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .routine-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .routine-item {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .routine-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--bg-navy);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .coach-alert {
+            background: var(--accent-terracotta-soft);
+            border: 1px solid rgba(194, 89, 52, 0.25);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1.1rem;
+            font-size: 0.9rem;
+            color: #7C2D12;
+        }
+
+        .coach-alert strong {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+            color: var(--accent-terracotta);
+        }
+
+        /* ==========================================================================
+           Tab 3: Oral Exams & Time-Savers
+           ========================================================================== */
+        .exam-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .exam-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 3-Chair Visual Diagram */
+        .chair-diagram {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            margin: 1rem 0;
+        }
+
+        .chair-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .chair-node {
+            flex: 1;
+            min-width: 110px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 0.75rem;
+            text-align: center;
+        }
+
+        .chair-node.active-seat {
+            background: var(--bg-navy);
+            color: #fff;
+            border-color: var(--bg-navy);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chair-icon {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .chair-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .chair-sub {
+            font-size: 0.72rem;
+            opacity: 0.8;
+        }
+
+        .chair-arrow {
+            font-weight: 700;
+            color: var(--accent-terracotta);
+            font-size: 1.1rem;
+        }
+
+        .scoring-banner {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-left: 4px solid var(--accent-teal);
+            border-radius: var(--radius-md);
+            padding: 1.35rem 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .scoring-banner h3 {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--bg-navy);
+            margin-bottom: 0.45rem;
+        }
+
+        /* ==========================================================================
+           Tab 4: Bonus Classroom Activities Grid
+           ========================================================================== */
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.15rem;
+        }
+
+        .bonus-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 1.35rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .bonus-badge {
+            align-self: flex-start;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            background: var(--bg-subtle);
+            color: var(--bg-navy);
+        }
+
+        .bonus-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.12rem;
+            color: var(--bg-navy);
+        }
+
+        .bonus-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           Toast Notification & Footer
+           ========================================================================== */
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--bg-navy);
+            color: #fff;
+            padding: 0.75rem 1.2rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 200;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--border-hairline);
+            padding: 2rem 1.25rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 2rem;
+        }
+
+        /* Print optimization */
+        @media print {
+            .site-header, .tabs-wrapper, .progress-card, .btn-outline, .toast {
+                display: none !important;
+            }
+            .tab-panel {
+                display: block !important;
+                page-break-inside: avoid;
+            }
+            body {
+                background: #fff;
+            }
+        }
+    </style>
+<style>
+.bright-idea-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 4px solid #d97706;
+  border-radius: 8px;
+  padding: 1.15rem 1.25rem;
+  margin: 1.75rem 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  color: #292524;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.bright-idea-icon {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #fef3c7;
+  color: #b45309;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.1rem;
+}
+
+.bright-idea-body {
+  flex: 1;
+}
+
+.bright-idea-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b45309;
+  margin-bottom: 0.25rem;
+}
+
+.bright-idea-text {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+@media (max-width: 540px) {
+  .bright-idea-box {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
+</style>
+    <style>
+    .ai-feature-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #fdf8f4;
+  border: 1px solid #e6d5c3;
+  border-left: 4px solid #b45309;
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin: 28px 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  color: #292524;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.ai-badge {
+  display: inline-block;
+  background: #b45309;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ai-feature-text {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+@media (max-width: 540px) {
+  .ai-feature-box {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#" class="brand">
+                <span class="brand-mark">S</span>
+                <span class="brand-text">Simply Speaking Guide</span>
+            </a>
+            <div class="header-actions">
+                <button type="button" class="btn-outline" id="copyChecklistBtn" title="Copy plain-text 10-step lesson plan to clipboard">
+                    <span>📋 Copy Lesson Checklist</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 1. Hero & Core Philosophy Banner -->
+        <section class="hero">
+            <div class="eyebrow-badge">
+                <span class="eyebrow-dot"></span>
+                <span>By Dr. Carl Ray</span>
+            </div>
+            <h1>How to Use Simply Speaking</h1>
+            <p class="hero-subtitle">
+                A practical guide for self-study learners, English clubs, and classroom instructors—turning passive reading comprehension into confident, unaided speech. <br><br> Note: These are suggestions. Flexibility is the key!
+            </p>
+<aside class="ai-feature-box" role="note" aria-label="New Feature">
+  <span class="ai-badge">New!</span>
+  <p class="ai-feature-text">
+    Each article comes with an <strong>AI prompt button</strong> at the bottom. Click and paste the contents into your favorite AI chatbot or chat personality to start a discussion.
+  </p>
+</aside>
+
+            <!-- The Golden Rule Banner -->
+            <div class="golden-rule-card">
+                <div class="golden-header">
+                    <span class="golden-tag">The Golden Rule of Every Activity</span>
+                </div>
+                <h2>“Eyes Up, Books Closed”</h2>
+                <div class="golden-grid">
+                    <div class="golden-copy">
+                        <p>
+                            <strong>Reading aloud is not speaking.</strong> Understanding a sentence on a page and reading it out loud are completely different skills from retrieving ideas from memory and expressing them verbally. When students look at the text while talking, the book becomes a crutch.
+                        </p>
+                        <p>
+                            Enforce this rule strictly during the first few lessons: learners may study the text beforehand or glance back whenever they forget a detail—<strong>but the moment they begin speaking, their eyes must be on their partner or instructor, never on the page.</strong>
+                        </p>
+                        <div class="rule-pills">
+                            <span class="rule-pill pill-allow">✓ Look at text to prepare &amp; check errors</span>
+                            <span class="rule-pill pill-forbid">✕ Never read aloud while speaking</span>
+                        </div>
+                    </div>
+
+                    <div class="demo-box">
+                        <div class="demo-box-title">
+                            <span>💡 30-Second Classroom Demo</span>
+                        </div>
+                        <p>
+                            Ask a few students to read two or three sentences silently from any page, close the book, look up at you, and say what they just read. Most will stumble immediately. This quick exercise proves how heavily they rely on text as a visual crutch—and why practicing unaided recall matters.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Interactive Navigation Tabs -->
+        <nav class="tabs-wrapper" aria-label="Guide Sections">
+            <div class="tab-list" role="tablist">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="classroom">
+                    1. Classroom Workflow (10 Steps)
+                </button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="selfstudy">
+                    2. Self-Study &amp; Clubs
+                </button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="exams">
+                    3. Oral Exams &amp; Time-Savers
+                </button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="bonus">
+                    4. Bonus Activities
+                </button>
+            </div>
+            <button type="button" class="tab-btn-all" id="viewAllBtn">View All Sections</button>
+        </nav>
+
+        <!-- ======================================================================
+             TAB 1: CLASSROOM WORKFLOW (10-STEP LESSON PLAN)
+             ====================================================================== -->
+        <section id="panel-classroom" class="tab-panel active" role="tabpanel">
+            <div class="section-intro">
+                <div>
+                    <h2>Classroom Workflow</h2>
+                    <p>
+                        Organized into four logical teaching phases. Feel free to adapt the sequence, but never skip the core unaided retelling steps. <em>(“Story” applies equally to articles.)</em>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive Lesson Progress Bar -->
+            <div class="progress-card">
+                <div class="progress-info">
+                    <span class="progress-label" id="progressText">Lesson Progress: 0 / 10 Steps</span>
+                    <div class="progress-bar-track">
+                        <div class="progress-bar-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                <button type="button" class="btn-reset" id="resetProgressBtn">Reset Checkboxes</button>
+            </div>
+
+            <!-- PHASE 1 -->
+            <div class="phase-block">
+                <div class="phase-header">
+                    <span class="phase-pill">Phase 1</span>
+                    <h3 class="phase-title">Warm-Up &amp; Spaced Repetition</h3>
+                </div>
+                <div class="step-list">
+                    <!-- Step 1 -->
+                    <article class="step-card">
+                        <div class="step-top">
+                            <div class="step-title-group">
+                                <input type="checkbox" class="step-checkbox" aria-label="Mark Step 1 complete">
+                                <span class="step-num">STEP 01</span>
+                                <h3>Review Previous Class Content</h3>
+                            </div>
+                            <span class="step-tag essential">Spaced Repetition</span>
+                        </div>
+                        <div class="step-body">
+                            <p>
+                                Open every session by revisiting the previous unit’s story. Spaced repetition is critical for long-term retention—run a quick dictation or have pairs retell the prior story from memory before introducing new material.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Step 2 -->
+                    <article class="step-card">
+                        <div class="step-top">
+                            <div class="step-title-group">
+                                <input type="checkbox" class="step-checkbox" aria-label="Mark Step 2 complete">
+                                <span class="step-num">STEP 02</span>
+                                <h3>Getting Started &amp; Opening Questions</h3>
+                            </div>
+                            <span class="step-tag">Warm-Up</span>
+                        </div>
+                        <div class="step-body">
+                            <p>
+                                Spark curiosity with conversational prompts (<em>“Has anyone ever…?”</em>). Address the room generally first, then call on individuals if needed—share brief personal examples of your own.
+                            </p>
+                            <ul>
+                                <li><strong>Keep pressure low:</strong> Let students know <em>“I don’t know”</em> or <em>“I’m not sure”</em> are valid answers.</li>
+                                <li><strong>Track participation:</strong> Keep a roster tally so every student gets called on evenly over the term.</li>
+                                <li><strong>Welcome good digressions:</strong> Follow engaging tangents as long as the whole class stays involved (don’t let one or two talkers dominate).</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Step 3 -->
+                    <article class="step-card">
+                        <div class="step-top">
+                            <div class="step-title-group">
+                                <input type="checkbox" class="step-checkbox" aria-label="Mark Step 3 complete">
+                                <span class="step-num">STEP 03</span>
+                                <h3>Group Vocabulary Preview</h3>
+                            </div>
+                            <span class="step-tag optional">Optional / Flexible</span>
+                        </div>
+                        <div class="step-body">
+                            <p>
+                                Run this briefly before the story—or skip it so students discover words in context during Step 6. Keep it fast so vocabulary study never crowds out speaking time:
+                            </p>
+                            <ul>
+                                <li><strong>Quick Scan:</strong> Groups check the bolded vocabulary words and share the words they already recognize.</li>
+                                <li><strong>Divide &amp; Conquer:</strong> In groups of four, each student takes 2–3 words, finds definitions, writes sample sentences, and teaches their teammates. (If they pick the wrong dictionary meaning initially, resolving it in context teaches two meanings at once.)</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- PHASE 2 -->
+            <div class="phase-block">
+                <div class="phase-header">
+                    <span class="phase-pill">Phase 2</span>
+                    <h3 class="phase-title">Input &amp; First Recall</h3>
+                </div>
+                <div class="step-list">
+                    <!-- Step 4 -->
+                    <article class="step-card">
+                        <div class="step-top">
+                            <div class="step-title-group">
+                                <input type="checkbox" class="step-checkbox" aria-label="Mark Step 4 complete">
+                                <span class="step-num">STEP 04</span>
+                                <h3>Instructor Storytelling (Books Closed)</h3>
+                            </div>
+                            <span class="step-tag">Comprehensible Input</span>
+                        </div>
+                        <div class="step-body">
+                            <p>
+                                With student books closed, introduce the topic with a hook question, then <strong>recount the story in your own words</strong> rather than reading verbatim. Pitch your language slightly below the textbook’s difficulty so everyone follows the main plot and sees that there are many ways to express the same idea.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Step 5 -->
+                    <article class="step-card">
+                        <div class="step-top">
+                            <div class="step-title-group">
+                                <input type="checkbox" class="step-checkbox" aria-label="Mark Step 5 complete">
+                                <span class="step-num">STEP 05</span>
+                                <h3>Pairs: First Retelling (Activating Recall)</h3>
+                            </div>
+                            <span class="step-tag">Eyes Up</span>
+                        </div>
+                        <div class="step-body">
+                            <p>
+                                Immediately pair students up to retell what they just heard in their own words—<strong>books still closed</strong>. Reassure them they aren’t expected to remember every detail yet. Struggling to find words primes their brains to notice key vocabulary once they read the text. <em>(For lower-level classes, move this step after Step 6.)</em>
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Step 6 -->
+                    <article class="step-card">
+                        <div class="step-top">
+                            <div class="step-title-group">
+                                <input type="checkbox" class="step-checkbox" aria-label="Mark Step 6 complete">
+                                <span class="step-num">STEP 06</span>
+                                <h3>Audio/Instructor Reading &amp; Thorough Student Study</h3>
+                            </div>
+                            <span class="step-tag">Deep Reading</span>
+                        </div>
+                        <div class="step-body">
+                            <p>
+                                Read the full story aloud (or play the chapter audio). Then give students quiet time to read thoroughly using dictionaries and the chapter’s collocation notes, inviting questions on any unclear phrasing.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Step 7 -->
+                    <article class="step-card">
+                        <div class="step-top">
+                            <div class="step-title-group">
+                                <input type="checkbox" class="step-checkbox" aria-label="Mark Step 7 complete">
+                                <span class="step-num">STEP 07</span>
+                                <h3>Whole-Class Comprehension Checks</h3>
+                            </div>
+                            <span class="step-tag">No Reading Aloud</span>
+                        </div>
+                        <div class="step-body">
+                            <p>
+                                Ask comprehension questions with books closed. If lower-level students need to look up an answer in the text, let them find it—then require them to look up before speaking. If someone reads straight off the page, smile and say: <em>“Great answer—now look up and tell me. Talk to me, not the book!”</em>
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+<aside class="bright-idea-box" role="note" aria-label="Bright Idea">
+  <div class="bright-idea-icon" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18h6"/>
+      <path d="M10 22h4"/>
+      <path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1.2 1.4 1.3 2.3h5.4c.1-.9.6-1.7 1.3-2.3A7 7 0 0 0 12 2z"/>
+    </svg>
+  </div>
+  <div class="bright-idea-body">
+    <span class="bright-idea-label">Tip:</span>
+    <p class="bright-idea-text">
+      Drilling one text for too long can get tedious. Break up the session anytime with a quick diversion—such as a chart-topping music video with lyrics review, or any other activity of your choice—feel free to go off-topic.
+    </p>
+  </div>
+</aside>
+            <!-- PHASE 3 -->
+            <div class="phase-block">
+                <div class="phase-header">
+                    <span class="phase-pill">Phase 3</span>
+                    <h3 class="phase-title">Scaffolding &amp; Simplification</h3>
+                </div>
+                <div class="step-list">
+                    <!-- Step 8 -->
+                    <article class="step-card">
+                        <div class="step-top">
+                            <div class="step-title-group">
+                                <input type="checkbox" class="step-checkbox" aria-label="Mark Step 8 complete">
+                                <span class="step-num">STEP 08</span>
+                                <h3>Pairs: Aided Sentence-by-Sentence Recitation &amp; Q&amp;A</h3>
+                            </div>
+                            <span class="step-tag">Partner Coaching</span>
+                        </div>
+                        <div class="step-body">
+                            <p>
+                                Partners alternate reciting the story verbatim one sentence at a time (or work in groups of 3–5 to keep everyone accountable). They may study each sentence before speaking, but must look at their partner while saying it—then swap roles on a second pass.
+                            </p>
+                            <ul style="list-style-type: none;">
+                                <li><strong>The “Coach” Rule:</strong> Listening partners must <em>never</em> feed forgotten words. If the speaker stumbles, the coach stops them and has them restart the sentence cleanly from the beginning.</li>
+
+                            </ul>
+
+                            <!-- Interactive Word-Group Chunking Demo -->
+                            <div class="callout-box">
+                                <div class="callout-header">
+                                    <span class="callout-label">Memory Technique: Speak in Word Groups</span>
+                                    <div class="toggle-pill-group" role="group" aria-label="Word group comparison">
+                                        <button type="button" class="mini-toggle" data-chunk="words">13 Separate Words (Hard)</button>
+                                        <button type="button" class="mini-toggle active" data-chunk="groups">4 Word Groups (Easy)</button>
+                                    </div>
+                                </div>
+                                <div id="chunkDisplay" class="word-stream">
+                                    <span class="word-chip chunked">This bird</span>
+                                    <span class="word-chip chunked">sings its songs beautifully</span>
+                                    <span class="word-chip chunked">but those crows</span>
+                                    <span class="word-chip chunked">sing their songs horribly.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Step 9 -->
+                    <article class="step-card highlight-card">
+                        <div class="step-top">
+                            <div class="step-title-group">
+                                <input type="checkbox" class="step-checkbox" aria-label="Mark Step 9 complete">
+                                <span class="step-num">STEP 09</span>
+                                <h3>“Simply Speaking” Simplification Drill</h3>
+                            </div>
+                            <span class="step-tag essential">Core Skill</span>
+                        </div>
+                        <div class="step-body">
+                            <p>
+                                Pick one or two complex sentences from the chapter and show students how to express the exact same idea in plain, everyday English. When learners realize they can paraphrase around missing vocabulary, they won’t freeze during real-world conversations.
+                            </p>
+
+                            <!-- Bluebeard Before/After Comparison -->
+                            <div class="callout-box">
+                                <div class="callout-header">
+                                    <span class="callout-label">Example: Paraphrasing Under Pressure</span>
+                                </div>
+                                <div class="compare-grid">
+                                    <div class="compare-col">
+                                        <span class="compare-tag">Original Textbook Sentence</span>
+                                        <p class="compare-quote">
+                                            “He handed his newest wife a bunch of keys with the instructions that she could open any room in the castle except the room at the end of the great hall.”
+                                        </p>
+                                    </div>
+                                    <div class="compare-col simple">
+                                        <span class="compare-tag">Simply Speaking Version</span>
+                                        <p class="compare-quote">
+                                            “He gave his wife the keys and told her not to open the forbidden room.”
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- PHASE 4 -->
+            <div class="phase-block">
+                <div class="phase-header">
+                    <span class="phase-pill">Phase 4</span>
+                    <h3 class="phase-title">Mastery &amp; Extension</h3>
+                </div>
+                <div class="step-list">
+                    <!-- Step 10 -->
+                    <article class="step-card highlight-card">
+                        <div class="step-top">
+                            <div class="step-title-group">
+                                <input type="checkbox" class="step-checkbox" aria-label="Mark Step 10 complete">
+                                <span class="step-num">STEP 10</span>
+                                <h3>Dictation &amp; Unaided Story Retelling (The Main Event)</h3>
+                            </div>
+                            <span class="step-tag essential">Do Not Skip</span>
+                        </div>
+                        <div class="step-body">
+                            <p>
+                                Do a <strong>Dictation</strong> using the chapter’s simplified summary (students check their work afterwards). Then finish with the <strong>program’s centerpiece activity</strong>:
+                            </p>
+                            <ul>
+                                <li><strong>Unaided Story Retelling:</strong> Students retell the entire story to a partner with zero book access (lower levels may use a single index card with a few keyword prompts). Encourage blending newly learned key phrases with their own natural words.</li>
+                                <li><strong>Optional Pacing Break &amp; Extensions:</strong> If energy dips mid-lesson, insert a 5-minute <em>Picture Describing</em> activity using the Picture Talk Formula, or wrap up with tangent discussions (<em>“What would you do if…?”</em>) and sentence modeling drills.</li>
+                            </ul>
+
+                            <!-- Sentence Modeling & Word Group Syntax Reference -->
+                            <div class="callout-box">
+                                <div class="callout-header">
+                                    <span class="callout-label">Extension Tools (optional): Sentence Modeling &amp; Clause Parsing</span>
+                                </div>
+                                <div class="model-pair">
+                                    <div><span class="badge-model">MODEL</span> He married the sister of his best swordsman, the captain of his army.</div>
+                                    <div><span class="badge-ex">NEW</span> Jane had a meeting with Mrs. Jones, the president of our club.</div>
+                                </div>
+                                <div class="model-pair">
+                                    <div><span class="badge-model">MODEL</span> Since Bluebeard had his own army, no one questioned him.</div>
+                                    <div><span class="badge-ex">NEW</span> Since the meeting was not until two, we took a long lunch.</div>
+                                </div>
+                                <div class="model-pair">
+                                    <div><span class="badge-model">MODEL</span> The workers, after hearing the commotion, came to the farmer’s rescue.</div>
+                                    <div><span class="badge-ex">NEW</span> Susie, after feeling ill, left the classroom.</div>
+                                </div>
+                                <div class="syntax-bracket">
+                                    <strong>Clause Grouping Example:</strong><br>
+                                    <span class="syn-subj">{The poodle}</span> lived <span class="syn-prep">(in the house)</span>, knew <span class="syn-obj">[many cute tricks]</span>, and was <span class="syn-obj">[a great favorite]</span> <span class="syn-prep">(with the farmer)</span>.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             TAB 2: SELF-STUDY & ENGLISH CLUBS (APPENDIX Y)
+             ====================================================================== -->
+        <section id="panel-selfstudy" class="tab-panel" role="tabpanel">
+            <div class="section-intro">
+                <div>
+                    <h2>Self-Study &amp; English Clubs</h2>
+                    <p>
+                        No teacher required. Whether practicing solo at home or meeting weekly with friends or coworkers, follow the exact same eyes-up discipline.
+                    </p>
+                </div>
+            </div>
+
+            <div class="two-col-cards">
+                <!-- Solo Learner Card -->
+                <article class="guide-card">
+                    <div>
+                        <span class="step-tag" style="margin-bottom: 0.75rem; display: inline-block;">Individual Practice</span>
+                        <h3>Solo Learner Routine</h3>
+                        <p class="lead">
+                            Build speaking fluency on your own by separating silent reading from out-loud recall.
+                        </p>
+                        <ul class="routine-list">
+                            <li class="routine-item">
+                                <span class="routine-num">1</span>
+                                <div>
+                                    <strong>Sentence-by-Sentence Out Loud:</strong> Study one sentence, look away from the page, and speak it aloud cleanly without peeking.
+                                </div>
+                            </li>
+                            <li class="routine-item">
+                                <span class="routine-num">2</span>
+                                <div>
+                                    <strong>Full Unaided Retelling:</strong> Close the book and recount the entire story aloud in your own words. Word-for-word memorization is optional—clear communication in your own words is what counts.
+                                </div>
+                            </li>
+                            <li class="routine-item">
+                                <span class="routine-num">3</span>
+                                <div>
+                                    <strong>Record &amp; Audit Yourself:</strong> Record your retelling on your phone, then play it back while checking against the original text to spot missed facts or awkward phrasing.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="callout-box" style="margin-top: 0;">
+                        <p style="font-size: 0.86rem; color: var(--text-muted);">
+                            <strong>Tip:</strong> Browse the <em>Classroom Workflow</em> tab for extra solo drills like sentence modeling and simplified paraphrasing.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Partner / English Club Card -->
+                <article class="guide-card">
+                    <div>
+                        <span class="step-tag essential" style="margin-bottom: 0.75rem; display: inline-block;">Best Results</span>
+                        <h3>Partners &amp; Small English Clubs</h3>
+                        <p class="lead">
+                            Team up with a study partner or start a small weekly club with friends or coworkers.
+                        </p>
+                        <ul class="routine-list">
+                            <li class="routine-item">
+                                <span class="routine-num">1</span>
+                                <div>
+                                    <strong>Study Independently First:</strong> Everyone reads and prepares the same story ahead of your weekly meetup.
+                                </div>
+                            </li>
+                            <li class="routine-item">
+                                <span class="routine-num">2</span>
+                                <div>
+                                    <strong>Take Turns Retelling Live:</strong> Meet once a week and recount the story to each other without looking at notes or books.
+                                </div>
+                            </li>
+                            <li class="routine-item">
+                                <span class="routine-num">3</span>
+                                <div>
+                                    <strong>Adapt Classroom Drills:</strong> Run alternating sentence recitations, paired comprehension questions, or role-play dialogs from the Teacher’s Guide.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="coach-alert">
+                        <strong>⚠️ The Golden Partner Rule: Do Not “Help”!</strong>
+                        When your partner hesitates or forgets a word, resist the urge to rescue them. Let them struggle through the mental search—struggling is what builds lasting recall and independent fluency.
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             TAB 3: ORAL EXAMS & TIME-SAVERS
+             ====================================================================== -->
+        <section id="panel-exams" class="tab-panel" role="tabpanel">
+            <div class="section-intro">
+                <div>
+                    <h2>1-on-1 Oral Exams &amp; Time-Savers</h2>
+                    <p>
+                        When students know they will be tested face-to-face, they practice aloud instead of cramming silently. Use these logistics to evaluate each student in <strong>2–3 minutes</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="exam-grid">
+                <!-- 3-Chair Rotation Card -->
+                <article class="guide-card">
+                    <div>
+                        <span class="step-tag" style="margin-bottom: 0.65rem; display: inline-block;">Zero Transition Lag</span>
+                        <h3>The “3-Chair Rotation” Setup</h3>
+                        <p class="lead">
+                            Eliminate wasted minutes waiting for students to walk up to the front of the room.
+                        </p>
+
+                        <div class="chair-diagram" aria-label="Three-chair testing rotation diagram">
+                            <div class="chair-row">
+                                <div class="chair-node">
+                                    <div class="chair-icon">🪑</div>
+                                    <div class="chair-name">Chair 3</div>
+                                    <div class="chair-sub">On Deck</div>
+                                </div>
+                                <span class="chair-arrow">&rarr;</span>
+                                <div class="chair-node">
+                                    <div class="chair-icon">🪑</div>
+                                    <div class="chair-name">Chair 2</div>
+                                    <div class="chair-sub">Next Up</div>
+                                </div>
+                                <span class="chair-arrow">&rarr;</span>
+                                <div class="chair-node active-seat">
+                                    <div class="chair-icon">🎙️</div>
+                                    <div class="chair-name">Testing Chair</div>
+                                    <div class="chair-sub">Several paces away</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p style="font-size: 0.9rem; color: var(--text-ink);">
+                            Place two waiting chairs near the front and the <strong>testing chair several paces away</strong> so the speaker has privacy. Post a sequenced roster list so as soon as one student finishes, the line shifts forward automatically.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Start in the Middle Technique -->
+                <article class="guide-card">
+                    <div>
+                        <span class="step-tag essential" style="margin-bottom: 0.65rem; display: inline-block;">Diagnostic Shortcut</span>
+                        <h3>The “Start in the Middle” Technique</h3>
+                        <p class="lead">
+                            Students study 3–5 stories; you choose one at exam time. If they cannot tell your chosen story, let them tell their backup choice for a reduced grade.
+                        </p>
+                        <ul class="routine-list">
+                            <li class="routine-item">
+                                <span class="routine-num">1</span>
+                                <div>
+                                    <strong>Jump Mid-Plot:</strong> Say, <em>“Start the story where the dog bit the man.”</em> This immediately exposes students who only memorized the opening paragraph.
+                                </div>
+                            </li>
+                            <li class="routine-item">
+                                <span class="routine-num">2</span>
+                                <div>
+                                    <strong>Set the Abrupt-Stop Rule:</strong> Tell the class beforehand that stopping them mid-story is neither good nor bad—it simply means you have enough evidence to score them and move to 1–2 comprehension questions.
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Scoring Fairness Banner -->
+            <div class="scoring-banner">
+                <h3>Scoring Fairness &amp; Objectivity</h3>
+                <p style="font-size: 0.93rem; color: var(--text-ink);">
+                    <strong>Verbatim vs. Own Words:</strong> Score students equally whether they recite from memory or recount in their own words—provided they include key vocabulary, cover the essential plot points, and accurately answer 1–2 follow-up comprehension questions (proving real understanding, not rote parroting). Take visible notes or use scoring sheets to prevent grade disputes, and balance subjective oral scores with brief dictations, cloze items, or vocabulary quizzes across the semester.
+                </p>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             TAB 4: BONUS CLASSROOM ACTIVITIES
+             ====================================================================== -->
+        <section id="panel-bonus" class="tab-panel" role="tabpanel">
+            <div class="section-intro">
+                <div>
+                    <h2>Bonus Classroom Activities</h2>
+                    <p>
+                        Mix these optional drills into multi-day units to keep energy high, reinforce vocabulary, and sharpen classroom management.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bonus-grid">
+                <article class="bonus-card">
+                    <span class="bonus-badge">Classroom Management</span>
+                    <h3>1-on-1 Front-of-Room Retelling</h3>
+                    <p>
+                        Give the class 5 minutes to review, then call 2–3 students individually to your desk (off to the side for privacy) to retell the story while others study quietly. Calling on a distracted or disruptive student settles the room instantly. Track names on your roster.
+                    </p>
+                </article>
+
+                <article class="bonus-card">
+                    <span class="bonus-badge">Creative Production</span>
+                    <h3>Pairs: Write &amp; Perform a Dialog</h3>
+                    <p>
+                        Partners draft an original conversation incorporating key concepts, phrases, and vocabulary from the story, then perform their dialog together.
+                    </p>
+                </article>
+
+                <article class="bonus-card">
+                    <span class="bonus-badge">Kinesthetic</span>
+                    <h3>Role-Play the Story</h3>
+                    <p>
+                        When a story features strong characters and action, have small groups act out the narrative scenes without scripts.
+                    </p>
+                </article>
+
+                <article class="bonus-card">
+                    <span class="bonus-badge">Synthesis</span>
+                    <h3>Rotating Student Presentations</h3>
+                    <p>
+                        Have 2–3 students per session (rotating through the full class roster) present a concise summary of the story’s main ideas and standout language points.
+                    </p>
+                </article>
+
+                <article class="bonus-card">
+                    <span class="bonus-badge">Reinforcement</span>
+                    <h3>Vocabulary Crosswords &amp; Matching</h3>
+                    <p>
+                        Create quick matching sheets or crossword puzzles targeting the unit’s core spoken vocabulary for warm-up or homework review.
+                    </p>
+                </article>
+
+                <article class="bonus-card">
+                    <span class="bonus-badge">High-Energy Fun</span>
+                    <h3>Speed Reading Aloud</h3>
+                    <p>
+                        Read the story aloud as fast as possible while students track along in their books. Then put students in small groups to alternate reading sentences aloud at top speed.
+                    </p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p><em>Simply Speaking</em> by <strong>Dr. Carl Ray</strong>.</p>
+        </div>
+    </footer>
+
+    <!-- Copy Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite">10-Step Lesson Checklist copied to clipboard!</div>
+
+    <!-- Vanilla JavaScript Interactivity -->
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Mode Switcher Tabs + "View All Sections" Toggle
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+            const viewAllBtn = document.getElementById('viewAllBtn');
+            let isViewingAll = false;
+
+            function activateTab(targetKey) {
+                isViewingAll = false;
+                viewAllBtn.classList.remove('active');
+                viewAllBtn.textContent = 'View All Sections';
+
+                tabButtons.forEach(btn => {
+                    const isMatch = btn.getAttribute('data-tab') === targetKey;
+                    btn.classList.toggle('active', isMatch);
+                    btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                });
+
+                tabPanels.forEach(panel => {
+                    panel.classList.toggle('active', panel.id === 'panel-' + targetKey);
+                });
+            }
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activateTab(btn.getAttribute('data-tab'));
+                });
+            });
+
+            viewAllBtn.addEventListener('click', () => {
+                isViewingAll = !isViewingAll;
+                if (isViewingAll) {
+                    viewAllBtn.classList.add('active');
+                    viewAllBtn.textContent = 'Back to Tab View';
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('active');
+                        btn.setAttribute('aria-selected', 'false');
+                    });
+                    tabPanels.forEach(panel => panel.classList.add('active'));
+                } else {
+                    activateTab('classroom');
+                }
+            });
+
+            // 2. Interactive Lesson Checklist Progress
+            const checkboxes = document.querySelectorAll('.step-checkbox');
+            const progressText = document.getElementById('progressText');
+            const progressFill = document.getElementById('progressFill');
+            const resetBtn = document.getElementById('resetProgressBtn');
+
+            function updateProgress() {
+                const total = checkboxes.length;
+                let checkedCount = 0;
+
+                checkboxes.forEach(cb => {
+                    const card = cb.closest('.step-card');
+                    if (cb.checked) {
+                        checkedCount++;
+                        if (card) card.classList.add('completed');
+                    } else {
+                        if (card) card.classList.remove('completed');
+                    }
+                });
+
+                const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+                progressText.textContent = `Lesson Progress: ${checkedCount} / ${total} Steps`;
+                progressFill.style.width = pct + '%';
+            }
+
+            checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+
+            resetBtn.addEventListener('click', () => {
+                checkboxes.forEach(cb => { cb.checked = false; });
+                updateProgress();
+            });
+
+            // 3. Interactive Word-Group Chunking Toggle
+            const chunkButtons = document.querySelectorAll('.mini-toggle');
+            const chunkDisplay = document.getElementById('chunkDisplay');
+
+            const separateWordsHTML = [
+                'This', 'bird', 'sings', 'its', 'songs', 'beautifully',
+                'but', 'those', 'crows', 'sing', 'their', 'songs', 'horribly.'
+            ].map(w => `<span class="word-chip">${w}</span>`).join('');
+
+            const groupedChunksHTML = [
+                'This bird',
+                'sings its songs beautifully',
+                'but those crows',
+                'sing their songs horribly.'
+            ].map(g => `<span class="word-chip chunked">${g}</span>`).join('');
+
+            chunkButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    chunkButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const mode = btn.getAttribute('data-chunk');
+                    chunkDisplay.innerHTML = mode === 'words' ? separateWordsHTML : groupedChunksHTML;
+                });
+            });
+
+            // 4. Copy 10-Step Classroom Checklist to Clipboard (iFrame-safe)
+            const copyBtn = document.getElementById('copyChecklistBtn');
+            const toast = document.getElementById('toast');
+            let toastTimer = null;
+
+            function showToast(message) {
+                toast.textContent = message;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2600);
+            }
+
+            copyBtn.addEventListener('click', () => {
+                const checklistText = [
+                    'SIMPLY SPEAKING — 10-STEP CLASSROOM LESSON PLAN (Dr. Carl Ray)',
+                    'Golden Rule: Eyes up, books closed whenever speaking.',
+                    '',
+                    'PHASE 1: WARM-UP & SPACED REPETITION',
+                    '[ ] 1. Review Previous Class Content (Dictation or paired retelling)',
+                    '[ ] 2. Getting Started & Opening Questions (Track roster; personal examples)',
+                    '[ ] 3. Group Vocabulary Preview (Optional quick scan or divide & conquer)',
+                    '',
+                    'PHASE 2: INPUT & FIRST RECALL',
+                    '[ ] 4. Instructor Storytelling (Books closed; recount in simpler own words)',
+                    '[ ] 5. Pairs: First Retelling (Books closed; activate recall)',
+                    '[ ] 6. Instructor/Audio Reading & Thorough Student Study (Dictionary/collocations)',
+                    '[ ] 7. Whole-Class Comprehension Checks ("Talk to me, not the book!")',
+                    '',
+                    'PHASE 3: SCAFFOLDING & SIMPLIFICATION',
+                    '[ ] 8. Pairs: Aided Sentence-by-Sentence Recitation & Q&A (Coach rule; word groups)',
+                    '[ ] 9. "Simply Speaking" Simplification Drill (Paraphrase complex sentences)',
+                    '',
+                    'PHASE 4: MASTERY & EXTENSION',
+                    '[ ] 10. Dictation 1 & 2 + Unaided Story Retelling (Main Event — no book)'
+                ].join('\n');
+
+                try {
+                    const tempArea = document.createElement('textarea');
+                    tempArea.value = checklistText;
+                    tempArea.setAttribute('readonly', '');
+                    tempArea.style.position = 'fixed';
+                    tempArea.style.opacity = '0';
+                    document.body.appendChild(tempArea);
+                    tempArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempArea);
+                    showToast('10-Step Lesson Checklist copied to clipboard!');
+                } catch (err) {
+                    showToast('Unable to copy checklist in this browser.');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
